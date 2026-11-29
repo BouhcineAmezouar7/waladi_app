@@ -1,0 +1,258 @@
+{
+  "Common": {
+    "brandHome": "Wladi home",
+    "getStarted": "Get Started",
+    "illustrativePreview": "Illustrative preview",
+    "language": "Language",
+    "switchLanguage": "Switch language",
+    "closeLanguageMenu": "Close language menu"
+    ,"profileIllustration": "{name} profile illustration",
+    "languages": { "en": "English", "ar": "العربية" },
+    "shortLanguages": { "en": "EN", "ar": "ع" }
+  },
+  "Metadata": {
+    "title": "Wladi — Every school day, closer",
+    "description": "A family-first school platform for transport, progress, attendance, and communication."
+  },
+  "Navbar": {
+    "mainNavigation": "Main navigation",
+    "mobileNavigation": "Mobile navigation",
+    "openNavigation": "Open navigation",
+    "closeNavigation": "Close navigation",
+    "explore": "EXPLORE WLADI",
+    "links": [
+      { "label": "Home", "id": "top" },
+      { "label": "Features", "id": "features" },
+      { "label": "For Parents", "id": "parents" },
+      { "label": "For Schools", "id": "schools" },
+      { "label": "Contact", "id": "contact" }
+    ]
+  },
+  "Hero": {
+    "eyebrow": "EVERY SCHOOL DAY, CLOSER",
+    "titleStart": "Stay close to your",
+    "titleMiddle": "child's",
+    "titleAccent": "school day.",
+    "description": "Track the school bus in real time, follow your children's academic progress, and manage all your children in one place.",
+    "primaryCta": "Get Started for Free",
+    "secondaryCta": "See How It Works",
+    "benefits": ["Privacy-minded", "Made for Moroccan families", "Built for schools"],
+    "familyPhotoAlt": "Smiling mother and her school-age son with his backpack",
+    "boardingConfirmed": "Boarding confirmed!",
+    "justNow": "Just now",
+    "phone": {
+      "greeting": "Good morning,",
+      "userName": "Amina",
+      "schoolBus": "School bus",
+      "eta": "ETA:",
+      "minutes": "8 min",
+      "onTheWay": "On the way",
+      "myChildren": "My children (2)",
+      "child1": "Yassine",
+      "child2": "Salma",
+      "grade4": "Grade 4",
+      "grade1": "Grade 1",
+      "academicProgress": "Academic progress",
+      "attendance": "Attendance"
+    }
+  },
+  "Services": {
+    "eyebrow": "MADE FOR EVERY SCHOOL DAY",
+    "titleLine1": "Little moments.",
+    "titleLine2": "Big peace of mind.",
+    "description": "Follow the journey from the morning route to homework time through one warm, connected family experience.",
+    "closing": "One little app for the whole school day.",
+    "explore": "Explore {title}",
+    "labels": ["THE MORNING ROUTE", "ONE FAMILY SPACE", "LITTLE ACHIEVEMENTS", "STAY IN THE LOOP", "KEEP ON LEARNING"],
+    "items": [
+      { "title": "Live Bus Tracking", "text": "Know where the school bus is, when it will arrive, and when boarding is confirmed.", "art": "bus" },
+      { "title": "Family Dashboard", "text": "Every child, participating school, update, and reminder in one calm place.", "art": "family" },
+      { "title": "Academic Progress", "text": "See grades, homework, teacher feedback, and attendance at a glance.", "art": "chart" },
+      { "title": "School Communication", "text": "Receive meaningful updates, announcements, events, and messages.", "art": "chat" },
+      { "title": "Homework & Learning", "text": "Keep up with assignments, practice activities, and learning resources.", "art": "book" }
+    ],
+    "art": {
+      "schoolBus": "School bus",
+      "arriving": "Arriving in 8 min",
+      "myChildren": "My children (2)",
+      "child1": "Yassine",
+      "child2": "Salma",
+      "teacher": "Teacher",
+      "greatWork": "Great work today!"
+      ,"atSchool": "At school"
+      ,"onBus": "On the bus"
+      ,"maths": "Maths"
+      ,"thankYou": "Thank you!"
+      ,"homeworkDone": "Homework done!"
+    }
+  },
+  "Transportation": {
+    "eyebrow": "SMART TRANSPORTATION",
+    "titleLine1": "Less waiting.",
+    "titleLine2": "More little moments.",
+    "description": "No more waiting outside. Know when the school bus is approaching, follow its journey, and receive updates when your child boards or leaves the bus.",
+    "benefits": [
+      { "title": "Leave at the right time", "text": "Live bus location and arrival estimates." },
+      { "title": "Every little milestone", "text": "Confirmed boarding and drop-off events." },
+      { "title": "A little heads-up", "text": "Helpful notifications along the journey." }
+    ],
+    "cta": "Discover smart transportation",
+    "privacy": "Wladi follows the school bus route, not a child's personal GPS location.",
+    "interactiveDemo": "INTERACTIVE DEMO",
+    "busNumber": "BUS 02",
+    "sampleNotice": "Sample times and statuses only. No live GPS connection.",
+    "replay": "Replay journey",
+    "next": "Next moment",
+    "chooseEvent": "Choose an example school bus event",
+    "morningAdventure": "The morning adventure",
+    "journeyHome": "The journey home",
+    "illustrativeRoute": "Illustrative route",
+    "pickup": "Pickup / drop-off",
+    "road": "On the road",
+    "school": "School",
+    "steps": [
+      { "title": "Bus approaching", "time": "7:30 AM", "headline": "8 min", "caption": "Until pickup", "message": "Time to get your backpack!", "detail": "School Bus 02 is approaching the pickup stop." },
+      { "title": "Boarding confirmed", "time": "7:38 AM", "headline": "On board", "caption": "Transport event recorded", "message": "Off to school we go!", "detail": "The attendant has confirmed boarding in this demo." },
+      { "title": "Arrived at school", "time": "7:46 AM", "headline": "Arrived!", "caption": "Bus reached school", "message": "Have a wonderful school day!", "detail": "The bus has reached school. School attendance is recorded separately." }
+    ]
+  },
+  "Family": {
+    "eyebrow": "ONE FAMILY SPACE",
+    "title": "Every child. Every update.",
+    "titleAccent": "Close.",
+    "description": "Verified parents can follow children at different participating schools, with transport, learning and meaningful school messages gathered in one calm place.",
+    "benefits": ["One view for every child", "Teacher notes and school news", "Homework, grades and attendance"],
+    "cta": "Explore the family space",
+    "accessTitle": "Verified family access",
+    "accessText": "Information is intended for verified parents and authorized school staff according to their role.",
+    "together": "together ↝",
+    "children": [
+      { "name": "Yassine", "school": "Atlas Academy", "grade": "Grade 4", "status": "Bus · 8 min", "color": "lime" },
+      { "name": "Salma", "school": "École Al Amal", "grade": "Grade 1", "status": "In class", "color": "yellow" },
+      { "name": "Aya", "school": "Atlas Academy", "grade": "Grade 6", "status": "Homework · 2", "color": "orange" }
+    ],
+    "messages": [
+      { "label": "TEACHER FEEDBACK", "title": "A bright week in science", "text": "Yassine asked thoughtful questions and helped his group today.", "tone": "lavender" },
+      { "label": "SCHOOL ANNOUNCEMENT", "title": "Museum visit · Thursday", "text": "Please remember a water bottle and the signed permission form.", "tone": "peach" },
+      { "label": "PARENT NOTIFICATION", "title": "New message received", "text": "Updates from participating schools appear in one family space.", "tone": "lime" }
+    ],
+    "photoAlt": "Two smiling Moroccan schoolchildren with backpacks"
+  },
+  "Academic": {
+    "eyebrow": "GROWING, DAY BY DAY",
+    "titleLine1": "Small steps.",
+    "titleLine2": "Big little wins.",
+    "description": "See progress, teacher feedback and the week ahead in one place. Find little moments worth celebrating and helpful starting points for your next family conversation.",
+    "photoAlt": "A smiling schoolgirl proudly holding colorful books",
+    "celebration": "Look at you grow!",
+    "notebook": "THE LEARNING NOTEBOOK",
+    "progress": "Learning progress",
+    "examplePreview": "Example preview",
+    "teacherNoteLabel": "EXAMPLE TEACHER NOTE",
+    "teacherNote": "“Wonderful curiosity in science this week.”",
+    "planned": "PLANNED",
+    "subjects": [
+      { "name": "Mathematics", "score": 92, "color": "#FF7900" },
+      { "name": "French", "score": 84, "color": "#2E9FD6" },
+      { "name": "Science", "score": 88, "color": "#7CBF1A" }
+    ],
+    "features": [
+      { "title": "Homework tracking", "text": "See assignments and due dates without digging through separate portals." },
+      { "title": "Learning resources", "text": "Keep school-shared materials close to each child's weekly plan." },
+      { "title": "Practice & exam prep", "text": "Organize exercises and upcoming assessments in one clear view." },
+      { "title": "Personalized assistance", "text": "Planned: age-appropriate guidance shaped around assigned learning.", "planned": true }
+    ]
+  },
+  "HowItWorks": {
+    "eyebrow": "SIMPLE FROM THE START",
+    "titleLine1": "Three little steps.",
+    "titleLine2": "One connected day.",
+    "description": "Getting closer to their school day should be the easy part.",
+    "closing": "A little simpler for the whole family.",
+    "cta": "Get Started",
+    "steps": [
+      { "number": "01", "title": "Create your family account.", "description": "A simple, private place to begin.", "alt": "A mother and daughter setting up their family account together" },
+      { "number": "02", "title": "Connect children and schools.", "description": "Link each child to a participating school.", "alt": "A school and a home connected by a route" },
+      { "number": "03", "title": "Follow their school journey.", "description": "Transport, learning, and updates together.", "alt": "A yellow school bus" }
+    ]
+  },
+  "ForSchools": {
+    "eyebrow": "For schools & educators",
+    "titleLine1": "Less admin.",
+    "titleLine2": "More room",
+    "titleLine3": "to teach",
+    "description": "Bring your school community together. Manage students, staff, classes, transport and parent communication in one thoughtful workspace.",
+    "cta": "Bring Wladi to your school",
+    "pillars": [
+      { "title": "Transport", "text": "Coordinate routes and bus updates." },
+      { "title": "Attendance", "text": "Keep daily student records organized." },
+      { "title": "Learning", "text": "Bring classes and academic records together." },
+      { "title": "Communication", "text": "Keep parents and school staff connected." }
+    ],
+    "photoAlt": "A school administrator holding a tablet",
+    "together": "TOGETHER",
+    "preview": "School workspace · Illustrative preview",
+    "attendance": "Attendance",
+    "students": "Students present · 486 students",
+    "transport": "Transport",
+    "activeBuses": "Active school buses",
+    "messageLabel": "Example parent message:",
+    "message": "“The bus arrived safely. Thank you!”"
+  },
+  "FAQ": {
+    "eyebrow": "GOOD TO KNOW",
+    "title": "Little questions.",
+    "titleAccent": "Helpful answers.",
+    "description": "Clear answers for the people who make every school day happen.",
+    "artAlt": "Colorful question and answer bubbles",
+    "items": [
+      { "question": "What is Wladi?", "answer": "Wladi is a proposed school and family platform that brings transportation updates, academic information, attendance, homework, and school communication into one place." },
+      { "question": "How does school bus tracking work?", "answer": "Participating school buses share their route status with the platform. Parents can view the bus location, an estimated arrival time, and confirmed transport events. It tracks the bus—not a child's personal GPS location." },
+      { "question": "Can I manage more than one child?", "answer": "Yes. A verified parent account is designed to show multiple children in one family dashboard." },
+      { "question": "Can my children attend different schools?", "answer": "Yes, provided those schools participate in Wladi and the parent-child relationships are verified." },
+      { "question": "How can a school join Wladi?", "answer": "A school can contact the Wladi team to discuss its students, staff, transport routes, and communication needs." },
+      { "question": "Who can access my children's information?", "answer": "Access is intended for verified parents and authorized school staff, according to their role. The final product should publish clear privacy and access policies before launch." },
+      { "question": "What happens if the school bus loses its internet connection?", "answer": "The app should show that live data is temporarily unavailable and display the last received update, rather than presenting an outdated position as live." }
+    ]
+  },
+  "CTA": {
+    "eyebrow": "READY WHEN YOU ARE",
+    "title": "Make every school day a little easier.",
+    "description": "Stay close to the moments that matter—from the morning route to the last school update.",
+    "primary": "Get started with Wladi",
+    "secondary": "For schools",
+    "verified": "Verified access",
+    "calmView": "One calm family view",
+    "photoAlt": "Two smiling Moroccan schoolchildren celebrating together"
+  },
+  "Footer": {
+    "description": "Helping families and schools share a safer, calmer, more connected school day.",
+    "groups": [
+      { "title": "Product", "links": [{ "label": "Features", "id": "features" }, { "label": "Bus Tracking", "id": "parents" }, { "label": "Family Dashboard", "id": "parents" }, { "label": "Academic Progress", "id": "features" }] },
+      { "title": "Solutions", "links": [{ "label": "For Parents", "id": "parents" }, { "label": "For Schools", "id": "schools" }, { "label": "For Teachers", "id": "schools" }] },
+      { "title": "Company", "links": [{ "label": "About", "id": "top" }, { "label": "Contact", "id": "contact" }, { "label": "Privacy Policy", "id": "contact" }, { "label": "Terms of Service", "id": "contact" }] }
+    ],
+    "copyright": "© 2026 Wladi. Made with care in Morocco.",
+    "motto": "✦ learn · grow · shine ✦"
+  },
+  "Auth": {
+    "login": "Log in",
+    "register": "Create account",
+    "loginTitle": "Log in to Wladi",
+    "registerTitle": "Join Wladi",
+    "chooseRole": "Choose the Wladi space that fits you.",
+    "close": "Close account dialog",
+    "roles": {
+      "teacher": "Teacher",
+      "parent": "Parent",
+      "student": "Student",
+      "schoolLeader": "School leader"
+    },
+    "roleSelected": "{role} selected. Your secure authentication step will continue here when it is connected.",
+    "forgotPassword": "Forgot password?",
+    "verifyEmail": "Verify your email"
+  },
+  "Validation": { "required": "This field is required.", "invalidEmail": "Enter a valid email address." },
+  "Notifications": { "loading": "Loading…", "empty": "No notifications yet." },
+  "Dashboard": { "title": "Dashboard", "empty": "Nothing to show yet." }
+}

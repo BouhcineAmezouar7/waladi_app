@@ -28,3 +28,14 @@
   --font-display: var(--font-fraunces);
   --font-rounded: var(--font-fredoka);
 }
+
+.locale-ar {
+  --font-sans: var(--font-tajawal);
+  --font-display: var(--font-alexandria);
+  --font-rounded: var(--font-alexandria);
+  line-height: 1.7;
+}
+
+.locale-ar :is(.font-display, .font-rounded) {
+  letter-spacing: 0;
+}

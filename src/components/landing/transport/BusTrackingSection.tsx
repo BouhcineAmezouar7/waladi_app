@@ -5,6 +5,7 @@ import {
   ScanLine,
   ShieldCheck,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { AppButton } from "@/components/ui/AppButton";
 import {
   SectionEyebrow,
@@ -12,28 +13,24 @@ import {
 } from "@/components/ui/SectionTypography";
 import { TransportJourney } from "./TransportJourney";
 
-const benefits = [
+const benefitStyles = [
   {
     icon: BusFront,
-    title: "Leave at the right time",
-    text: "Live bus location and arrival estimates.",
     color: "bg-[#e6f1b6] text-[#416616]",
   },
   {
     icon: ScanLine,
-    title: "Every little milestone",
-    text: "Confirmed boarding and drop-off events.",
     color: "bg-[#ffebaf] text-[#864700]",
   },
   {
     icon: BellRing,
-    title: "A little heads-up",
-    text: "Helpful notifications along the journey.",
     color: "bg-[#d9eefb] text-[#175f80]",
   },
 ];
 
 export function BusTrackingSection() {
+  const t = useTranslations("Transportation");
+  const benefits = t.raw("benefits") as { title: string; text: string }[];
   return (
     <section
       id="parents"
@@ -51,16 +48,16 @@ export function BusTrackingSection() {
       <div className="grid min-w-0 items-center gap-9 lg:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] lg:gap-10 xl:gap-16">
         <div className="min-w-0">
           <SectionEyebrow className="mb-5 flex items-center gap-2 text-[#5b7518]">
-            <BusFront size={17} aria-hidden="true" /> SMART TRANSPORTATION
+            <BusFront size={17} aria-hidden="true" /> {t("eyebrow")}
           </SectionEyebrow>
           <SectionTitle
             id="transport-title"
             className="text-[clamp(2.5rem,8vw,4.4rem)] leading-[1.04] sm:text-[clamp(3rem,5vw,4.7rem)]"
           >
-            Less waiting.
-            <br /> More{" "}
+            {t("titleLine1")}
+            <br />
             <span className="relative inline-block">
-              little moments.
+              {t("titleLine2")}
               <svg
                 aria-hidden="true"
                 viewBox="0 0 320 18"
@@ -78,13 +75,12 @@ export function BusTrackingSection() {
             </span>
           </SectionTitle>
           <p className="mt-7 max-w-xl text-base leading-relaxed text-brand-muted sm:text-lg">
-            No more waiting outside. Know when the school bus is approaching,
-            follow its journey, and receive updates when your child boards or
-            leaves the bus.
+            {t("description")}
           </p>
           <ul className="mt-7 grid gap-4">
-            {benefits.map(({ icon: Icon, title, text, color }) => (
-              <li key={title} className="flex items-center gap-3 sm:gap-4">
+            {benefits.map(({ title, text }, index) => {
+              const { icon: Icon, color } = benefitStyles[index]!;
+              return <li key={title} className="flex items-center gap-3 sm:gap-4">
                 <span
                   className={`grid size-12 shrink-0 place-items-center rounded-[17px] ${color}`}
                 >
@@ -98,17 +94,17 @@ export function BusTrackingSection() {
                     {text}
                   </p>
                 </div>
-              </li>
-            ))}
+              </li>;
+            })}
           </ul>
           <AppButton
             href="#contact"
             className="group mt-8 min-h-14 w-full whitespace-normal bg-[#c94c00] px-5 text-center text-sm hover:bg-[#a94000] sm:w-auto sm:text-base"
           >
-            Discover smart transportation{" "}
+            {t("cta")}{" "}
             <ArrowRight
               size={19}
-              className="shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+              className="shrink-0 rtl:rotate-180 motion-safe:transition-transform motion-safe:group-hover:translate-x-1 rtl:motion-safe:group-hover:-translate-x-1"
             />
           </AppButton>
           <p className="mt-5 flex max-w-lg items-start gap-2 text-xs leading-relaxed text-brand-muted sm:text-sm">
@@ -117,8 +113,7 @@ export function BusTrackingSection() {
               className="shrink-0 text-[#527c18]"
               aria-hidden="true"
             />{" "}
-            Wladi follows the school bus route, not a child&apos;s personal GPS
-            location.
+            {t("privacy")}
           </p>
         </div>
         <TransportJourney />

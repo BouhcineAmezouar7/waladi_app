@@ -10,6 +10,8 @@ import {
   MapPin,
 } from "lucide-react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { useFormatter } from "next-intl";
 
 function PreviewMap() {
   const reduced = useReducedMotion();
@@ -95,6 +97,9 @@ function ChildAvatar({ shirt, hair, color }: (typeof children)[number]) {
 // This is a decorative product preview, not a live child-location display.
 // Keep the hero preview local: its layout and content are specific to this composition.
 export function HeroPhonePreview() {
+  const t = useTranslations("Hero.phone");
+  const common = useTranslations("Common");
+  const format = useFormatter();
   return (
     <div
       aria-hidden="true"
@@ -122,9 +127,9 @@ export function HeroPhonePreview() {
           </span>
         </div>
         <div className="mb-[.7em] leading-[1.15]">
-          <p className="text-[1.05em] font-semibold">Good morning,</p>
+          <p className="text-[1.05em] font-semibold">{t("greeting")}</p>
           <b className="text-[1.42em] font-extrabold">
-            Amina <span>👋</span>
+            {t("userName")} <span>👋</span>
           </b>
         </div>
         <div className="flex shrink-0 items-center gap-[.5em] rounded-[1em] bg-white p-[.65em] shadow-[0_4px_12px_#4c331d0c]">
@@ -132,17 +137,17 @@ export function HeroPhonePreview() {
             <BusFront className="size-[1.9em]" />
           </span>
           <div className="min-w-0 flex-1 leading-tight">
-            <b className="block text-[.87em]">School bus</b>
+            <b className="block text-[.87em]">{t("schoolBus")}</b>
             <span className="text-[.77em]">
-              ETA: <b className="text-[1.35em]">8 min</b>
+              {t("eta")} <b className="text-[1.35em]">{t("minutes")}</b>
             </span>
           </div>
           <span className="whitespace-nowrap rounded-full bg-[#e6f4bf] px-[.6em] py-[.4em] text-[.6em] font-extrabold text-[#467400]">
-            On the way
+            {t("onTheWay")}
           </span>
         </div>
         <PreviewMap />
-        <b className="my-[.3em] text-[.95em] font-extrabold">My children (2)</b>
+        <b className="my-[.3em] text-[.95em] font-extrabold">{t("myChildren")}</b>
         <div className="space-y-[.42em]">
           {children.map((child) => (
             <div
@@ -151,12 +156,12 @@ export function HeroPhonePreview() {
             >
               <ChildAvatar {...child} />
               <div className="flex-1 leading-tight">
-                <b className="block text-[.9em]">{child.name}</b>
+                <b className="block text-[.9em]">{child.name === "Yassine" ? t("child1") : t("child2")}</b>
                 <span className="text-[.72em] text-[#62574f]">
-                  {child.grade}
+                  {child.name === "Yassine" ? t("grade4") : t("grade1")}
                 </span>
               </div>
-              <ChevronRight className="size-[1.1em] text-[#62574f]" />
+              <ChevronRight className="size-[1.1em] text-[#62574f] rtl:rotate-180" />
             </div>
           ))}
         </div>
@@ -165,21 +170,21 @@ export function HeroPhonePreview() {
             <ChartNoAxesColumnIncreasing className="size-[1.5em] shrink-0 text-[#72a915]" />
             <div className="leading-tight">
               <span className="block text-[.62em] font-bold">
-                Academic progress
+                {t("academicProgress")}
               </span>
-              <b className="text-[1.25em] text-[#468409]">85%</b>
+              <b className="text-[1.25em] text-[#468409]"><bdi>{format.number(0.85, { style: "percent", maximumFractionDigits: 0 })}</bdi></b>
             </div>
           </div>
           <div className="flex items-center gap-[.35em] rounded-[.8em] bg-white p-[.5em]">
             <CalendarDays className="size-[1.5em] shrink-0 text-[#168cce]" />
             <div className="leading-tight">
-              <span className="block text-[.62em] font-bold">Attendance</span>
-              <b className="text-[1.25em] text-[#1675a5]">97%</b>
+              <span className="block text-[.62em] font-bold">{t("attendance")}</span>
+              <b className="text-[1.25em] text-[#1675a5]"><bdi>{format.number(0.97, { style: "percent", maximumFractionDigits: 0 })}</bdi></b>
             </div>
           </div>
         </div>
         <p className="mt-auto pt-[.45em] text-center text-[.6em] font-semibold text-[#736454]">
-          Illustrative preview
+          {common("illustrativePreview")}
         </p>
       </div>
     </div>

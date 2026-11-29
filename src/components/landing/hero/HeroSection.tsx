@@ -8,6 +8,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { AppButton } from "@/components/ui/AppButton";
 import { HeroVisual } from "./HeroVisual";
 import {
@@ -15,28 +16,27 @@ import {
   PlayfulHeroWave,
 } from "@/components/illustrations/HeroDoodles";
 
-const benefits = [
+const benefitStyles = [
   {
     icon: ShieldCheck,
-    label: "Privacy-minded",
     color: "text-[#568400]",
     bg: "bg-[#ebf5c8]",
   },
   {
     icon: UsersRound,
-    label: "Made for Moroccan families",
     color: "text-[#b56c00]",
     bg: "bg-[#fff0c4]",
   },
   {
     icon: School,
-    label: "Built for schools",
     color: "text-[#c95700]",
     bg: "bg-[#fce6d7]",
   },
 ];
 
 export function HeroSection() {
+  const t = useTranslations("Hero");
+  const benefitLabels = t.raw("benefits") as string[];
   const reduced = useReducedMotion();
   const group: Variants = {
     hidden: {},
@@ -68,8 +68,8 @@ export function HeroSection() {
             variants={item}
             className="relative mb-7 inline-flex -rotate-2 items-center gap-2 rounded-xl border border-[#e6e9b3] bg-[#f3f6d8] px-4 py-2 text-[11px] font-extrabold tracking-[.11em] text-[#52651c] sm:text-xs"
           >
-            EVERY SCHOOL DAY, CLOSER
-            <DoodleRays className="absolute -right-8 -top-4 size-9 rotate-[95deg] text-[#ff7900]" />
+            {t("eyebrow")}
+            <DoodleRays className="absolute -top-4 -end-8 size-9 rotate-[95deg] text-[#ff7900]" />
           </motion.div>
 
           <motion.h1
@@ -77,16 +77,16 @@ export function HeroSection() {
             variants={item}
             className="relative m-0 font-display text-[clamp(2.55rem,9.4vw,4.3rem)] font-extrabold leading-[1.04] tracking-[-.052em] sm:text-[clamp(3.5rem,7.4vw,5rem)] lg:text-[clamp(2.7rem,4.65vw,5.7rem)] 2xl:leading-[1.01]"
           >
-            <DoodleRays className="absolute -left-12 -top-7 hidden size-12 -rotate-12 text-[#b1cf25] xl:block" />
-            Stay close to your
-            <br className="hidden min-[1280px]:block" /> child&apos;s{" "}
+            <DoodleRays className="absolute -start-12 -top-7 hidden size-12 -rotate-12 text-[#b1cf25] xl:block" />
+            {t("titleStart")}
+            <br className="hidden min-[1280px]:block" /> {t("titleMiddle")}{" "}
             <span className="relative inline-block whitespace-nowrap text-[#e96600]">
-              school day.
+              {t("titleAccent")}
               <motion.svg
                 viewBox="0 0 300 22"
                 preserveAspectRatio="none"
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-2 left-0 h-3 w-full overflow-visible text-[#b9d72d] sm:-bottom-3 sm:h-4"
+                className="pointer-events-none absolute -bottom-2 start-0 h-3 w-full overflow-visible text-[#b9d72d] sm:-bottom-3 sm:h-4"
               >
                 <motion.path
                   d="M4 15 Q77 2 149 10 T296 7"
@@ -109,8 +109,7 @@ export function HeroSection() {
             variants={item}
             className="mt-7 max-w-[35rem] text-base leading-[1.6] text-[#62574f] sm:mx-auto sm:mt-9 sm:text-xl lg:mx-0 lg:text-[clamp(1rem,1.45vw,1.35rem)]"
           >
-            Track the school bus in real time, follow your children&apos;s
-            academic progress, and manage all your children in one place.
+            {t("description")}
           </motion.p>
 
           <motion.div
@@ -118,8 +117,8 @@ export function HeroSection() {
             className="mt-8 flex flex-col items-stretch gap-3 min-[480px]:flex-row min-[480px]:flex-wrap sm:max-lg:justify-center"
           >
             <AppButton className="group min-h-[58px] gap-3 bg-[#df5d00] px-6 text-[15px] font-extrabold shadow-[0_9px_0_#f3d5aa] hover:bg-[#c95000] hover:shadow-[0_5px_0_#f3d5aa] active:translate-y-1 motion-reduce:transform-none sm:text-base">
-              Get Started for Free{" "}
-              <ArrowRight className="size-5 transition-transform group-hover:translate-x-1 motion-reduce:transform-none" />
+              {t("primaryCta")}{" "}
+              <ArrowRight className="size-5 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1 motion-reduce:transform-none" />
             </AppButton>
             <AppButton
               secondary
@@ -129,7 +128,7 @@ export function HeroSection() {
               <span className="grid size-7 place-items-center rounded-full bg-[#fce6d7] text-[#b54c00]">
                 <Play size={12} fill="currentColor" />
               </span>
-              See How It Works
+              {t("secondaryCta")}
             </AppButton>
           </motion.div>
 
@@ -137,8 +136,8 @@ export function HeroSection() {
             variants={item}
             className="mt-10 flex flex-wrap gap-x-5 gap-y-3 sm:max-lg:justify-center xl:gap-x-6"
           >
-            {benefits.map(({ icon: Icon, label, color, bg }) => (
-              <div key={label} className="flex items-center gap-2">
+            {benefitStyles.map(({ icon: Icon, color, bg }, index) => (
+              <div key={benefitLabels[index]} className="flex items-center gap-2">
                 <span
                   className={`grid size-9 shrink-0 place-items-center rounded-[12px] ${bg} ${color}`}
                 >
@@ -148,8 +147,8 @@ export function HeroSection() {
                     aria-hidden="true"
                   />
                 </span>
-                <span className="max-w-[105px] text-left text-xs font-extrabold leading-snug xl:text-[13px]">
-                  {label}
+                <span className="max-w-[120px] text-start text-xs font-extrabold leading-snug xl:text-[13px]">
+                  {benefitLabels[index]}
                 </span>
               </div>
             ))}

@@ -3,11 +3,13 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Check, Heart, Sparkles } from "lucide-react";
+import { useTranslations } from "next-intl";
 import {
   DoodleRays,
   FlightDoodle,
   HeroSkyline,
 } from "@/components/illustrations/HeroDoodles";
+import { FloatingArtwork } from "@/components/ui/FloatingArtwork";
 import { HeroPhonePreview } from "./HeroPhonePreview";
 
 const decorations = [
@@ -38,6 +40,7 @@ const decorations = [
 ];
 
 export function HeroVisual() {
+  const t = useTranslations("Hero");
   const reduced = useReducedMotion();
   return (
     <div className="relative isolate mx-auto aspect-[1.08] w-full min-w-0 [container-type:inline-size] sm:max-lg:w-[86%] lg:mx-0 lg:w-full">
@@ -84,14 +87,20 @@ export function HeroVisual() {
           ease: "easeOut",
         }}
       >
-        <Image
-          src="/images/hero/mother-child.png"
-          alt="Smiling mother and her school-age son with his backpack"
-          fill
-          priority
-          sizes="(min-width: 1024px) 32vw, 60vw"
-          className="object-contain object-bottom"
-        />
+        <FloatingArtwork
+          className="relative size-full"
+          distance={5}
+          duration={5.2}
+        >
+          <Image
+            src="/images/hero/mother-child.png"
+            alt={t("familyPhotoAlt")}
+            fill
+            priority
+            sizes="(min-width: 1024px) 32vw, 60vw"
+            className="object-contain object-bottom"
+          />
+        </FloatingArtwork>
       </motion.div>
       <motion.div
         className="absolute right-[10%] top-[8%] z-[5] w-[43%] origin-bottom [font-size:1.88cqw]"
@@ -103,7 +112,15 @@ export function HeroVisual() {
             : { type: "spring", stiffness: 105, damping: 19, delay: 0.25 }
         }
       >
-        <HeroPhonePreview />
+        <FloatingArtwork
+          className="relative"
+          delay={0.45}
+          distance={6}
+          duration={4.8}
+          rotate={0.8}
+        >
+          <HeroPhonePreview />
+        </FloatingArtwork>
       </motion.div>
       {decorations.map(({ name, position, rotate, delay }) => (
         <motion.div
@@ -128,8 +145,8 @@ export function HeroVisual() {
                 : { y: [0, -8, 0], rotate: [0, 4, 0] }
             }
             transition={{
-              duration: 2.6,
-              repeat: reduced ? 0 : 2,
+              duration: 4.2,
+              repeat: reduced ? 0 : Infinity,
               delay: reduced ? 0 : delay + 0.55,
               ease: "easeInOut",
             }}
@@ -168,9 +185,9 @@ export function HeroVisual() {
           <Check className="size-[3cqw]" strokeWidth={3} />
         </span>
         <span className="leading-tight">
-          <b className="block">Boarding confirmed!</b>
+          <b className="block">{t("boardingConfirmed")}</b>
           <small className="text-[.8em] text-brand-muted">
-            Example notification
+            {t("justNow")}
           </small>
         </span>
       </motion.div>

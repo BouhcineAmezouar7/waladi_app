@@ -1,0 +1,23 @@
+import { hasLocale } from "next-intl";
+import { getRequestConfig } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { routing } from "./routing";
+
+export default getRequestConfig(async ({ requestLocale }) => {
+  const requested = await requestLocale;
+  if (!requested || !hasLocale(routing.locales, requested)) notFound();
+
+  return {
+    locale: requested,
+    messages: (await import(`../../messages/${requested}.json`)).default,
+    timeZone: "Africa/Casablanca",
+    formats: {
+      dateTime: {
+        short: { day: "numeric", month: "short", year: "numeric" },
+      },
+      number: {
+        percent: { style: "percent", maximumFractionDigits: 0 },
+      },
+    },
+  };
+});

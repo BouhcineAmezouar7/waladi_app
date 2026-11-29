@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
-import { journeySteps } from "@/data/landing";
+import { useTranslations } from "next-intl";
 import { AppButton } from "@/components/ui/AppButton";
+import { FloatingArtwork } from "@/components/ui/FloatingArtwork";
 import {
   SectionEyebrow,
   SectionTitle,
@@ -13,7 +14,6 @@ import {
 const artwork = [
   {
     src: "/images/generated/account-mother-daughter.png",
-    alt: "A mother and daughter setting up their family account together",
     shape: "bg-[#d9ec83] rounded-[48%_52%_40%_60%/55%_38%_62%_45%] -rotate-6",
     image: "inset-x-[5%] top-0 bottom-0",
     fit: "object-bottom",
@@ -21,7 +21,6 @@ const artwork = [
   },
   {
     src: "/images/generated/home-school-route.png",
-    alt: "A school and a home connected by a route",
     shape: "bg-[#ffdc79] rounded-[44%_56%_58%_42%/44%_53%_47%_56%] rotate-6",
     image: "inset-x-0 top-[5%] bottom-[5%]",
     fit: "object-center",
@@ -29,7 +28,6 @@ const artwork = [
   },
   {
     src: "/images/generated/how-it-works-bus.png",
-    alt: "A yellow school bus",
     shape: "bg-[#cbe8f7] rounded-[58%_42%_48%_52%/47%_57%_43%_53%] -rotate-6",
     image: "inset-x-[8%] top-[12%] bottom-[8%]",
     fit: "object-center",
@@ -37,7 +35,7 @@ const artwork = [
   },
 ] as const;
 
-type Step = (typeof journeySteps)[number];
+type Step = { number: string; title: string; description: string; alt: string };
 
 function JourneyStep({ step, index }: { step: Step; index: number }) {
   const reduced = useReducedMotion();
@@ -57,15 +55,19 @@ function JourneyStep({ step, index }: { step: Step; index: number }) {
           transition={{ duration: 0.65, delay: index * 0.1, ease: "easeOut" }}
           className="absolute inset-0"
         >
-          <div className={`absolute ${art.image}`}>
+          <FloatingArtwork
+            className={`absolute ${art.image}`}
+            delay={index * 0.3}
+            duration={4.4 + index * 0.25}
+          >
             <Image
               src={art.src}
-              alt={art.alt}
+              alt={step.alt}
               fill
               sizes="(min-width: 1024px) 30vw, (min-width: 640px) 42vw, 44vw"
               className={`object-contain ${art.fit} motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:scale-[1.04]`}
             />
-          </div>
+          </FloatingArtwork>
         </motion.div>
         <span
           aria-hidden="true"
@@ -115,6 +117,8 @@ function JourneyStep({ step, index }: { step: Step; index: number }) {
 }
 
 export function HowItWorksSection() {
+  const t = useTranslations("HowItWorks");
+  const journeySteps = t.raw("steps") as Step[];
   const reduced = useReducedMotion();
 
   return (
@@ -134,16 +138,16 @@ export function HowItWorksSection() {
       <div className="relative flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-end">
         <div>
           <SectionEyebrow className="mb-4 text-[#607b20]">
-            SIMPLE FROM THE START
+            {t("eyebrow")}
           </SectionEyebrow>
           <SectionTitle
             id="how-title"
             className="max-w-4xl text-[clamp(38px,5vw,70px)] leading-[1.06]"
           >
-            Three little steps.
+            {t("titleLine1")}
             <br />
             <span className="relative inline-block">
-              One connected day.
+              {t("titleLine2")}
               <motion.svg
                 aria-hidden="true"
                 viewBox="0 0 440 18"
@@ -166,7 +170,7 @@ export function HowItWorksSection() {
           </SectionTitle>
         </div>
         <p className="max-w-sm text-base leading-relaxed text-brand-muted sm:text-lg lg:pb-1">
-          Getting closer to their school day should be the easy part.
+          {t("description")}
         </p>
       </div>
       <div className="relative mt-9 rounded-[32px] bg-[#fff0cf] px-4 py-7 sm:mt-12 sm:rounded-[44px] sm:px-8 sm:py-9 lg:px-10 lg:py-10">
@@ -207,18 +211,17 @@ export function HowItWorksSection() {
       </div>
       <div className="mt-7 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center lg:mt-9">
         <p className="flex items-center gap-2 font-rounded text-base font-bold text-[#697c28]">
-          <Sparkles aria-hidden="true" size={19} /> A little simpler for the
-          whole family.
+          <Sparkles aria-hidden="true" size={19} /> {t("closing")}
         </p>
         <AppButton
           href="#contact"
           className="group w-full whitespace-normal text-center sm:w-auto"
         >
-          Get Started{" "}
+          {t("cta")}{" "}
           <ArrowRight
             aria-hidden="true"
             size={19}
-            className="shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+            className="shrink-0 rtl:rotate-180 motion-safe:transition-transform motion-safe:group-hover:translate-x-1 rtl:motion-safe:group-hover:-translate-x-1"
           />
         </AppButton>
       </div>

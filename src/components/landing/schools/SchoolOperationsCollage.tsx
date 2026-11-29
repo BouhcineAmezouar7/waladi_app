@@ -3,13 +3,17 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { BusFront, CalendarCheck, MessageCircleMore } from "lucide-react";
+import { useFormatter, useTranslations } from "next-intl";
 import { attendanceBars } from "@/data/landing";
+import { FloatingArtwork } from "@/components/ui/FloatingArtwork";
 
 export function SchoolOperationsCollage() {
+  const t = useTranslations("ForSchools");
+  const format = useFormatter();
   const reduced = useReducedMotion();
 
   return (
-    <div className="relative isolate flex min-w-0 flex-col justify-end px-3 pb-3 sm:px-6 sm:pb-6 lg:pl-0 lg:pr-5 lg:pt-5 xl:pr-7 xl:pt-7">
+    <div className="relative isolate flex min-w-0 flex-col justify-end px-3 pb-3 sm:px-6 sm:pb-6 lg:ps-0 lg:pe-5 lg:pt-5 xl:pe-7 xl:pt-7">
       {/* The portrait is one visual scene. Only its decorative layers are absolute. */}
       <div className="relative isolate aspect-[1.18] min-w-0 overflow-hidden rounded-t-[26px] bg-[#f8e9bd] sm:aspect-[1.42] sm:rounded-t-[38px] lg:aspect-[1.15] xl:aspect-[1.24]">
         <div
@@ -36,13 +40,15 @@ export function SchoolOperationsCollage() {
           transition={{ duration: reduced ? 0 : 0.65, ease: "easeOut" }}
           className="absolute inset-x-[12%] bottom-0 top-[5%] z-[2]"
         >
-          <Image
-            src="/images/school/teacher.png"
-            alt="A school administrator holding a tablet"
-            fill
-            className="object-contain object-bottom"
-            sizes="(max-width: 1023px) 75vw, 35vw"
-          />
+          <FloatingArtwork className="relative size-full" distance={5} duration={5.1}>
+            <Image
+              src="/images/school/teacher.png"
+              alt={t("photoAlt")}
+              fill
+              className="object-contain object-bottom"
+              sizes="(max-width: 1023px) 75vw, 35vw"
+            />
+          </FloatingArtwork>
         </motion.div>
         <motion.div
           aria-hidden="true"
@@ -80,7 +86,7 @@ export function SchoolOperationsCollage() {
               fontWeight="bold"
               fill="#517124"
             >
-              TOGETHER
+              {t("together")}
             </text>
           </svg>
         </motion.div>
@@ -88,7 +94,7 @@ export function SchoolOperationsCollage() {
       {/* One integrated status ribbon, not a second dashboard made of cards. */}
       <div className="relative z-10 rounded-b-[26px] bg-[#fffdf6] px-4 py-4 sm:rounded-b-[38px] sm:px-5 sm:py-5">
         <p className="mb-3 text-[10px] font-extrabold uppercase tracking-[.13em] text-[#766653]">
-          School workspace · Illustrative preview
+          {t("preview")}
         </p>
         <div className="grid grid-cols-2 gap-3 divide-x divide-[#e7ddca]">
           <div className="min-w-0">
@@ -98,11 +104,11 @@ export function SchoolOperationsCollage() {
                 className="shrink-0"
                 aria-hidden="true"
               />{" "}
-              Attendance
+              {t("attendance")}
             </div>
             <div className="mt-2 flex items-end gap-2">
               <strong className="font-display text-[clamp(2rem,3.4vw,3rem)] leading-none tracking-tight text-[#283d1d]">
-                94%
+                <bdi>{format.number(0.94, { style: "percent", maximumFractionDigits: 0 })}</bdi>
               </strong>
               <div
                 aria-hidden="true"
@@ -125,18 +131,18 @@ export function SchoolOperationsCollage() {
               </div>
             </div>
             <p className="mt-1 text-xs text-[#62574f]">
-              Students present · 486 students
+              {t("students")}
             </p>
           </div>
-          <div className="min-w-0 pl-3 sm:pl-5">
+          <div className="min-w-0 ps-3 sm:ps-5">
             <div className="flex items-center gap-1.5 text-xs font-bold text-[#9b510d]">
               <BusFront size={16} className="shrink-0" aria-hidden="true" />{" "}
-              Transport
+              {t("transport")}
             </div>
             <strong className="mt-2 block font-display text-[clamp(2rem,3.4vw,3rem)] leading-none tracking-tight text-[#283d1d]">
-              12
+              <bdi>{format.number(12)}</bdi>
             </strong>
-            <p className="mt-1 text-xs text-[#62574f]">Active school buses</p>
+            <p className="mt-1 text-xs text-[#62574f]">{t("activeBuses")}</p>
           </div>
         </div>
         <div className="mt-4 flex items-start gap-2.5 border-t border-[#e7ddca] pt-3">
@@ -147,9 +153,9 @@ export function SchoolOperationsCollage() {
           />
           <div className="min-w-0 text-xs leading-relaxed text-[#62574f]">
             <span className="font-bold text-[#281a13]">
-              Example parent message:{" "}
+              {t("messageLabel")}{" "}
             </span>
-            “The bus arrived safely. Thank you!”
+            {t("message")}
           </div>
         </div>
       </div>

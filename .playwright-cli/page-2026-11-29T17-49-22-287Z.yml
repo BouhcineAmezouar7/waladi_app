@@ -1,0 +1,506 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - link "العودة إلى الصفحة الرئيسية لولادي" [ref=f1e5] [cursor=pointer]:
+        - /url: "#top"
+        - generic [ref=f1e6]: Wladi
+      - navigation "التنقل الرئيسي" [ref=f1e7]:
+        - link "الرئيسية" [ref=f1e8] [cursor=pointer]:
+          - /url: "#top"
+        - link "المميزات" [ref=f1e11] [cursor=pointer]:
+          - /url: "#features"
+        - link "لأولياء الأمور" [ref=f1e12] [cursor=pointer]:
+          - /url: "#parents"
+        - link "للمؤسسات التعليمية" [ref=f1e13] [cursor=pointer]:
+          - /url: "#schools"
+        - link "تواصل معنا" [ref=f1e14] [cursor=pointer]:
+          - /url: "#contact"
+      - generic [ref=f1e15]:
+        - button "تغيير اللغة" [ref=f1e17]:
+          - generic [ref=f1e23]: العربية
+        - link "ابدأ الآن" [ref=f1e26] [cursor=pointer]:
+          - /url: "#contact"
+  - main [ref=f1e29]:
+    - region "كن قريبًا من تفاصيل يوم طفلك الدراسي." [ref=f1e30]:
+      - generic [ref=f1e31]:
+        - generic [ref=f1e32]:
+          - generic [ref=f1e33]: أقرب إلى كل تفاصيل يومهم الدراسي
+          - heading [level=1] [ref=f1e34]:
+            - text: كن قريبًا من تفاصيل يوم طفلك
+            - generic [ref=f1e35]: الدراسي.
+          - paragraph [ref=f1e36]: تتبّع الحافلة المدرسية مباشرة، واطّلع على تقدم أبنائك الدراسي، وأدر كل ما يخصهم من مكان واحد.
+          - generic [ref=f1e37]:
+            - link "ابدأ مجانًا" [ref=f1e38] [cursor=pointer]:
+              - /url: "#contact"
+            - link "اكتشف كيف يعمل" [ref=f1e41] [cursor=pointer]:
+              - /url: "#features"
+          - generic [ref=f1e45]:
+            - generic [ref=f1e46]: خصوصيتكم أولويتنا
+            - generic [ref=f1e52]: مصمم للأسر المغربية
+            - generic [ref=f1e59]: مبني للمؤسسات التعليمية
+        - generic [ref=f1e67]:
+          - img "أم مغربية مبتسمة مع ابنها مرتديًا حقيبته المدرسية" [ref=f1e72]
+          - generic [ref=f1e76]:
+            - generic [ref=f1e78]: Wladi
+            - generic [ref=f1e86]:
+              - paragraph [ref=f1e87]: صباح الخير،
+              - generic [ref=f1e88]: Amina 👋
+            - generic [ref=f1e89]:
+              - generic [ref=f1e101]:
+                - generic [ref=f1e102]: الحافلة المدرسية
+                - generic [ref=f1e103]: "الوصول خلال: 8 دقائق"
+              - generic [ref=f1e104]: في الطريق
+            - generic [ref=f1e124]: أبنائي (2)
+            - generic [ref=f1e125]:
+              - generic [ref=f1e136]:
+                - generic [ref=f1e137]: ياسين
+                - text: السنة الرابعة
+              - generic [ref=f1e150]:
+                - generic [ref=f1e151]: سلمى
+                - text: السنة الأولى
+            - generic [ref=f1e154]:
+              - generic [ref=f1e160]:
+                - generic [ref=f1e161]: التقدم الدراسي
+                - generic [ref=f1e162]: 85‎%‎
+              - generic [ref=f1e175]:
+                - generic [ref=f1e176]: الحضور والغياب
+                - generic [ref=f1e177]: 97‎%‎
+            - paragraph [ref=f1e178]: معاينة توضيحية
+          - generic [ref=f1e188]:
+            - generic [ref=f1e189]: تم تأكيد الصعود!
+            - text: الآن
+    - region "تفاصيل صغيرة. راحة بال كبيرة." [ref=f1e190]:
+      - generic [ref=f1e191]:
+        - generic [ref=f1e192]:
+          - paragraph [ref=f1e193]: لكل لحظة من اليوم الدراسي
+          - heading [level=2] [ref=f1e194]:
+            - text: تفاصيل صغيرة.
+            - generic [ref=f1e195]: راحة بال كبيرة.
+        - paragraph [ref=f1e197]: تابع الرحلة من مسار الصباح إلى وقت الواجبات، ضمن تجربة أسرية دافئة ومترابطة.
+      - generic [ref=f1e201]:
+        - article [ref=f1e202]:
+          - generic [ref=f1e203]:
+            - generic [ref=f1e204]: رحلة الصباح
+            - generic [aria-hidden] [ref=f1e210]: "01"
+          - generic [aria-hidden]:
+            - generic:
+              - generic:
+                - generic: الحافلة المدرسية
+                - text: تصل خلال 8 دقائق
+          - generic [ref=f1e211]:
+            - generic [ref=f1e212]:
+              - heading "تتبع الحافلة مباشرة" [level=3] [ref=f1e213]
+              - paragraph [ref=f1e214]: اعرف مكان الحافلة المدرسية وموعد وصولها، وتلقَّ تأكيد صعود طفلك.
+            - link "اكتشف تتبع الحافلة مباشرة" [ref=f1e215] [cursor=pointer]:
+              - /url: "#parents"
+        - article [ref=f1e219]:
+          - generic [ref=f1e220]:
+            - generic [ref=f1e221]: فضاء الأسرة
+            - generic [aria-hidden] [ref=f1e227]: "02"
+          - generic [aria-hidden]:
+            - generic:
+              - paragraph: أبنائي (2)
+              - generic:
+                - generic: "Y"
+                - generic:
+                  - generic: ياسين
+                  - text: في المدرسة
+              - generic:
+                - generic: S
+                - generic:
+                  - generic: سلمى
+                  - text: على متن الحافلة
+            - generic: ✦
+          - generic [ref=f1e228]:
+            - generic [ref=f1e229]:
+              - heading "لوحة الأسرة" [level=3] [ref=f1e230]
+              - paragraph [ref=f1e231]: كل طفل ومدرسة مشاركة وتحديث وتذكير في فضاء هادئ واحد.
+            - link "اكتشف لوحة الأسرة" [ref=f1e232] [cursor=pointer]:
+              - /url: "#parents"
+        - article [ref=f1e236]:
+          - generic [ref=f1e237]:
+            - generic [ref=f1e238]: إنجازات صغيرة
+            - generic [aria-hidden] [ref=f1e241]: "03"
+          - generic [aria-hidden]:
+            - generic:
+              - generic: الرياضيات
+              - generic: 17/20
+            - generic: ✧
+          - generic [ref=f1e242]:
+            - generic [ref=f1e243]:
+              - heading "التقدم الدراسي" [level=3] [ref=f1e244]
+              - paragraph [ref=f1e245]: اطّلع على النقط والواجبات وملاحظات المعلمين والحضور في لمحة واحدة.
+            - link "اكتشف التقدم الدراسي" [ref=f1e246] [cursor=pointer]:
+              - /url: "#parents"
+        - article [ref=f1e250]:
+          - generic [ref=f1e251]:
+            - generic [ref=f1e252]: ابقَ على اطلاع
+            - generic [aria-hidden] [ref=f1e256]: "04"
+          - generic [aria-hidden]:
+            - generic:
+              - generic: T
+              - generic:
+                - generic: المعلم
+                - text: عمل رائع اليوم!
+            - generic: شكرًا لك! ♡
+          - generic [ref=f1e257]:
+            - generic [ref=f1e258]:
+              - heading "التواصل المدرسي" [level=3] [ref=f1e259]
+              - paragraph [ref=f1e260]: توصل بالتحديثات والإعلانات والمواعيد والرسائل المهمة.
+            - link "اكتشف التواصل المدرسي" [ref=f1e261] [cursor=pointer]:
+              - /url: "#parents"
+        - article [ref=f1e265]:
+          - generic [ref=f1e266]:
+            - generic [ref=f1e267]: مواصلة التعلم
+            - generic [aria-hidden] [ref=f1e271]: "05"
+          - generic [aria-hidden]:
+            - generic: تم إنجاز الواجب!
+            - generic: ✦
+          - generic [ref=f1e272]:
+            - generic [ref=f1e273]:
+              - heading "الواجبات والتعلم" [level=3] [ref=f1e274]
+              - paragraph [ref=f1e275]: تابع الواجبات وأنشطة التدريب والموارد التعليمية بسهولة.
+            - link "اكتشف الواجبات والتعلم" [ref=f1e276] [cursor=pointer]:
+              - /url: "#parents"
+      - generic [ref=f1e280]:
+        - generic [aria-hidden] [ref=f1e281]: ✦
+        - text: تطبيق واحد صغير لكل تفاصيل اليوم الدراسي.
+        - generic [aria-hidden] [ref=f1e282]: ✦
+    - region "انتظار أقل. ولحظات أجمل." [ref=f1e283]:
+      - generic [ref=f1e284]:
+        - generic [ref=f1e285]:
+          - paragraph [ref=f1e286]: نقل مدرسي ذكي
+          - heading [level=2] [ref=f1e291]:
+            - text: انتظار أقل.
+            - generic [ref=f1e292]: ولحظات أجمل.
+          - paragraph [ref=f1e293]: لا مزيد من الانتظار في الخارج. اعرف متى تقترب الحافلة، وتابع رحلتها، وتوصل بتحديث عند صعود طفلك أو نزوله.
+          - list [ref=f1e294]:
+            - listitem [ref=f1e295]:
+              - generic [ref=f1e301]:
+                - heading "اخرج في الوقت المناسب" [level=3] [ref=f1e302]
+                - paragraph [ref=f1e303]: موقع الحافلة ووقت الوصول المتوقع مباشرة.
+            - listitem [ref=f1e304]:
+              - generic [ref=f1e311]:
+                - heading "تابع كل محطة صغيرة" [level=3] [ref=f1e312]
+                - paragraph [ref=f1e313]: تأكيد الصعود والنزول من الحافلة.
+            - listitem [ref=f1e314]:
+              - generic [ref=f1e321]:
+                - heading "تنبيهات في وقتها" [level=3] [ref=f1e322]
+                - paragraph [ref=f1e323]: إشعارات مفيدة طوال الرحلة.
+          - link "اكتشف النقل المدرسي الذكي" [ref=f1e324] [cursor=pointer]:
+            - /url: "#contact"
+          - paragraph [ref=f1e327]: يتتبع ولادي مسار الحافلة المدرسية، وليس الموقع الشخصي لطفلك عبر GPS.
+        - generic [ref=f1e331]:
+          - generic [ref=f1e332]:
+            - generic [ref=f1e335]:
+              - generic [ref=f1e336]: مغامرة الصباح
+              - generic [ref=f1e337]: مسار توضيحي
+            - generic [ref=f1e356]:
+              - generic [ref=f1e357]: نقطة الصعود والنزول
+              - generic [ref=f1e358]: في الطريق
+              - generic [ref=f1e359]: المدرسة
+          - generic [ref=f1e360]:
+            - generic [ref=f1e361]:
+              - generic [ref=f1e362]: تجربة تفاعلية
+              - generic [ref=f1e364]:
+                - text: الحافلة 02 ·
+                - generic [ref=f1e365]: 1/3
+            - generic [ref=f1e367]:
+              - generic [ref=f1e368]:
+                - paragraph [ref=f1e369]: حتى موعد الصعود
+                - heading "8 دقائق" [level=3] [ref=f1e370]
+              - generic [ref=f1e371]:
+                - paragraph [ref=f1e372]: حان وقت حمل حقيبتك!
+                - paragraph [ref=f1e373]: الحافلة المدرسية 02 تقترب من نقطة الصعود.
+            - group "اختر مثالًا لحدث في رحلة الحافلة المدرسية" [ref=f1e374]:
+              - button "7:30 ص الحافلة تقترب" [pressed] [ref=f1e375]:
+                - generic [ref=f1e380]:
+                  - generic [ref=f1e381]: 7:30 ص
+                  - generic [ref=f1e382]: الحافلة تقترب
+              - button "7:38 ص تم تأكيد الصعود" [ref=f1e383]:
+                - generic [ref=f1e389]:
+                  - generic [ref=f1e390]: 7:38 ص
+                  - generic [ref=f1e391]: تم تأكيد الصعود
+              - button "7:46 ص الوصول إلى المدرسة" [ref=f1e392]:
+                - generic [ref=f1e399]:
+                  - generic [ref=f1e400]: 7:46 ص
+                  - generic [ref=f1e401]: الوصول إلى المدرسة
+            - generic [ref=f1e402]:
+              - paragraph [ref=f1e403]: الأوقات والحالات توضيحية فقط، ولا يوجد اتصال مباشر بنظام GPS.
+              - button "اللحظة التالية" [ref=f1e404]
+    - region "كل طفل. كل تحديث. قريب منك." [ref=f1e407]:
+      - generic [ref=f1e410]:
+        - generic [ref=f1e411]:
+          - paragraph [ref=f1e412]: فضاء واحد للأسرة
+          - heading "كل طفل. كل تحديث. قريب منك." [level=2] [ref=f1e413]
+          - paragraph [ref=f1e414]: يمكن لأولياء الأمور الموثقين متابعة أبنائهم في مؤسسات تعليمية مشاركة مختلفة، مع جمع النقل والتعلم والرسائل المدرسية المهمة في فضاء هادئ واحد.
+          - list [ref=f1e415]:
+            - listitem [ref=f1e416]: نظرة واحدة لكل طفل
+            - listitem [ref=f1e420]: ملاحظات المعلمين وأخبار المدرسة
+            - listitem [ref=f1e424]: الواجبات والنقط والحضور
+          - link "اكتشف فضاء الأسرة" [ref=f1e428] [cursor=pointer]:
+            - /url: "#contact"
+          - paragraph [ref=f1e435]:
+            - strong [ref=f1e436]: ولوج موثّق للأسرة
+            - text: المعلومات مخصصة لأولياء الأمور الموثقين وموظفي المدرسة المخولين، وفقًا لدور كل منهم.
+        - generic [ref=f1e437]:
+          - img "طفلان مغربيان مبتسمان يحملان حقيبتيهما المدرسيتين" [ref=f1e443]
+          - generic [ref=f1e444]: معًا ↜
+          - generic [ref=f1e445]:
+            - generic [ref=f1e446]:
+              - generic "صورة الملف الشخصي لـياسين" [ref=f1e447]: ي
+              - generic [ref=f1e449]:
+                - strong [ref=f1e450]: ياسين
+                - text: السنة الرابعة
+            - generic [ref=f1e451]:
+              - generic "صورة الملف الشخصي لـسلمى" [ref=f1e452]: س
+              - generic [ref=f1e454]:
+                - strong [ref=f1e455]: سلمى
+                - text: السنة الأولى
+            - generic [ref=f1e456]:
+              - generic "صورة الملف الشخصي لـآية" [ref=f1e457]: آ
+              - generic [ref=f1e459]:
+                - strong [ref=f1e460]: آية
+                - text: السنة السادسة
+          - generic [ref=f1e461]:
+            - article [ref=f1e462]:
+              - generic [ref=f1e471]:
+                - text: ملاحظة المعلم
+                - heading "أسبوع مميز في العلوم" [level=3] [ref=f1e472]
+                - paragraph [ref=f1e473]: طرح ياسين أسئلة ذكية وساعد مجموعته اليوم.
+            - article [ref=f1e474]:
+              - generic [ref=f1e489]:
+                - text: إعلان المدرسة
+                - heading "زيارة المتحف · الخميس" [level=3] [ref=f1e490]
+                - paragraph [ref=f1e491]: يرجى تذكر قنينة الماء واستمارة الموافقة الموقعة.
+            - article [ref=f1e492]:
+              - generic [ref=f1e501]:
+                - text: إشعار لولي الأمر
+                - heading "وصلت رسالة جديدة" [level=3] [ref=f1e502]
+                - paragraph [ref=f1e503]: تظهر تحديثات المؤسسات التعليمية المشاركة في فضاء أسري واحد.
+    - region "خطوات صغيرة. وإنجازات كبيرة." [ref=f1e504]:
+      - generic [ref=f1e505]:
+        - generic [ref=f1e506]:
+          - paragraph [ref=f1e507]: نتقدم يومًا بعد يوم
+          - heading [level=2] [ref=f1e511]:
+            - text: خطوات صغيرة.
+            - generic [ref=f1e512]: وإنجازات كبيرة.
+        - paragraph [ref=f1e513]: اطّلع على التقدم وملاحظات المعلمين وبرنامج الأسبوع في مكان واحد، واكتشف لحظات تستحق الاحتفاء ونقاطًا مفيدة لبدء حديثك التالي مع طفلك.
+      - generic [ref=f1e514]:
+        - generic [ref=f1e515]:
+          - generic [ref=f1e517]:
+            - img "تلميذة مبتسمة تحمل كتبًا ملونة بفخر" [ref=f1e524]
+            - generic [ref=f1e532]: انظر كم تقدمت! ✦
+          - generic [ref=f1e535]:
+            - generic [ref=f1e536]:
+              - generic [ref=f1e537]:
+                - paragraph [ref=f1e538]: دفتر التعلم
+                - heading "التقدم الدراسي" [level=3] [ref=f1e539]
+              - generic [ref=f1e540]: معاينة توضيحية
+            - generic [ref=f1e541]:
+              - generic [ref=f1e543]:
+                - generic [ref=f1e544]: الرياضيات
+                - generic [ref=f1e545]: 92‎%‎
+              - generic [ref=f1e548]:
+                - generic [ref=f1e549]: الفرنسية
+                - generic [ref=f1e550]: 84‎%‎
+              - generic [ref=f1e553]:
+                - generic [ref=f1e554]: العلوم
+                - generic [ref=f1e555]: 88‎%‎
+            - generic [ref=f1e561]:
+              - paragraph [ref=f1e562]: مثال لملاحظة المعلم
+              - paragraph [ref=f1e563]: «فضول رائع في مادة العلوم هذا الأسبوع.»
+        - generic [ref=f1e564]:
+          - article [ref=f1e565]:
+            - generic [ref=f1e571]:
+              - heading "متابعة الواجبات" [level=3] [ref=f1e572]
+              - paragraph [ref=f1e573]: اطّلع على الواجبات ومواعيد تسليمها دون البحث في منصات متعددة.
+          - article [ref=f1e574]:
+            - generic [ref=f1e578]:
+              - heading "الموارد التعليمية" [level=3] [ref=f1e579]
+              - paragraph [ref=f1e580]: احتفظ بالمواد التي تشاركها المدرسة بالقرب من خطة طفلك الأسبوعية.
+          - article [ref=f1e581]:
+            - generic [ref=f1e588]:
+              - heading "التدريب والاستعداد للامتحانات" [level=3] [ref=f1e589]
+              - paragraph [ref=f1e590]: نظّم التمارين والتقييمات المقبلة في واجهة واضحة واحدة.
+          - article [ref=f1e591]:
+            - generic [ref=f1e596]:
+              - heading "مساعدة شخصية" [level=3] [ref=f1e597]
+              - paragraph [ref=f1e598]: "قريبًا: إرشاد مناسب للعمر ومبني على التعلم المطلوب."
+              - generic [ref=f1e599]: قريبًا
+    - region "ثلاث خطوات صغيرة. ويوم واحد مترابط." [ref=f1e600]:
+      - generic [ref=f1e601]:
+        - generic [ref=f1e602]:
+          - paragraph [ref=f1e603]: بسيط من البداية
+          - heading [level=2] [ref=f1e604]:
+            - text: ثلاث خطوات صغيرة.
+            - generic [ref=f1e605]: ويوم واحد مترابط.
+        - paragraph [ref=f1e606]: الاقتراب من تفاصيل يومهم الدراسي يجب أن يكون الجزء الأسهل.
+      - list [ref=f1e608]:
+        - listitem [ref=f1e609]:
+          - generic [ref=f1e610]:
+            - img "أم وابنتها تنشئان حساب الأسرة معًا" [ref=f1e614]
+            - generic [aria-hidden] [ref=f1e615]: "01"
+          - generic [ref=f1e616]:
+            - heading "أنشئ حساب أسرتك." [level=3] [ref=f1e617]
+            - paragraph [ref=f1e618]: مكان بسيط وخاص للانطلاق.
+        - listitem [ref=f1e619]:
+          - generic [ref=f1e620]:
+            - img "مدرسة ومنزل يصل بينهما مسار" [ref=f1e624]
+            - generic [aria-hidden] [ref=f1e625]: "02"
+          - generic [ref=f1e629]:
+            - heading "اربط أبناءك بمدارسهم." [level=3] [ref=f1e630]
+            - paragraph [ref=f1e631]: اربط كل طفل بمؤسسة تعليمية مشاركة.
+        - listitem [ref=f1e632]:
+          - generic [ref=f1e633]:
+            - img "حافلة مدرسية صفراء" [ref=f1e637]
+            - generic [aria-hidden] [ref=f1e638]: "03"
+          - generic [ref=f1e642]:
+            - heading "تابع رحلتهم المدرسية." [level=3] [ref=f1e643]
+            - paragraph [ref=f1e644]: النقل والتعلم والتحديثات معًا.
+      - generic [ref=f1e645]:
+        - paragraph [ref=f1e646]: أبسط قليلًا لكل أفراد الأسرة.
+        - link "ابدأ الآن" [ref=f1e650] [cursor=pointer]:
+          - /url: "#contact"
+    - region "إدارة أقل. ومساحة أكبر للتعليم." [ref=f1e653]:
+      - generic [ref=f1e655]:
+        - generic [ref=f1e656]:
+          - generic [ref=f1e657]: للمؤسسات التعليمية والمربين
+          - heading "إدارة أقل. ومساحة أكبر للتعليم." [level=2] [ref=f1e663]:
+            - text: إدارة أقل.
+            - generic [ref=f1e664]: ومساحة أكبر
+            - generic [ref=f1e665]: للتعليم.
+          - paragraph [ref=f1e666]: اجمع مجتمع مؤسستك التعليمية في مكان واحد، وأدر التلاميذ والموظفين والفصول والنقل والتواصل مع أولياء الأمور ضمن فضاء عمل مدروس.
+          - link "أحضر ولادي إلى مؤسستك" [ref=f1e668] [cursor=pointer]:
+            - /url: "#contact"
+        - generic [ref=f1e672]:
+          - generic [ref=f1e673]:
+            - img "مسؤولة مدرسية تحمل جهازًا لوحيًا" [ref=f1e679]
+            - generic [aria-hidden]:
+              - img:
+                - generic: معًا
+          - generic [ref=f1e680]:
+            - paragraph [ref=f1e681]: فضاء المدرسة · معاينة توضيحية
+            - generic [ref=f1e682]:
+              - generic [ref=f1e683]:
+                - generic [ref=f1e684]: الحضور
+                - strong [ref=f1e689]: 94‎%‎
+                - paragraph [ref=f1e698]: تلاميذ حاضرون · 486 تلميذًا
+              - generic [ref=f1e699]:
+                - generic [ref=f1e700]: النقل
+                - strong [ref=f1e705]: "12"
+                - paragraph [ref=f1e706]: حافلات مدرسية نشطة
+            - generic [ref=f1e710]:
+              - generic [ref=f1e711]: "مثال لرسالة ولي أمر:"
+              - text: «وصلت الحافلة بسلام، شكرًا لكم!»
+      - list [ref=f1e712]:
+        - listitem [ref=f1e713]:
+          - generic [ref=f1e718]:
+            - heading "النقل" [level=3] [ref=f1e719]
+            - paragraph [ref=f1e720]: نسّق المسارات وتحديثات الحافلات.
+        - listitem [ref=f1e721]:
+          - generic [ref=f1e725]:
+            - heading "الحضور" [level=3] [ref=f1e726]
+            - paragraph [ref=f1e727]: نظّم سجلات الحضور اليومية للتلاميذ.
+        - listitem [ref=f1e728]:
+          - generic [ref=f1e731]:
+            - heading "التعلم" [level=3] [ref=f1e732]
+            - paragraph [ref=f1e733]: اجمع الفصول والسجلات الدراسية في مكان واحد.
+        - listitem [ref=f1e734]:
+          - generic [ref=f1e737]:
+            - heading "التواصل" [level=3] [ref=f1e738]
+            - paragraph [ref=f1e739]: أبقِ أولياء الأمور وموظفي المدرسة على تواصل.
+    - region "أسئلة صغيرة. وأجوبة مفيدة." [ref=f1e740]:
+      - generic [ref=f1e741]:
+        - generic [ref=f1e742]:
+          - paragraph [ref=f1e743]: من المفيد أن تعرف
+          - heading "أسئلة صغيرة. وأجوبة مفيدة." [level=2] [ref=f1e744]
+          - paragraph [ref=f1e745]: إجابات واضحة لكل من يساهم في إنجاح اليوم الدراسي.
+          - img "فقاعات ملونة للأسئلة والأجوبة" [ref=f1e747]
+          - generic [aria-hidden] [ref=f1e748]: ↝
+        - generic [ref=f1e749]:
+          - article [ref=f1e750]:
+            - button "01 ما هو ولادي؟" [expanded] [ref=f1e751]:
+              - generic [ref=f1e752]: "01"
+              - generic [ref=f1e753]: ما هو ولادي؟
+            - paragraph [ref=f1e757]: ولادي منصة مقترحة للمدرسة والأسرة، تجمع تحديثات النقل والمعلومات الدراسية والحضور والواجبات والتواصل المدرسي في مكان واحد.
+          - article [ref=f1e758]:
+            - button "02 كيف يعمل تتبع الحافلة المدرسية؟" [ref=f1e759]:
+              - generic [ref=f1e760]: "02"
+              - generic [ref=f1e761]: كيف يعمل تتبع الحافلة المدرسية؟
+          - article [ref=f1e764]:
+            - button "03 هل يمكنني إدارة حساب أكثر من طفل؟" [ref=f1e765]:
+              - generic [ref=f1e766]: "03"
+              - generic [ref=f1e767]: هل يمكنني إدارة حساب أكثر من طفل؟
+          - article [ref=f1e770]:
+            - button "04 هل يمكن لأبنائي الدراسة في مؤسسات مختلفة؟" [ref=f1e771]:
+              - generic [ref=f1e772]: "04"
+              - generic [ref=f1e773]: هل يمكن لأبنائي الدراسة في مؤسسات مختلفة؟
+          - article [ref=f1e776]:
+            - button "05 كيف يمكن لمؤسسة تعليمية الانضمام إلى ولادي؟" [ref=f1e777]:
+              - generic [ref=f1e778]: "05"
+              - generic [ref=f1e779]: كيف يمكن لمؤسسة تعليمية الانضمام إلى ولادي؟
+          - article [ref=f1e782]:
+            - button "06 من يمكنه الاطلاع على معلومات أبنائي؟" [ref=f1e783]:
+              - generic [ref=f1e784]: "06"
+              - generic [ref=f1e785]: من يمكنه الاطلاع على معلومات أبنائي؟
+          - article [ref=f1e788]:
+            - button "07 ماذا يحدث إذا انقطع اتصال الحافلة بالإنترنت؟" [ref=f1e789]:
+              - generic [ref=f1e790]: "07"
+              - generic [ref=f1e791]: ماذا يحدث إذا انقطع اتصال الحافلة بالإنترنت؟
+    - generic [ref=f1e797]:
+      - generic [ref=f1e798]:
+        - paragraph [ref=f1e799]: نحن مستعدون عندما تكون مستعدًا
+        - heading "اجعل كل يوم دراسي أسهل قليلًا." [level=2] [ref=f1e800]
+        - paragraph [ref=f1e801]: ابقَ قريبًا من اللحظات المهمة، من مسار الصباح إلى آخر تحديث مدرسي.
+        - generic [ref=f1e802]:
+          - link "ابدأ مع ولادي" [ref=f1e803] [cursor=pointer]:
+            - /url: "#contact"
+          - link "للمؤسسات التعليمية" [ref=f1e806] [cursor=pointer]:
+            - /url: "#schools"
+        - generic [ref=f1e811]:
+          - generic [ref=f1e812]: ولوج موثّق
+          - generic [ref=f1e816]: واجهة أسرية هادئة واحدة
+      - img "طفلان مغربيان مبتسمان يحتفلان معًا" [ref=f1e823]
+  - contentinfo [ref=f1e826]:
+    - generic [ref=f1e827]:
+      - generic [ref=f1e828]:
+        - link "العودة إلى الصفحة الرئيسية لولادي" [ref=f1e829] [cursor=pointer]:
+          - /url: "#top"
+          - generic [ref=f1e830]: Wladi
+        - paragraph [ref=f1e831]: نساعد الأسر والمدارس على مشاركة يوم دراسي أكثر أمانًا وهدوءًا وترابطًا.
+        - button "تغيير اللغة" [ref=f1e833]:
+          - generic [ref=f1e839]: العربية
+      - generic [ref=f1e842]:
+        - generic [ref=f1e843]:
+          - generic [ref=f1e844]: المنتج
+          - link "المميزات" [ref=f1e845] [cursor=pointer]:
+            - /url: "#features"
+          - link "تتبع الحافلة" [ref=f1e846] [cursor=pointer]:
+            - /url: "#parents"
+          - link "لوحة الأسرة" [ref=f1e847] [cursor=pointer]:
+            - /url: "#parents"
+          - link "التقدم الدراسي" [ref=f1e848] [cursor=pointer]:
+            - /url: "#features"
+        - generic [ref=f1e849]:
+          - generic [ref=f1e850]: الحلول
+          - link "لأولياء الأمور" [ref=f1e851] [cursor=pointer]:
+            - /url: "#parents"
+          - link "للمؤسسات التعليمية" [ref=f1e852] [cursor=pointer]:
+            - /url: "#schools"
+          - link "للمعلمين" [ref=f1e853] [cursor=pointer]:
+            - /url: "#schools"
+        - generic [ref=f1e854]:
+          - generic [ref=f1e855]: الشركة
+          - link "من نحن" [ref=f1e856] [cursor=pointer]:
+            - /url: "#top"
+          - link "تواصل معنا" [ref=f1e857] [cursor=pointer]:
+            - /url: "#contact"
+          - link "سياسة الخصوصية" [ref=f1e858] [cursor=pointer]:
+            - /url: "#contact"
+          - link "شروط الاستخدام" [ref=f1e859] [cursor=pointer]:
+            - /url: "#contact"
+    - generic [ref=f1e860]:
+      - generic [ref=f1e861]: © 2026 ولادي. صُنع بعناية في المغرب.
+      - generic [aria-hidden] [ref=f1e862]: ✦ تعلّم · انمُ · تألق ✦
+  - button "Open Next.js Dev Tools" [ref=f1e869] [cursor=pointer]

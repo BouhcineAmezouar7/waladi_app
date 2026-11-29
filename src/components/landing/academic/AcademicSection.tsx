@@ -1,7 +1,9 @@
 import { Sparkles } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { AcademicLearningTrail } from "./AcademicLearningTrail";
 
 export function AcademicSection() {
+  const t = useTranslations("Academic");
   return (
     <section
       id="academic"
@@ -24,16 +26,16 @@ export function AcademicSection() {
       <div className="relative mb-8 grid items-end gap-5 lg:mb-12 lg:grid-cols-[1.25fr_.75fr] lg:gap-10">
         <div>
           <p className="mb-4 flex items-center gap-2 text-xs font-black tracking-[.14em] text-[#356a82]">
-            <Sparkles size={17} aria-hidden="true" /> GROWING, DAY BY DAY
+            <Sparkles size={17} aria-hidden="true" /> {t("eyebrow")}
           </p>
           <h2
             id="academic-title"
             className="max-w-[850px] font-display text-[clamp(2.65rem,5.3vw,5rem)] font-extrabold leading-[1.03] tracking-[-.045em]"
           >
-            Small steps.
+            {t("titleLine1")}
             <br />
             <span className="relative inline-block text-[#c8510a]">
-              Big little wins.
+              {t("titleLine2")}
               <svg
                 aria-hidden="true"
                 viewBox="0 0 360 16"
@@ -52,9 +54,7 @@ export function AcademicSection() {
           </h2>
         </div>
         <p className="max-w-lg text-base leading-relaxed text-[#435b69] sm:text-lg lg:pb-1 lg:justify-self-end">
-          See progress, teacher feedback and the week ahead in one place. Find
-          little moments worth celebrating and helpful starting points for your
-          next family conversation.
+          {t("description")}
         </p>
       </div>
       <AcademicLearningTrail />

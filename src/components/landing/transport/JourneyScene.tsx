@@ -2,11 +2,14 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { journeySteps } from "./journey-data";
+import { useTranslations } from "next-intl";
+import { FloatingArtwork } from "@/components/ui/FloatingArtwork";
+import { journeyCoordinates } from "./journey-data";
 
 export function JourneyScene({ step }: { step: number }) {
+  const t = useTranslations("Transportation");
   const reduced = useReducedMotion();
-  const current = journeySteps[step] ?? journeySteps[0];
+  const current = journeyCoordinates[step] ?? journeyCoordinates[0];
   return (
     <div className="relative isolate overflow-hidden rounded-[30px] bg-[#dceca1] px-3 pt-4 sm:rounded-[40px] sm:px-5 sm:pt-5">
       <div
@@ -19,10 +22,10 @@ export function JourneyScene({ step }: { step: number }) {
       />
       <div className="relative flex flex-wrap items-center justify-between gap-2 px-1">
         <span className="rounded-full bg-white/95 px-3 py-2 text-[11px] font-black text-[#486914] sm:text-xs">
-          {step === 3 ? "The journey home" : "The morning adventure"}
+          {step === 3 ? t("journeyHome") : t("morningAdventure")}
         </span>
         <span className="text-[10px] font-bold text-[#385719] sm:text-xs">
-          Illustrative route
+          {t("illustrativeRoute")}
         </span>
       </div>
       <div
@@ -36,13 +39,15 @@ export function JourneyScene({ step }: { step: number }) {
           viewport={{ once: true }}
           transition={{ duration: reduced ? 0 : 0.6 }}
         >
-          <Image
-            src="/images/services/school-route.png"
-            alt=""
-            fill
-            sizes="(min-width:1024px) 48vw, 90vw"
-            className="object-contain drop-shadow-[0_8px_12px_#526b2120]"
-          />
+          <FloatingArtwork className="relative size-full" duration={5} distance={5}>
+            <Image
+              src="/images/services/school-route.png"
+              alt=""
+              fill
+              sizes="(min-width:1024px) 48vw, 90vw"
+              className="object-contain drop-shadow-[0_8px_12px_#526b2120]"
+            />
+          </FloatingArtwork>
         </motion.div>
         <motion.svg
           viewBox="0 0 64 64"
@@ -98,9 +103,9 @@ export function JourneyScene({ step }: { step: number }) {
               }
               transition={{ duration: reduced ? 0 : 0.6 }}
             />
-            {journeySteps.slice(0, 3).map((stop, i) => (
+            {journeyCoordinates.map((stop, i) => (
               <circle
-                key={stop.title}
+                key={i}
                 cx={stop.x * 4}
                 cy={stop.y}
                 r="5"
@@ -128,7 +133,7 @@ export function JourneyScene({ step }: { step: number }) {
             }
             className="absolute z-10 w-[20%] max-w-[112px] -translate-x-1/2 -translate-y-[85%]"
           >
-            <div className="relative aspect-[1.4] w-full">
+            <FloatingArtwork className="relative aspect-[1.4] w-full" delay={.35} duration={4.4} distance={5}>
               <Image
                 src="/images/services/school-bus.png"
                 alt=""
@@ -136,13 +141,13 @@ export function JourneyScene({ step }: { step: number }) {
                 sizes="112px"
                 className="object-contain drop-shadow-[0_4px_3px_#32230a29]"
               />
-            </div>
+            </FloatingArtwork>
           </motion.div>
         </div>
         <div className="grid grid-cols-3 text-center text-[10px] font-extrabold text-[#596843] sm:text-xs">
-          <span>Pickup / drop-off</span>
-          <span>On the road</span>
-          <span>School</span>
+          <span>{t("pickup")}</span>
+          <span>{t("road")}</span>
+          <span>{t("school")}</span>
         </div>
       </div>
     </div>

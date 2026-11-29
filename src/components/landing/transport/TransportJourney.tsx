@@ -3,11 +3,14 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, RotateCcw } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { JourneyScene } from "./JourneyScene";
 import { SchoolDayStrip } from "./SchoolDayStrip";
-import { journeySteps } from "./journey-data";
+import type { TransportStep } from "./journey-data";
 
 export function TransportJourney() {
+  const t = useTranslations("Transportation");
+  const journeySteps = t.raw("steps") as TransportStep[];
   const [step, setStep] = useState(0);
   const reduced = useReducedMotion();
   const current = journeySteps[step];
@@ -22,10 +25,10 @@ export function TransportJourney() {
               className="size-2 rounded-full bg-[#82aa2f]"
               aria-hidden="true"
             />{" "}
-            INTERACTIVE DEMO
+            {t("interactiveDemo")}
           </span>
           <span>
-            BUS 02 · {step + 1}/{journeySteps.length}
+            {t("busNumber")} · <bdi>{step + 1}/{journeySteps.length}</bdi>
           </span>
         </div>
         <div className="min-h-[108px]" aria-live="polite" aria-atomic="true">
@@ -60,7 +63,7 @@ export function TransportJourney() {
         <SchoolDayStrip step={step} onStepChange={setStep} />
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <p className="max-w-[220px] text-[11px] leading-relaxed text-[#72583c]">
-            Sample times and statuses only. No live GPS connection.
+            {t("sampleNotice")}
           </p>
           <button
             type="button"
@@ -69,11 +72,11 @@ export function TransportJourney() {
             }
             className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#c94c00] px-4 py-2 text-xs font-black text-white transition-colors hover:bg-[#a94000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a94000] motion-reduce:transition-none sm:text-sm"
           >
-            {isLast ? "Replay journey" : "Next moment"}
+            {isLast ? t("replay") : t("next")}
             {isLast ? (
               <RotateCcw size={16} aria-hidden="true" />
             ) : (
-              <ArrowRight size={16} aria-hidden="true" />
+              <ArrowRight size={16} aria-hidden="true" className="rtl:rotate-180" />
             )}
           </button>
         </div>

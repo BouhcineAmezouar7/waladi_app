@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { BellRing, CalendarDays, MessageCircleMore } from "lucide-react";
-import { communicationItems, familyChildren } from "@/data/landing";
+import { useTranslations } from "next-intl";
+import type { CommunicationItem, FamilyChild } from "@/types/landing";
 import { Avatar } from "@/components/ui/Avatar";
+import { FloatingArtwork } from "@/components/ui/FloatingArtwork";
 import { RevealArticle, RevealDiv } from "@/components/ui/MotionElements";
 
 const messageIcons = [MessageCircleMore, CalendarDays, BellRing];
@@ -12,6 +14,9 @@ const paperStyles = [
 ];
 
 export function FamilyConstellation() {
+  const t = useTranslations("Family");
+  const familyChildren = t.raw("children") as FamilyChild[];
+  const communicationItems = t.raw("messages") as CommunicationItem[];
   return (
     <div className="relative min-h-[920px] sm:min-h-[780px] xl:min-h-[760px]">
       <svg className="absolute left-[35%] top-8 hidden h-[360px] w-[62%] text-brand-orange/70 sm:block" viewBox="0 0 600 360" fill="none" aria-hidden="true">
@@ -19,9 +24,11 @@ export function FamilyConstellation() {
       </svg>
       <div className="absolute left-0 top-24 h-[520px] w-[78%] rounded-[46%_54%_58%_42%_/_39%_43%_57%_61%] bg-[#cce83c] sm:top-28 sm:h-[570px] sm:w-[56%] xl:top-32 xl:w-[52%]" />
       <RevealDiv className="absolute left-[-5%] top-24 z-10 h-[520px] w-[72%] sm:top-20 sm:h-[620px] sm:w-[55%] xl:left-[-3%] xl:w-[50%]" direction="left">
-        <Image src="/images/family/siblings.png" alt="Two smiling Moroccan schoolchildren with backpacks" fill className="object-contain object-bottom" sizes="(max-width: 640px) 70vw, 520px" />
+        <FloatingArtwork className="relative size-full" duration={5.2} distance={5}>
+          <Image src="/images/family/siblings.png" alt={t("photoAlt")} fill className="object-contain object-bottom" sizes="(max-width: 640px) 70vw, 520px" />
+        </FloatingArtwork>
       </RevealDiv>
-      <span className="absolute left-[7%] top-20 z-20 -rotate-12 font-rounded text-lg font-black text-brand-orange sm:left-[4%]">together ↝</span>
+      <span className="absolute start-[7%] top-20 z-20 -rotate-12 font-rounded text-lg font-black text-brand-orange sm:start-[4%]">{t("together")}</span>
       <div className="absolute right-0 top-0 z-20 flex w-[70%] flex-wrap justify-end gap-2 sm:w-[66%] sm:gap-3 xl:w-[62%]">
         {familyChildren.map((child, index) => (
           <RevealDiv key={child.name} delay={index * .08} className={`flex items-center gap-2 rounded-full border border-[#eadfd2] bg-white p-2 pr-4 shadow-[0_12px_30px_rgba(73,47,22,.10)] ${index === 1 ? "mt-12" : ""}`}>

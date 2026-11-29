@@ -1,4 +1,5 @@
 import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { AppButton } from "@/components/ui/AppButton";
 import {
   SectionEyebrow,
@@ -7,6 +8,8 @@ import {
 import { FamilyConstellation } from "./FamilyConstellation";
 
 export function FamilySection() {
+  const t = useTranslations("Family");
+  const benefits = t.raw("benefits") as string[];
   return (
     <section
       id="family"
@@ -23,24 +26,18 @@ export function FamilySection() {
       />
       <div className="grid items-start gap-10 xl:grid-cols-[.72fr_1.28fr] xl:gap-12">
         <div className="xl:sticky xl:top-28">
-          <SectionEyebrow>ONE FAMILY SPACE</SectionEyebrow>
+          <SectionEyebrow>{t("eyebrow")}</SectionEyebrow>
           <SectionTitle
             id="family-title"
             className="max-w-[680px] text-[clamp(44px,5.3vw,76px)]"
           >
-            Every child. Every update. <span>Close.</span>
+            {t("title")} <span>{t("titleAccent")}</span>
           </SectionTitle>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-brand-muted">
-            Verified parents can follow children at different participating
-            schools, with transport, learning and meaningful school messages
-            gathered in one calm place.
+            {t("description")}
           </p>
           <ul className="mt-7 grid gap-3 text-sm font-extrabold text-brand-ink sm:grid-cols-2 xl:grid-cols-1">
-            {[
-              "One view for every child",
-              "Teacher notes and school news",
-              "Homework, grades and attendance",
-            ].map((item) => (
+            {benefits.map((item) => (
               <li key={item} className="flex items-center gap-2.5">
                 <CheckCircle2 className="text-[#719d16]" size={21} />
                 {item}
@@ -48,16 +45,15 @@ export function FamilySection() {
             ))}
           </ul>
           <AppButton secondary className="mt-8 w-full sm:w-auto">
-            Explore the family space <ArrowRight size={18} />
+            {t("cta")} <ArrowRight size={18} className="rtl:rotate-180" />
           </AppButton>
           <div className="mt-6 flex max-w-md items-start gap-3 rounded-2xl border border-[#dfd4c7] bg-white/70 p-4 text-xs leading-relaxed text-brand-muted">
             <ShieldCheck className="shrink-0 text-[#628a18]" size={21} />
             <p>
               <strong className="block text-brand-ink">
-                Verified family access
+                {t("accessTitle")}
               </strong>{" "}
-              Information is intended for verified parents and authorized school
-              staff according to their role.
+              {t("accessText")}
             </p>
           </div>
         </div>

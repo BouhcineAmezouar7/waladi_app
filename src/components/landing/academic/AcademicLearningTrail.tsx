@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { useFormatter, useTranslations } from "next-intl";
 import {
   BookOpen,
   CalendarCheck2,
@@ -9,7 +10,8 @@ import {
   Sparkles,
   Star,
 } from "lucide-react";
-import { learningFeatures, subjects } from "@/data/landing";
+import type { LearningFeature, SubjectProgress } from "@/types/landing";
+import { FloatingArtwork } from "@/components/ui/FloatingArtwork";
 
 const featureStyles = [
   { icon: ClipboardCheck, color: "bg-[#ffe5aa] text-[#855511]" },
@@ -19,6 +21,7 @@ const featureStyles = [
 ];
 
 function AchievementPortrait() {
+  const t = useTranslations("Academic");
   const reduced = useReducedMotion();
   return (
     <motion.div
@@ -51,13 +54,15 @@ function AchievementPortrait() {
         />
       </svg>
       <div className="absolute bottom-[4%] left-[12%] z-10 h-[92%] w-[69%]">
-        <Image
-          src="/images/children/achievement-girl.png"
-          alt="A smiling schoolgirl proudly holding colorful books"
-          fill
-          sizes="(min-width: 1024px) 33vw, 70vw"
-          className="object-contain object-bottom"
-        />
+        <FloatingArtwork className="relative size-full" distance={5} duration={5}>
+          <Image
+            src="/images/children/achievement-girl.png"
+            alt={t("photoAlt")}
+            fill
+            sizes="(min-width: 1024px) 33vw, 70vw"
+            className="object-contain object-bottom"
+          />
+        </FloatingArtwork>
       </div>
       <motion.div
         aria-hidden="true"
@@ -67,13 +72,15 @@ function AchievementPortrait() {
         viewport={{ once: true }}
         transition={{ duration: reduced ? 0 : 0.55, delay: reduced ? 0 : 0.15 }}
       >
-        <Image
-          src="/images/services/achievement-cluster.png"
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 15vw, 32vw"
-          className="object-contain drop-shadow-[0_8px_9px_#62461420]"
-        />
+        <FloatingArtwork className="relative size-full" delay={.45} duration={4.4}>
+          <Image
+            src="/images/services/achievement-cluster.png"
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 15vw, 32vw"
+            className="object-contain drop-shadow-[0_8px_9px_#62461420]"
+          />
+        </FloatingArtwork>
       </motion.div>
       <motion.div
         aria-hidden="true"
@@ -101,13 +108,16 @@ function AchievementPortrait() {
         />
       </svg>
       <div className="absolute bottom-[2%] right-[2%] z-20 max-w-[52%] rotate-3 rounded-full border-2 border-white bg-[#fefbf0] px-3 py-2 text-center font-rounded text-xs font-bold text-[#6a551d] shadow-[0_4px_12px_#62461418] sm:px-5 sm:py-3 sm:text-base">
-        Look at you grow! <span aria-hidden="true">✦</span>
+        {t("celebration")} <span aria-hidden="true">✦</span>
       </div>
     </motion.div>
   );
 }
 
 function ProgressNotebook() {
+  const t = useTranslations("Academic");
+  const format = useFormatter();
+  const subjects = t.raw("subjects") as SubjectProgress[];
   const reduced = useReducedMotion();
   return (
     <div className="min-w-0">
@@ -126,14 +136,14 @@ function ProgressNotebook() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-[10px] font-black tracking-[.13em] text-[#58758a]">
-              THE LEARNING NOTEBOOK
+              {t("notebook")}
             </p>
             <h3 className="mt-2 font-rounded text-2xl font-bold tracking-tight sm:text-3xl">
-              Learning progress
+              {t("progress")}
             </h3>
           </div>
           <span className="rounded-full bg-[#e6f0c9] px-3 py-1.5 text-[11px] font-bold text-[#49641c]">
-            Example preview
+            {t("examplePreview")}
           </span>
         </div>
         <div className="mt-5 divide-y divide-[#e9e2d6]">
@@ -145,7 +155,7 @@ function ProgressNotebook() {
               <div className="mb-2 flex items-baseline justify-between gap-3">
                 <span className="font-bold text-brand-ink">{subject.name}</span>
                 <b className="font-rounded text-xl text-[#355c70]">
-                  {subject.score}%
+                  <bdi>{format.number(subject.score / 100, { style: "percent", maximumFractionDigits: 0 })}</bdi>
                 </b>
               </div>
               <div
@@ -180,10 +190,10 @@ function ProgressNotebook() {
           </span>
           <div>
             <p className="text-[10px] font-black tracking-wider text-[#786246]">
-              EXAMPLE TEACHER NOTE
+              {t("teacherNoteLabel")}
             </p>
             <p className="mt-1 font-rounded text-sm font-bold leading-relaxed sm:text-base">
-              “Wonderful curiosity in science this week.”
+              {t("teacherNote")}
             </p>
           </div>
         </div>
@@ -193,6 +203,8 @@ function ProgressNotebook() {
 }
 
 function LearningFeatures() {
+  const t = useTranslations("Academic");
+  const learningFeatures = t.raw("features") as LearningFeature[];
   return (
     <div className="mt-9 grid gap-x-7 gap-y-5 border-t border-[#b7d2e1] pt-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:pt-8">
       {learningFeatures.map((feature, index) => {
@@ -218,7 +230,7 @@ function LearningFeatures() {
               </p>
               {feature.planned && (
                 <span className="mt-2 inline-block rounded-full border border-[#d8c8a4] bg-[#fff7df] px-2.5 py-1 text-[10px] font-black tracking-wide text-[#795c25]">
-                  PLANNED
+                  {t("planned")}
                 </span>
               )}
             </div>

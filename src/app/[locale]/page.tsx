@@ -1,3 +1,4 @@
+import { setRequestLocale } from "next-intl/server";
 import { Navbar } from "@/components/landing/navbar";
 import { HeroSection } from "@/components/landing/hero";
 import { ServicesSection } from "@/components/landing/services";
@@ -10,7 +11,9 @@ import { FAQSection } from "@/components/landing/faq";
 import { CTASection } from "@/components/landing/cta";
 import { Footer } from "@/components/landing/footer";
 
-export default function Home() {
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return (
     <>
       <Navbar />
