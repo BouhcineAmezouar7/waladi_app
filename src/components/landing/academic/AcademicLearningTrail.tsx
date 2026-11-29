@@ -1,50 +1,246 @@
-import Image from "next/image";
-import { BookOpen, CalendarCheck2, ClipboardCheck, Sparkles } from "lucide-react";
-import { learningFeatures, subjects } from "@/data/landing";
-import { RevealArticle, RevealDiv } from "@/components/ui/MotionElements";
+"use client";
 
-const noteColors = ["bg-[#fff0df]", "bg-[#f5edfb]", "bg-[#ddecfb]", "bg-[#fff7cf]"];
-const noteIcons = [ClipboardCheck, BookOpen, CalendarCheck2, Sparkles];
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  BookOpen,
+  CalendarCheck2,
+  ClipboardCheck,
+  Sparkles,
+  Star,
+} from "lucide-react";
+import { learningFeatures, subjects } from "@/data/landing";
+
+const featureStyles = [
+  { icon: ClipboardCheck, color: "bg-[#ffe5aa] text-[#855511]" },
+  { icon: BookOpen, color: "bg-[#e9edc4] text-[#4b6618]" },
+  { icon: CalendarCheck2, color: "bg-[#d5eafa] text-[#285e82]" },
+  { icon: Sparkles, color: "bg-[#ede0f8] text-[#69468c]" },
+];
+
+function AchievementPortrait() {
+  const reduced = useReducedMotion();
+  return (
+    <motion.div
+      initial={reduced ? false : { opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: reduced ? 0 : 0.65, ease: "easeOut" }}
+      className="relative isolate mx-auto aspect-[1.08] w-full max-w-[670px] min-w-0 lg:mx-0 lg:max-w-none"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute bottom-[3%] left-[8%] h-[79%] w-[84%] -rotate-6 rounded-[48%_52%_40%_60%/52%_40%_60%_48%] bg-[#ffdb73]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute bottom-[8%] left-[12%] h-[61%] w-[74%] rotate-6 rounded-[58%_42%_55%_45%] bg-[#ffe9a8]"
+      />
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 300 210"
+        className="absolute left-[2%] top-[10%] w-[96%] text-[#f9fff7]"
+      >
+        <path
+          d="M7 162C35 25 123 14 198 31S281 113 292 144"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeDasharray="2 8"
+          strokeLinecap="round"
+        />
+      </svg>
+      <div className="absolute bottom-[4%] left-[12%] z-10 h-[92%] w-[69%]">
+        <Image
+          src="/images/children/achievement-girl.png"
+          alt="A smiling schoolgirl proudly holding colorful books"
+          fill
+          sizes="(min-width: 1024px) 33vw, 70vw"
+          className="object-contain object-bottom"
+        />
+      </div>
+      <motion.div
+        aria-hidden="true"
+        className="absolute right-[1%] top-[1%] z-20 aspect-square w-[32%]"
+        initial={reduced ? false : { opacity: 0, scale: 0.8, rotate: -5 }}
+        whileInView={{ opacity: 1, scale: 1, rotate: 6 }}
+        viewport={{ once: true }}
+        transition={{ duration: reduced ? 0 : 0.55, delay: reduced ? 0 : 0.15 }}
+      >
+        <Image
+          src="/images/services/achievement-cluster.png"
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 15vw, 32vw"
+          className="object-contain drop-shadow-[0_8px_9px_#62461420]"
+        />
+      </motion.div>
+      <motion.div
+        aria-hidden="true"
+        className="absolute left-[2%] top-[17%] z-20 w-[9%] text-[#e87822]"
+        initial={false}
+        whileInView={
+          reduced ? { rotate: -12 } : { rotate: [-12, 8, -12], y: [0, -7, 0] }
+        }
+        viewport={{ once: true }}
+        transition={{ duration: reduced ? 0 : 1.7, repeat: reduced ? 0 : 1 }}
+      >
+        <Star className="h-auto w-full fill-[#ffab34]" strokeWidth={1.5} />
+      </motion.div>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 50 50"
+        className="absolute bottom-[23%] right-[2%] z-20 w-[10%] text-[#d66a20]"
+      >
+        <path
+          d="M6 39 20 26M24 40 31 16M39 43 45 33"
+          stroke="currentColor"
+          strokeWidth="4"
+          fill="none"
+          strokeLinecap="round"
+        />
+      </svg>
+      <div className="absolute bottom-[2%] right-[2%] z-20 max-w-[52%] rotate-3 rounded-full border-2 border-white bg-[#fefbf0] px-3 py-2 text-center font-rounded text-xs font-bold text-[#6a551d] shadow-[0_4px_12px_#62461418] sm:px-5 sm:py-3 sm:text-base">
+        Look at you grow! <span aria-hidden="true">✦</span>
+      </div>
+    </motion.div>
+  );
+}
+
+function ProgressNotebook() {
+  const reduced = useReducedMotion();
+  return (
+    <div className="min-w-0">
+      <div className="relative rounded-[24px_32px_32px_24px] border border-[#e4dccc] bg-[#fffdf7] p-5 shadow-[0_6px_0_#d5e3e9] sm:p-7 xl:p-9">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-3 left-6 flex gap-3"
+        >
+          {[0, 1, 2].map((ring) => (
+            <span
+              key={ring}
+              className="h-6 w-3 rounded-full border-[3px] border-[#9ab1bf] bg-[#e9f3fb]"
+            />
+          ))}
+        </div>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="text-[10px] font-black tracking-[.13em] text-[#58758a]">
+              THE LEARNING NOTEBOOK
+            </p>
+            <h3 className="mt-2 font-rounded text-2xl font-bold tracking-tight sm:text-3xl">
+              Learning progress
+            </h3>
+          </div>
+          <span className="rounded-full bg-[#e6f0c9] px-3 py-1.5 text-[11px] font-bold text-[#49641c]">
+            Example preview
+          </span>
+        </div>
+        <div className="mt-5 divide-y divide-[#e9e2d6]">
+          {subjects.map((subject, index) => (
+            <div
+              key={subject.name}
+              className="py-3 first:pt-0 last:pb-0 sm:py-4"
+            >
+              <div className="mb-2 flex items-baseline justify-between gap-3">
+                <span className="font-bold text-brand-ink">{subject.name}</span>
+                <b className="font-rounded text-xl text-[#355c70]">
+                  {subject.score}%
+                </b>
+              </div>
+              <div
+                className="h-2.5 overflow-hidden rounded-full bg-[#ebe7dd]"
+                aria-hidden="true"
+              >
+                <motion.div
+                  className="h-full origin-left rounded-full"
+                  style={{
+                    width: `${Math.max(0, Math.min(100, subject.score))}%`,
+                    backgroundColor: subject.color,
+                  }}
+                  initial={reduced ? false : { scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: reduced ? 0 : 0.75,
+                    delay: reduced ? 0 : Math.min(index * 0.1, 0.3),
+                    ease: "easeOut",
+                  }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-6 flex items-start gap-3 border-t border-dashed border-[#d8cebd] pt-5">
+          <span
+            className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#ffedbd] text-[#925819]"
+            aria-hidden="true"
+          >
+            <Star size={20} fill="#ffd25c" />
+          </span>
+          <div>
+            <p className="text-[10px] font-black tracking-wider text-[#786246]">
+              EXAMPLE TEACHER NOTE
+            </p>
+            <p className="mt-1 font-rounded text-sm font-bold leading-relaxed sm:text-base">
+              “Wonderful curiosity in science this week.”
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function LearningFeatures() {
+  return (
+    <div className="mt-9 grid gap-x-7 gap-y-5 border-t border-[#b7d2e1] pt-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:pt-8">
+      {learningFeatures.map((feature, index) => {
+        const theme = featureStyles[index % featureStyles.length];
+        const Icon = theme.icon;
+        return (
+          <article
+            key={feature.title}
+            className="flex min-w-0 items-start gap-3"
+          >
+            <span
+              className={`grid size-11 shrink-0 place-items-center rounded-[14px] border border-white/80 ${theme.color}`}
+              aria-hidden="true"
+            >
+              <Icon size={22} strokeWidth={2} />
+            </span>
+            <div className="min-w-0">
+              <h3 className="font-rounded text-lg font-bold leading-tight">
+                {feature.title}
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-[#435b69]">
+                {feature.text}
+              </p>
+              {feature.planned && (
+                <span className="mt-2 inline-block rounded-full border border-[#d8c8a4] bg-[#fff7df] px-2.5 py-1 text-[10px] font-black tracking-wide text-[#795c25]">
+                  PLANNED
+                </span>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  );
+}
 
 export function AcademicLearningTrail() {
   return (
-    <div className="relative mt-10 min-h-[1520px] rounded-[42px] bg-[#fffaf0] px-4 py-6 shadow-[inset_0_0_0_1px_rgba(70,58,31,.06)] sm:min-h-[980px] sm:px-7 lg:min-h-[690px] lg:px-9 lg:py-9">
-      <svg className="absolute inset-x-[12%] top-36 hidden h-44 w-[76%] text-brand-orange lg:block" viewBox="0 0 1000 180" fill="none" aria-hidden="true">
-        <path d="M0 130C160 10 315 170 485 75S770 155 1000 25" stroke="currentColor" strokeWidth="4" strokeDasharray="12 13" strokeLinecap="round" />
-      </svg>
-      <RevealDiv className="absolute left-[-3%] top-16 z-10 h-[450px] w-[58%] sm:h-[540px] sm:w-[48%] lg:bottom-0 lg:top-auto lg:h-[620px] lg:w-[34%]" direction="left">
-        <div className="absolute bottom-0 left-0 h-[82%] w-[96%] rounded-[48%_52%_43%_57%] bg-[#ffd45c]" />
-        <Image src="/images/children/achievement-girl.png" alt="A smiling schoolgirl proudly holding colorful books" fill className="z-10 object-contain object-bottom" sizes="(max-width: 1024px) 55vw, 440px" />
-      </RevealDiv>
-      <div className="absolute right-2 top-8 z-20 h-36 w-36 rotate-6 sm:right-8 sm:h-48 sm:w-48 lg:right-12">
-        <Image src="/images/services/achievement-cluster.png" alt="Trophy, books, graduation cap, and star" fill className="object-contain" sizes="200px" />
+    <div>
+      <div className="grid min-w-0 items-center gap-7 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-12 xl:gap-20">
+        <div className="lg:order-2">
+          <AchievementPortrait />
+        </div>
+        <div className="lg:order-1">
+          <ProgressNotebook />
+        </div>
       </div>
-      <div className="absolute left-[8%] right-[4%] top-[510px] z-20 grid gap-3 sm:left-[43%] sm:top-40 sm:grid-cols-3 lg:left-[30%] lg:right-[18%]">
-        {subjects.map((subject, index) => (
-          <RevealArticle key={subject.name} delay={index * .1} className="relative rounded-[24px_24px_8px_24px] border border-[#eadfce] bg-white px-4 py-3 shadow-[0_12px_28px_rgba(78,54,21,.09)] sm:odd:-translate-y-5">
-            <span className="text-[10px] font-black tracking-[.12em] text-brand-muted">SUBJECT {index + 1}</span>
-            <div className="mt-1 flex items-end justify-between gap-2"><strong className="font-rounded text-sm sm:text-base">{subject.name}</strong><b className="font-display text-2xl text-brand-orange sm:text-3xl">{subject.score}%</b></div>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#ede4d8]"><i className="block h-full rounded-full" style={{ width: `${subject.score}%`, background: subject.color }} /></div>
-          </RevealArticle>
-        ))}
-      </div>
-      <div className="absolute bottom-6 right-4 z-30 grid w-[92%] gap-3 sm:right-7 sm:w-[62%] sm:grid-cols-2 lg:right-9 lg:w-[64%] lg:grid-cols-4">
-        {learningFeatures.map((feature, index) => {
-          const Icon = noteIcons[index];
-          return (
-            <RevealArticle key={feature.title} delay={index * .08} className={`relative min-h-[154px] rounded-[8px_22px_22px_22px] p-4 shadow-[0_15px_32px_rgba(66,47,23,.10)] ${noteColors[index]} ${index % 2 ? "rotate-1" : "-rotate-1"}`}>
-              <span className="absolute -top-2 left-1/2 h-4 w-12 -translate-x-1/2 bg-white/65" aria-hidden="true" />
-              <Icon size={22} className="text-brand-orange" />
-              <h3 className="mt-3 font-rounded text-base font-bold">{feature.title}</h3>
-              <p className="mt-1 text-xs leading-relaxed text-brand-muted">{feature.text}</p>
-              {feature.planned && <small className="mt-2 inline-block rounded-full bg-white/70 px-2 py-1 text-[9px] font-black tracking-wider text-[#80612b]">PLANNED</small>}
-            </RevealArticle>
-          );
-        })}
-      </div>
-      <div className="absolute bottom-[44%] left-[8%] z-20 hidden -rotate-6 rounded-[22px_22px_22px_6px] bg-white p-4 shadow-[0_14px_30px_rgba(58,44,21,.12)] sm:block lg:bottom-8 lg:left-[25%]">
-        <small className="font-black tracking-wider text-brand-muted">TEACHER NOTE</small><p className="mt-1 max-w-[190px] font-rounded text-sm font-bold">“Wonderful curiosity in science this week.”</p>
-      </div>
+      <LearningFeatures />
     </div>
   );
 }

@@ -5,7 +5,7 @@ import {
   SectionTitle,
   sectionLeadClass,
 } from "@/components/ui/SectionTypography";
-import { ServiceCard } from "./services/ServiceCard";
+import { ServiceCard } from "./ServiceCard";
 
 export function ServicesSection() {
   return (
@@ -26,10 +26,6 @@ export function ServicesSection() {
       <div className="mb-10 grid items-end gap-5 lg:mb-14 lg:grid-cols-[1.4fr_.6fr] lg:gap-12">
         <div>
           <SectionEyebrow className="mb-5 flex items-center gap-2 text-[#5b7518]">
-            <span
-              aria-hidden="true"
-              className="inline-block size-2.5 rounded-full bg-[#a5c92c]"
-            />
             MADE FOR EVERY SCHOOL DAY
           </SectionEyebrow>
           <SectionTitle

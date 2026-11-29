@@ -36,6 +36,10 @@ export function Navbar() {
       media.removeEventListener("change", onResize);
     };
   }, []);
+  function selectSection(id: string) {
+    setActive(id);
+    setOpen(false);
+  }
 
   return (
     <header className="relative z-50 w-full bg-[#fbf7f0] text-[#281a13]">
@@ -111,35 +115,54 @@ export function Navbar() {
             {open ? <X size={23} /> : <Menu size={23} />}
           </motion.span>
         </button>
-        <AnimatePresence>
+        <AnimatePresence initial={false}>
           {open && (
             <motion.nav
               id="wladi-mobile-nav"
               aria-label="Mobile navigation"
               initial={reduced ? false : { opacity: 0, y: -8, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={reduced ? { opacity: 1 } : { opacity: 0, y: -8 }}
+              exit={
+                reduced ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }
+              }
               transition={{ duration: reduced ? 0 : 0.22 }}
-              className="absolute inset-x-5 top-[74px] z-50 flex origin-top flex-col gap-1 rounded-[26px] border border-[#efdfcc] bg-white p-4 shadow-[0_18px_50px_#281a1320] sm:inset-x-9 lg:hidden"
+              className="absolute inset-x-0 top-[calc(100%+12px)] z-50 max-h-[calc(100dvh-120px)] origin-top overflow-y-auto rounded-[28px] border border-[#eadfce] bg-[#fffdf8] p-4 shadow-[0_16px_40px_#281a131c] sm:p-5 xl:hidden"
             >
-              {navigation.map((item) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={() => {
-                    setActive(item.id);
-                    setOpen(false);
-                  }}
-                  aria-current={active === item.id ? "location" : undefined}
-                  className={`rounded-xl px-4 py-3 font-extrabold transition-colors hover:bg-[#fff1de] ${active === item.id ? "bg-[#edf5cf] text-[#486300]" : ""}`}
-                >
-                  {item.label}
-                </a>
-              ))}
+              <div className="mb-3 flex items-center justify-between border-b border-[#eee3d4] px-3 pb-3">
+                <span className="text-xs font-black tracking-[.14em] text-[#76604b]">
+                  EXPLORE WLADI
+                </span>
+                <span aria-hidden="true" className="text-lg text-[#df7900]">
+                  ✦
+                </span>
+              </div>
+              <div className="grid gap-1 sm:grid-cols-2">
+                {navigation.map((item, i) => (
+                  <motion.a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={() => selectSection(item.id)}
+                    aria-current={active === item.id ? "location" : undefined}
+                    initial={reduced ? false : { opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      duration: reduced ? 0 : 0.23,
+                      delay: reduced ? 0 : i * 0.035,
+                    }}
+                    className={`group flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5 text-[15px] font-extrabold transition-colors focus-visible:outline-2 focus-visible:outline-[#c95700] ${active === item.id ? "bg-[#eaf4c3] text-[#405d0b]" : "hover:bg-[#fff0dd]"}`}
+                  >
+                    <span>{item.label}</span>
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="size-4 shrink-0 text-[#9a795e] transition-transform group-hover:translate-x-1 motion-reduce:transform-none"
+                    />
+                  </motion.a>
+                ))}
+              </div>
               <a
                 href="#contact"
-                onClick={() => setOpen(false)}
-                className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#df5d00] font-extrabold text-white"
+                onClick={() => selectSection("contact")}
+                className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#c94e00] px-5 font-extrabold text-white transition-colors hover:bg-[#b74400] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c95700]"
               >
                 Get Started <ArrowRight size={18} />
               </a>

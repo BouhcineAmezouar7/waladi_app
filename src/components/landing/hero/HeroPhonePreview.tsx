@@ -14,7 +14,7 @@ import Image from "next/image";
 function PreviewMap() {
   const reduced = useReducedMotion();
   return (
-    <div className="relative my-[.45em] h-[6.6em] shrink-0 overflow-hidden rounded-[.9em] bg-[#eaf1ce]">
+    <div className="relative my-[.45em] h-[7.3em] shrink-0 overflow-hidden rounded-[.9em] bg-[#eaf1ce]">
       <svg
         className="size-full"
         viewBox="0 0 280 110"
@@ -98,9 +98,13 @@ export function HeroPhonePreview() {
   return (
     <div
       aria-hidden="true"
-      className="aspect-[.565] w-full rounded-[2.5em] border-[.35em] border-[#252423] bg-[#252423] p-[.25em] shadow-[0_16px_30px_#4c331d26] outline-[.2em] outline-white"
+      className="aspect-[.55] w-full rounded-[2.5em] border-[.35em] border-[#252423] bg-[#252423] p-[.25em] shadow-[0_16px_30px_#4c331d26] outline-[.2em] outline-white"
     >
-      <div className="relative flex h-full flex-col overflow-hidden rounded-[1.95em] bg-[#fff9ef] px-[.85em] pt-[.9em] pb-[.65em] text-[#281a13]">
+      <div className="relative flex h-full flex-col overflow-hidden rounded-[1.95em] bg-[#fff9ef] px-[.85em] pt-[1.15em] pb-[.7em] text-[#281a13]">
+        <div
+          aria-hidden="true"
+          className="absolute left-1/2 top-[.28em] h-[.32em] w-[3.5em] -translate-x-1/2 rounded-full bg-[#252423]"
+        />
         <div className="mb-[.75em] flex items-center justify-between">
           <div className="flex items-center gap-[.25em] font-rounded text-[1.25em] font-bold">
             <Image

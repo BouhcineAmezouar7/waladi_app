@@ -1,14 +1,14 @@
-import { AcademicSection } from "@/components/landing/AcademicSection";
-import { BusTrackingSection } from "@/components/landing/BusTrackingSection";
-import { CTASection } from "@/components/landing/CTASection";
-import { FamilySection } from "@/components/landing/FamilySection";
-import { FAQSection } from "@/components/landing/FAQSection";
-import { Footer } from "@/components/landing/Footer";
-import { ForSchoolsSection } from "@/components/landing/ForSchoolsSection";
-import { HeroSection } from "@/components/landing/HeroSection";
-import { HowItWorksSection } from "@/components/landing/HowItWorksSection";
-import { Navbar } from "@/components/landing/Navbar";
-import { ServicesSection } from "@/components/landing/ServicesSection";
+import { Navbar } from "@/components/landing/navbar";
+import { HeroSection } from "@/components/landing/hero";
+import { ServicesSection } from "@/components/landing/services";
+import { BusTrackingSection } from "@/components/landing/transport";
+import { FamilySection } from "@/components/landing/family";
+import { AcademicSection } from "@/components/landing/academic";
+import { HowItWorksSection } from "@/components/landing/how-it-works";
+import { ForSchoolsSection } from "@/components/landing/schools";
+import { FAQSection } from "@/components/landing/faq";
+import { CTASection } from "@/components/landing/cta";
+import { Footer } from "@/components/landing/footer";
 
 export default function Home() {
   return (

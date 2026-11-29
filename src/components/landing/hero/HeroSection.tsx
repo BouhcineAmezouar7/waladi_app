@@ -66,12 +66,8 @@ export function HeroSection() {
         >
           <motion.div
             variants={item}
-            className="relative mb-7 inline-flex -rotate-2 items-center gap-2 rounded-full border border-[#e6e9b3] bg-[#f3f6d8] px-4 py-2 text-[11px] font-extrabold tracking-[.11em] text-[#52651c] sm:text-xs"
+            className="relative mb-7 inline-flex -rotate-2 items-center gap-2 rounded-xl border border-[#e6e9b3] bg-[#f3f6d8] px-4 py-2 text-[11px] font-extrabold tracking-[.11em] text-[#52651c] sm:text-xs"
           >
-            <span
-              aria-hidden="true"
-              className="size-2 rounded-full bg-[#85ab16]"
-            />
             EVERY SCHOOL DAY, CLOSER
             <DoodleRays className="absolute -right-8 -top-4 size-9 rotate-[95deg] text-[#ff7900]" />
           </motion.div>

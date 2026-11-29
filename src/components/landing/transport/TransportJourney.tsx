@@ -2,11 +2,10 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, BusFront, Check, ChevronRight, Clock3, RotateCcw, School } from "lucide-react";
+import { ArrowRight, RotateCcw } from "lucide-react";
 import { JourneyScene } from "./JourneyScene";
+import { SchoolDayStrip } from "./SchoolDayStrip";
 import { journeySteps } from "./journey-data";
-
-const icons = [Clock3, BusFront, School];
 
 export function TransportJourney() {
   const [step, setStep] = useState(0);
@@ -14,34 +13,69 @@ export function TransportJourney() {
   const current = journeySteps[step];
   const isLast = step === journeySteps.length - 1;
   return (
-    <div className="grid w-full gap-3 rounded-[38px] border border-[#eadfce] bg-white p-3 shadow-[0_12px_40px_rgba(86,55,21,0.06)] sm:gap-5 sm:rounded-[48px] sm:p-5 lg:grid-cols-[1.35fr_1fr] lg:p-6">
+    <div className="min-w-0 rounded-[34px] border border-[#ebdfcc] bg-white p-3 shadow-[0_14px_45px_#5637150d] sm:rounded-[48px] sm:p-5">
       <JourneyScene step={step} />
-      <div className="flex min-w-0 flex-col rounded-[12px_32px_32px_32px] bg-[#fff7e5] p-4 sm:p-7 xl:p-9">
-        <div className="flex flex-wrap items-center justify-between gap-2"><span className="flex items-center gap-2 text-xs font-black tracking-wide text-[#66523c]"><span className="size-2 rounded-full bg-[#7ca72b]" aria-hidden="true" /> INTERACTIVE DEMO</span><span className="text-xs font-bold text-[#66523c]">School Bus 02</span></div>
-        <div aria-live="polite" aria-atomic="true" className="mt-4 min-h-[144px] sm:mt-6 sm:min-h-[164px]">
+      <div className="mt-3 rounded-[24px] bg-[#fff7e5] p-4 sm:mt-4 sm:p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[10px] font-black tracking-[.1em] text-[#72583c] sm:text-xs">
+          <span className="flex items-center gap-2">
+            <span
+              className="size-2 rounded-full bg-[#82aa2f]"
+              aria-hidden="true"
+            />{" "}
+            INTERACTIVE DEMO
+          </span>
+          <span>
+            BUS 02 · {step + 1}/{journeySteps.length}
+          </span>
+        </div>
+        <div className="min-h-[108px]" aria-live="polite" aria-atomic="true">
           <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={step} initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={reduced ? {} : { opacity: 0, y: -6 }} transition={{ duration: reduced ? 0 : 0.18 }}>
-              <p className="text-sm font-bold text-[#72583c]">{current.caption}</p>
-              <h3 className="mt-1 font-display text-[clamp(38px,5vw,66px)] font-extrabold leading-none tracking-tight text-[#b64b00]">{current.headline}</h3>
-              <p className="mt-3 font-rounded text-xl font-bold text-brand-ink">{current.message}</p>
-              <p className="mt-1 text-sm leading-relaxed text-brand-muted">{current.detail}</p>
+            <motion.div
+              key={step}
+              initial={reduced ? false : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduced ? { opacity: 1 } : { opacity: 0, y: -5 }}
+              transition={{ duration: reduced ? 0 : 0.18 }}
+              className="grid items-center gap-3 sm:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]"
+            >
+              <div>
+                <p className="text-xs font-bold text-[#72583c]">
+                  {current.caption}
+                </p>
+                <h3 className="mt-1 font-display text-[clamp(2.1rem,4vw,3.3rem)] font-extrabold leading-none tracking-tight text-[#b64b00]">
+                  {current.headline}
+                </h3>
+              </div>
+              <div>
+                <p className="font-rounded text-lg font-bold leading-tight text-brand-ink">
+                  {current.message}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-brand-muted sm:text-sm">
+                  {current.detail}
+                </p>
+              </div>
             </motion.div>
           </AnimatePresence>
         </div>
-        <div className="mt-4 grid gap-2" role="group" aria-label="Select an example transport event">
-          {journeySteps.map((item, index) => {
-            const Icon = icons[index];
-            const active = step === index;
-            return <button key={item.title} type="button" aria-pressed={active} onClick={() => setStep(index)} className={`group flex w-full items-center gap-3 rounded-2xl border p-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#527c18] motion-reduce:transition-none ${active ? "border-[#9fbd45] bg-[#edf5d0]" : "border-transparent bg-white hover:border-[#d7e3b0]"}`}>
-              <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${active ? "bg-[#cfe77f] text-[#385719]" : "bg-[#f4ebd9] text-[#715331]"}`}>{index < step ? <Check size={20} aria-hidden="true" /> : <Icon size={20} aria-hidden="true" />}</span>
-              <span className="min-w-0 flex-1"><span className="block text-sm font-black text-brand-ink sm:text-base">{item.title}</span><span className="block text-xs text-brand-muted">{item.time}</span></span>
-              <ChevronRight size={17} aria-hidden="true" className="shrink-0 text-[#716550] transition-transform group-hover:translate-x-0.5 motion-reduce:transform-none" />
-            </button>;
-          })}
-        </div>
-        <div className="mt-auto pt-5">
-          <button type="button" onClick={() => setStep(isLast ? 0 : step + 1)} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#c94c00] px-5 py-3 text-sm font-black text-white transition-colors hover:bg-[#a94000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a94000] motion-reduce:transition-none sm:w-auto">{isLast ? "Replay journey" : "Next little moment"}{isLast ? <RotateCcw size={17} aria-hidden="true" /> : <ArrowRight size={17} aria-hidden="true" />}</button>
-          <p className="mt-3 text-xs leading-relaxed text-[#72583c]">Sample times and statuses only. No live GPS connection.</p>
+        <SchoolDayStrip step={step} onStepChange={setStep} />
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <p className="max-w-[220px] text-[11px] leading-relaxed text-[#72583c]">
+            Sample times and statuses only. No live GPS connection.
+          </p>
+          <button
+            type="button"
+            onClick={() =>
+              setStep((previous) => (previous + 1) % journeySteps.length)
+            }
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#c94c00] px-4 py-2 text-xs font-black text-white transition-colors hover:bg-[#a94000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a94000] motion-reduce:transition-none sm:text-sm"
+          >
+            {isLast ? "Replay journey" : "Next moment"}
+            {isLast ? (
+              <RotateCcw size={16} aria-hidden="true" />
+            ) : (
+              <ArrowRight size={16} aria-hidden="true" />
+            )}
+          </button>
         </div>
       </div>
     </div>
