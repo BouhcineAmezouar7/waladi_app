@@ -1,90 +1,226 @@
+"use client";
+
 import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { journeySteps } from "@/data/landing";
+import { AppButton } from "@/components/ui/AppButton";
 import {
   SectionEyebrow,
   SectionTitle,
 } from "@/components/ui/SectionTypography";
-import { RevealArticle } from "@/components/ui/MotionElements";
 
-const art = [
+const artwork = [
   {
     src: "/images/family/siblings.png",
-    alt: "Two children representing a family account",
-    className: "object-contain object-bottom p-2",
+    alt: "Two smiling schoolchildren",
+    shape: "bg-[#d9ec83] rounded-[48%_52%_40%_60%/55%_38%_62%_45%] -rotate-6",
+    image: "inset-x-[5%] top-0 bottom-0",
+    fit: "object-bottom",
+    number: "bg-[#b9d739] text-[#344600]",
   },
   {
     src: "/images/services/school-route.png",
-    alt: "A home and school connected together",
-    className: "object-contain p-4",
+    alt: "A school and a home connected by a route",
+    shape: "bg-[#ffdc79] rounded-[44%_56%_58%_42%/44%_53%_47%_56%] rotate-6",
+    image: "inset-x-0 top-[5%] bottom-[5%]",
+    fit: "object-center",
+    number: "bg-[#ffcc56] text-[#69430c]",
   },
   {
     src: "/images/services/school-bus.png",
     alt: "A yellow school bus",
-    className: "object-contain p-6",
+    shape: "bg-[#cbe8f7] rounded-[58%_42%_48%_52%/47%_57%_43%_53%] -rotate-6",
+    image: "inset-x-[8%] top-[12%] bottom-[8%]",
+    fit: "object-center",
+    number: "bg-[#b9deef] text-[#22526a]",
   },
-];
+] as const;
+
+type Step = (typeof journeySteps)[number];
+
+function JourneyStep({ step, index }: { step: Step; index: number }) {
+  const reduced = useReducedMotion();
+  const art = artwork[index % artwork.length]!;
+
+  return (
+    <li className="group relative grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-center gap-4 sm:grid-cols-[minmax(0,.85fr)_minmax(0,1fr)] sm:gap-8 lg:flex lg:flex-col lg:items-center lg:gap-0 lg:text-center">
+      <div className="relative isolate mx-auto aspect-[1.12] w-full lg:max-w-[350px]">
+        <div
+          aria-hidden="true"
+          className={`absolute inset-x-[7%] inset-y-[8%] ${art.shape}`}
+        />
+        <motion.div
+          initial={false}
+          whileInView={reduced ? undefined : { y: [10, 0], scale: [0.97, 1] }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.65, delay: index * 0.1, ease: "easeOut" }}
+          className="absolute inset-0"
+        >
+          <div className={`absolute ${art.image}`}>
+            <Image
+              src={art.src}
+              alt={art.alt}
+              fill
+              sizes="(min-width: 1024px) 30vw, (min-width: 640px) 42vw, 44vw"
+              className={`object-contain ${art.fit} motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:scale-[1.04]`}
+            />
+          </div>
+        </motion.div>
+        <span
+          aria-hidden="true"
+          className={`absolute -left-1 top-1 grid size-10 -rotate-12 place-items-center rounded-[15px] border-2 border-white font-rounded text-lg font-black shadow-[0_4px_0_#49301b12] sm:size-14 sm:text-2xl lg:left-[4%] lg:top-[3%] ${art.number}`}
+        >
+          {String(step.number).replace(/^0+/, "").padStart(2, "0")}
+        </span>
+        {index % 3 === 0 ? (
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 50 50"
+            className="pointer-events-none absolute right-0 top-[9%] w-[16%] -rotate-12 text-[#e96919]"
+          >
+            <path
+              d="M7 30 18 36M24 9 27 25M43 16 35 28"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+          </svg>
+        ) : index % 3 === 1 ? (
+          <Sparkles
+            aria-hidden="true"
+            className="absolute right-[3%] top-[5%] size-7 text-[#a7650d] sm:size-10"
+            strokeWidth={1.8}
+          />
+        ) : (
+          <span
+            aria-hidden="true"
+            className="absolute right-[3%] top-[8%] grid size-8 rotate-12 place-items-center rounded-full bg-white text-[#5b8a22] shadow-sm sm:size-12"
+          >
+            <Check className="size-5 sm:size-7" strokeWidth={3} />
+          </span>
+        )}
+      </div>
+      <div className="relative min-w-0 py-2 lg:mt-6 lg:px-4 lg:py-0">
+        <h3 className="font-rounded text-xl font-bold leading-[1.12] tracking-[-.025em] text-brand-ink sm:text-2xl xl:text-[29px]">
+          {step.title}
+        </h3>
+        <p className="mt-2 max-w-[330px] text-sm leading-relaxed text-brand-muted sm:text-base lg:mx-auto lg:mt-3">
+          {step.description}
+        </p>
+      </div>
+    </li>
+  );
+}
 
 export function HowItWorksSection() {
+  const reduced = useReducedMotion();
+
   return (
     <section
       id="how-it-works"
       aria-labelledby="how-title"
-      className="relative overflow-hidden bg-[#fffaf1] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 xl:px-20 xl:py-28"
+      className="relative isolate w-full overflow-hidden bg-[#fffaf1] px-5 py-16 text-brand-ink sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-20"
     >
-      <div className="mx-auto max-w-4xl text-center">
-        <SectionEyebrow>SIMPLE FROM THE START</SectionEyebrow>
-        <SectionTitle id="how-title" className="text-[clamp(44px,5.5vw,80px)]">
-          Three little steps. <span>One connected day.</span>
-        </SectionTitle>
-      </div>
-      <div className="relative mt-14 grid gap-12 lg:grid-cols-3 lg:gap-4">
-        <svg
-          className="absolute left-[10%] top-32 hidden h-28 w-[80%] text-brand-orange lg:block"
-          viewBox="0 0 1000 110"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M0 65C180 -20 295 115 490 45S790 100 1000 28"
-            stroke="currentColor"
-            strokeWidth="5"
-            strokeDasharray="10 13"
-            strokeLinecap="round"
-          />
-        </svg>
-        {journeySteps.map((step, index) => (
-          <RevealArticle
-            key={step.number}
-            delay={index * 0.12}
-            className={`relative z-10 ${index === 1 ? "lg:mt-24" : index === 2 ? "lg:mt-7" : ""}`}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-28 top-0 -z-10 size-64 rounded-full bg-[#fff0c4]/70"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-36 -right-28 -z-10 size-80 rounded-full bg-[#eaf6c5]/75"
+      />
+      <div className="relative flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-end">
+        <div>
+          <SectionEyebrow className="mb-4 text-[#607b20]">
+            SIMPLE FROM THE START
+          </SectionEyebrow>
+          <SectionTitle
+            id="how-title"
+            className="max-w-4xl text-[clamp(38px,5vw,70px)] leading-[1.06]"
           >
-            <span className="absolute -left-1 -top-8 z-20 font-display text-7xl font-extrabold leading-none text-brand-orange/20 sm:text-8xl">
-              {step.number}
+            Three little steps.
+            <br />
+            <span className="relative inline-block">
+              One connected day.
+              <motion.svg
+                aria-hidden="true"
+                viewBox="0 0 440 18"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute -bottom-2 left-0 h-3 w-full overflow-visible text-[#b5cf32]"
+              >
+                <motion.path
+                  d="M5 12Q110 0 220 9T435 6"
+                  stroke="currentColor"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  fill="none"
+                  initial={reduced ? false : { pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: reduced ? 0 : 0.8 }}
+                />
+              </motion.svg>
             </span>
-            <div
-              className={`relative mx-auto h-64 max-w-[370px] overflow-hidden ${index === 0 ? "rounded-[54%_46%_38%_62%] bg-[#d7ee70]" : index === 1 ? "rounded-[44%_56%_58%_42%] bg-[#ffedbd]" : "rounded-[58%_42%_48%_52%] bg-[#dbeffc]"}`}
-            >
-              <Image
-                src={art[index].src}
-                alt={art[index].alt}
-                fill
-                className={art[index].className}
-                sizes="370px"
-              />
-            </div>
-            <div className="relative mx-auto -mt-4 max-w-[330px] rounded-[8px_24px_24px_24px] bg-white p-5 shadow-[0_16px_35px_rgba(73,49,24,.10)]">
-              <span className="text-[10px] font-black tracking-[.16em] text-[#779f00]">
-                STEP {step.number}
-              </span>
-              <h3 className="mt-1 font-rounded text-xl font-bold">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-brand-muted">
-                {step.description}
-              </p>
-            </div>
-          </RevealArticle>
-        ))}
+          </SectionTitle>
+        </div>
+        <p className="max-w-sm text-base leading-relaxed text-brand-muted sm:text-lg lg:pb-1">
+          Getting closer to their school day should be the easy part.
+        </p>
+      </div>
+      <div className="relative mt-9 rounded-[32px] bg-[#fff0cf] px-4 py-7 sm:mt-12 sm:rounded-[44px] sm:px-8 sm:py-9 lg:px-10 lg:py-10">
+        {/* One continuous journey, not three separate dashboard cards. */}
+        {journeySteps.length === 3 && (
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1200 150"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute left-[12%] top-[clamp(100px,12vw,190px)] hidden h-28 w-[76%] lg:block"
+          >
+            <path
+              d="M10 85C185 85 235 18 400 60S645 130 800 68 1040 15 1190 65"
+              stroke="#fffaf0"
+              strokeWidth="22"
+              strokeLinecap="round"
+              fill="none"
+            />
+            <motion.path
+              d="M10 85C185 85 235 18 400 60S645 130 800 68 1040 15 1190 65"
+              stroke="#df9548"
+              strokeWidth="4"
+              strokeDasharray="8 13"
+              strokeLinecap="round"
+              fill="none"
+              initial={false}
+              whileInView={reduced ? undefined : { strokeDashoffset: [42, 0] }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.4, ease: "easeOut" }}
+            />
+          </svg>
+        )}
+        <ol className="relative grid gap-8 sm:gap-10 lg:grid-cols-3 lg:gap-8">
+          {journeySteps.map((step, index) => (
+            <JourneyStep key={step.number} step={step} index={index} />
+          ))}
+        </ol>
+      </div>
+      <div className="mt-7 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center lg:mt-9">
+        <p className="flex items-center gap-2 font-rounded text-base font-bold text-[#697c28]">
+          <Sparkles aria-hidden="true" size={19} /> A little simpler for the
+          whole family.
+        </p>
+        <AppButton
+          href="#contact"
+          className="group w-full whitespace-normal text-center sm:w-auto"
+        >
+          Get Started{" "}
+          <ArrowRight
+            aria-hidden="true"
+            size={19}
+            className="shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+          />
+        </AppButton>
       </div>
     </section>
   );

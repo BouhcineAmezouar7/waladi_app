@@ -1,26 +1,38 @@
 import {
-  ArrowRight,
+  ArrowUpRight,
   BookOpen,
   BusFront,
+  CalendarCheck,
   MessageCircleMore,
-  UsersRound,
   School,
 } from "lucide-react";
 import { AppButton } from "@/components/ui/AppButton";
 import { SchoolOperationsCollage } from "./SchoolOperationsCollage";
 
 const pillars = [
-  { icon: BusFront, label: "Transport", color: "bg-[#e8f3b7] text-[#486516]" },
   {
-    icon: UsersRound,
-    label: "Attendance",
-    color: "bg-[#d9effc] text-[#21658a]",
+    icon: BusFront,
+    title: "Transport",
+    text: "Coordinate routes and bus updates.",
+    color: "text-[#9b510d]",
   },
-  { icon: BookOpen, label: "Learning", color: "bg-[#ffe9ac] text-[#805514]" },
+  {
+    icon: CalendarCheck,
+    title: "Attendance",
+    text: "Keep daily student records organized.",
+    color: "text-[#50731b]",
+  },
+  {
+    icon: BookOpen,
+    title: "Learning",
+    text: "Bring classes and academic records together.",
+    color: "text-[#246c8b]",
+  },
   {
     icon: MessageCircleMore,
-    label: "Communication",
-    color: "bg-[#fce0cf] text-[#a24720]",
+    title: "Communication",
+    text: "Keep parents and school staff connected.",
+    color: "text-[#9b492f]",
   },
 ];
 
@@ -29,73 +41,70 @@ export function ForSchoolsSection() {
     <section
       id="schools"
       aria-labelledby="schools-title"
-      className="relative isolate w-full overflow-hidden bg-[#fff7e5] px-5 py-20 text-brand-ink sm:px-8 sm:py-24 lg:px-12 xl:px-[5vw] xl:py-28"
+      className="relative w-full bg-[#fbf7f0] px-5 py-16 text-[#281a13] sm:px-9 sm:py-24 lg:px-[5.5vw] lg:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 -top-48 -z-10 size-[620px] rounded-full bg-[#ffe9ad]/65"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 -left-32 -z-10 size-96 rounded-full bg-[#f9d6bb]/45"
-      />
-
-      <div className="grid w-full items-center gap-12 xl:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] xl:gap-12 2xl:gap-20">
-        <div className="relative min-w-0">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#e6ce95] bg-[#fffdf6] px-4 py-2 text-xs font-black uppercase tracking-[.12em] text-[#765122]">
-            <School size={17} aria-hidden="true" className="text-[#b85a14]" />
-            Made for schools
-          </div>
-          <h2
-            id="schools-title"
-            className="max-w-[760px] font-display text-[clamp(43px,5.1vw,82px)] font-extrabold leading-[1.02] tracking-[-.045em]"
-          >
-            Big little days.{" "}
-            <span className="block text-[#b64b12]">Simpler school life.</span>
-          </h2>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 240 18"
-            fill="none"
-            className="mt-2 h-4 w-40 sm:w-56"
-          >
-            <path
-              d="M4 12C65 1 159 1 235 8M43 15c43-7 110-8 159-5"
-              stroke="#a6c52a"
-              strokeWidth="4"
-              strokeLinecap="round"
-            />
-          </svg>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-brand-muted sm:text-lg">
-            Bring students, staff, classes, school transport, attendance and
-            parent communication together in one thoughtful workspace.
-          </p>
-          <ul className="mt-7 grid max-w-xl grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-5">
-            {pillars.map(({ icon: Icon, label, color }) => (
-              <li
-                key={label}
-                className="flex min-w-0 items-center gap-2.5 text-sm font-extrabold sm:text-base"
+      <div className="isolate overflow-hidden rounded-[30px] bg-[#dceaa0] sm:rounded-[48px]">
+        <div className="grid min-w-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,.9fr)]">
+          <div className="relative z-10 flex min-w-0 flex-col justify-center px-6 pt-9 pb-7 sm:px-12 sm:pt-12 lg:py-12 xl:px-16 xl:py-16">
+            <div className="mb-6 flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[.13em] text-[#40551d]">
+              <School size={21} strokeWidth={1.8} aria-hidden="true" />
+              For schools &amp; educators
+            </div>
+            <h2
+              id="schools-title"
+              className="font-display text-[clamp(2.5rem,5.2vw,5rem)] font-extrabold leading-[1.01] tracking-[-.055em]"
+            >
+              Less admin.
+              <span className="block text-[#3d591c]">More room</span>
+              <span className="block">
+                to teach<span className="text-[#b94b09]">.</span>
+              </span>
+            </h2>
+            <p className="mt-6 max-w-[29rem] text-base leading-relaxed text-[#40502c] sm:text-lg">
+              Bring your school community together. Manage students, staff,
+              classes, transport and parent communication in one thoughtful
+              workspace.
+            </p>
+            <div className="mt-7">
+              <AppButton
+                href="#contact"
+                className="group min-h-14 w-full gap-3 whitespace-normal bg-[#283d1d] px-5 text-center text-[15px] text-white shadow-none hover:bg-[#172a12] hover:shadow-none motion-reduce:transform-none sm:w-auto sm:px-7 sm:text-base"
               >
-                <span
-                  className={`grid size-10 shrink-0 place-items-center rounded-[14px] ${color}`}
-                >
-                  <Icon size={20} aria-hidden="true" />
-                </span>
-                {label}
-              </li>
-            ))}
-          </ul>
-          <AppButton
-            href="#contact"
-            className="mt-8 w-full gap-2 whitespace-normal bg-[#bc4b00] px-4 text-center text-base text-white shadow-none hover:bg-[#a84000] sm:w-auto sm:px-6"
-          >
-            Bring Wladi to your school{" "}
-            <ArrowRight size={19} className="shrink-0" aria-hidden="true" />
-          </AppButton>
+                Bring Wladi to your school
+                <ArrowUpRight
+                  size={20}
+                  aria-hidden="true"
+                  className="shrink-0 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                />
+              </AppButton>
+            </div>
+          </div>
+          <SchoolOperationsCollage />
         </div>
-
-        <SchoolOperationsCollage />
       </div>
+      <ul className="mt-8 grid grid-cols-1 divide-y divide-[#e4d9c9] border-y border-[#e4d9c9] sm:grid-cols-2 sm:divide-y-0 lg:mt-10 lg:grid-cols-4 lg:divide-x">
+        {pillars.map(({ icon: Icon, title, text, color }) => (
+          <li
+            key={title}
+            className="flex min-w-0 items-start gap-3 px-1 py-5 sm:px-4 lg:px-5 lg:py-6 lg:first:pl-0 lg:last:pr-0"
+          >
+            <Icon
+              size={25}
+              strokeWidth={1.8}
+              aria-hidden="true"
+              className={`mt-0.5 shrink-0 ${color}`}
+            />
+            <div className="min-w-0">
+              <h3 className="font-rounded text-lg font-bold leading-tight">
+                {title}
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-[#62574f]">
+                {text}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

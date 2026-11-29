@@ -2,183 +2,157 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  BusFront,
-  CalendarCheck,
-  Check,
-  MessageCircleMore,
-  Sparkles,
-} from "lucide-react";
+import { BusFront, CalendarCheck, MessageCircleMore } from "lucide-react";
 import { attendanceBars } from "@/data/landing";
 
-function AttendancePreview({ reduce }: { reduce: boolean }) {
-  return (
-    <div className="min-w-0 rounded-[26px] border border-[#e9e1cf] bg-white p-4 shadow-[0_12px_30px_rgba(65,42,16,.07)] sm:p-5">
-      <div className="flex items-center gap-2 text-xs font-extrabold text-[#607b22]">
-        <CalendarCheck size={17} aria-hidden="true" /> Attendance overview
-      </div>
-      <div className="mt-4 flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <p className="font-display text-5xl font-extrabold leading-none tracking-tight text-[#45671b]">
-            94%
-          </p>
-          <p className="mt-1 text-xs font-bold text-brand-muted">
-            Students present
-          </p>
-        </div>
-        <span className="rounded-full bg-[#edf5cf] px-3 py-1.5 text-xs font-extrabold text-[#45671b]">
-          486 students
-        </span>
-      </div>
-      <div
-        aria-hidden="true"
-        className="mt-5 flex h-[90px] items-end gap-1.5 border-b border-[#e6dfd1] pb-1"
-      >
-        {attendanceBars.map((height, index) => (
-          <motion.i
-            key={index}
-            className="flex-1 origin-bottom rounded-t-md bg-[#b3d24b] last:bg-[#779e20]"
-            style={{ height: `${height}%` }}
-            initial={reduce ? false : { scaleY: 0.15 }}
-            whileInView={{ scaleY: 1 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{
-              duration: reduce ? 0 : 0.6,
-              delay: reduce ? 0 : index * 0.055,
-            }}
-          />
-        ))}
-      </div>
-      <p className="mt-2 text-[11px] font-semibold text-brand-muted">
-        Illustrative attendance trend
-      </p>
-    </div>
-  );
-}
-
-function SchoolPortrait({ reduce }: { reduce: boolean }) {
-  return (
-    <div className="relative isolate min-h-[300px] overflow-hidden rounded-[110px_110px_28px_28px] bg-[#e7efad] sm:min-h-[390px] xl:min-h-[430px]">
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-[8%] bottom-[-13%] -z-10 aspect-square rounded-full bg-[#c5db64]"
-      />
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 100 65"
-        fill="none"
-        className="absolute left-5 top-10 z-10 w-16 text-[#b64b12] sm:w-20"
-      >
-        <path
-          d="M14 49 3 35M32 33 25 8M52 29 60 5"
-          stroke="currentColor"
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-      </svg>
-      <motion.div
-        className="absolute inset-x-0 bottom-0 top-8"
-        initial={reduce ? false : { opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: reduce ? 0 : 0.65 }}
-      >
-        <Image
-          src="/images/school/teacher.png"
-          alt="A school administrator holding a tablet"
-          fill
-          className="object-contain object-bottom"
-          sizes="(max-width: 639px) 85vw, (max-width: 1279px) 45vw, 32vw"
-        />
-      </motion.div>
-      <motion.div
-        aria-hidden="true"
-        className="absolute right-4 top-6 z-10 text-[#e37b17]"
-        initial={false}
-        whileInView={
-          reduce ? { rotate: 0 } : { rotate: [-8, 12, -8], y: [0, -6, 0] }
-        }
-        viewport={{ once: true }}
-        transition={{ duration: reduce ? 0 : 3, repeat: reduce ? 0 : 1 }}
-      >
-        <Sparkles size={35} strokeWidth={1.8} />
-      </motion.div>
-    </div>
-  );
-}
-
 export function SchoolOperationsCollage() {
-  const reduce = useReducedMotion() ?? false;
+  const reduced = useReducedMotion();
+
   return (
-    <motion.div
-      initial={reduce ? false : { opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: reduce ? 0 : 0.65 }}
-      className="relative min-w-0 rounded-[36px_36px_36px_12px] border border-[#efdfba] bg-[#fffdf7] p-3 shadow-[0_24px_60px_rgba(116,82,26,.08)] sm:p-5"
-    >
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 px-1">
-        <div>
-          <p className="text-[10px] font-black uppercase tracking-[.15em] text-[#78664e]">
-            School workspace
-          </p>
-          <p className="font-rounded text-xl font-bold text-brand-ink">
-            A day at school
-          </p>
-        </div>
-        <span className="rounded-full border border-[#ded6c4] px-3 py-1.5 text-[10px] font-black uppercase tracking-wide text-[#78664e]">
-          Demo preview
-        </span>
-      </div>
-      <div className="grid min-w-0 gap-3 sm:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] sm:gap-4">
-        <SchoolPortrait reduce={reduce} />
-        <div className="grid min-w-0 content-center gap-3 sm:gap-4">
-          <AttendancePreview reduce={reduce} />
-          <div className="relative isolate min-w-0 overflow-hidden rounded-[24px] bg-[#fff0c4] p-4 sm:p-5">
-            <div className="relative z-10 max-w-[65%]">
-              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#805514]">
-                <BusFront size={17} aria-hidden="true" /> Transport
-              </span>
-              <p className="mt-2 font-rounded text-2xl font-bold leading-tight text-brand-ink">
-                12 active buses
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-brand-muted">
-                School route status
-              </p>
-            </div>
-            <div
-              aria-hidden="true"
-              className="absolute bottom-1 right-0 -z-10 h-[90%] w-[40%]"
+    <div className="relative isolate flex min-w-0 flex-col justify-end px-3 pb-3 sm:px-6 sm:pb-6 lg:pl-0 lg:pr-5 lg:pt-5 xl:pr-7 xl:pt-7">
+      {/* The portrait is one visual scene. Only its decorative layers are absolute. */}
+      <div className="relative isolate aspect-[1.18] min-w-0 overflow-hidden rounded-t-[26px] bg-[#f8e9bd] sm:aspect-[1.42] sm:rounded-t-[38px] lg:aspect-[1.15] xl:aspect-[1.24]">
+        <div
+          aria-hidden="true"
+          className="absolute left-[13%] top-[8%] h-[110%] w-[72%] rounded-t-full bg-[#fbd16a]"
+        />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 70 70"
+          fill="none"
+          className="absolute left-[8%] top-[10%] z-10 w-[12%] text-[#a44c15]"
+        >
+          <path
+            d="M5 41 22 47M17 10l14 18M51 4l-5 22"
+            stroke="currentColor"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+        </svg>
+        <motion.div
+          initial={reduced ? false : { opacity: 0.65, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: reduced ? 0 : 0.65, ease: "easeOut" }}
+          className="absolute inset-x-[12%] bottom-0 top-[5%] z-[2]"
+        >
+          <Image
+            src="/images/school/teacher.png"
+            alt="A school administrator holding a tablet"
+            fill
+            className="object-contain object-bottom"
+            sizes="(max-width: 1023px) 75vw, 35vw"
+          />
+        </motion.div>
+        <motion.div
+          aria-hidden="true"
+          initial={false}
+          whileInView={
+            reduced ? { rotate: 0 } : { rotate: [-7, 5, -7], y: [0, -5, 0] }
+          }
+          viewport={{ once: true }}
+          transition={{ duration: reduced ? 0 : 2.8, ease: "easeInOut" }}
+          className="pointer-events-none absolute right-[5%] top-[9%] z-[3] w-[24%] max-w-[130px] -rotate-6"
+        >
+          <svg
+            viewBox="0 0 120 120"
+            className="w-full overflow-visible"
+            fill="none"
+          >
+            <path
+              d="m60 4 12 13 17-4 5 17 17 5-4 17 9 8-9 12 4 17-17 5-5 17-17-4-12 9-12-9-17 4-5-17-17-5 4-17L4 60l9-8-4-17 17-5 5-17 17 4Z"
+              fill="#fffdf3"
+              stroke="#d9be70"
+              strokeWidth="1.5"
+            />
+            <path
+              d="m43 59 12 12 23-29"
+              stroke="#517124"
+              strokeWidth="7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <text
+              x="60"
+              y="90"
+              textAnchor="middle"
+              fontSize="10"
+              fontWeight="bold"
+              fill="#517124"
             >
-              <Image
-                src="/images/services/school-route.png"
-                alt=""
-                fill
-                className="object-contain object-right-bottom"
-                sizes="160px"
-              />
+              TOGETHER
+            </text>
+          </svg>
+        </motion.div>
+      </div>
+      {/* One integrated status ribbon, not a second dashboard made of cards. */}
+      <div className="relative z-10 rounded-b-[26px] bg-[#fffdf6] px-4 py-4 sm:rounded-b-[38px] sm:px-5 sm:py-5">
+        <p className="mb-3 text-[10px] font-extrabold uppercase tracking-[.13em] text-[#766653]">
+          School workspace · Illustrative preview
+        </p>
+        <div className="grid grid-cols-2 gap-3 divide-x divide-[#e7ddca]">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#50731b]">
+              <CalendarCheck
+                size={16}
+                className="shrink-0"
+                aria-hidden="true"
+              />{" "}
+              Attendance
             </div>
+            <div className="mt-2 flex items-end gap-2">
+              <strong className="font-display text-[clamp(2rem,3.4vw,3rem)] leading-none tracking-tight text-[#283d1d]">
+                94%
+              </strong>
+              <div
+                aria-hidden="true"
+                className="hidden h-8 min-w-0 flex-1 items-end gap-0.5 sm:flex"
+              >
+                {attendanceBars.map((height, index) => (
+                  <motion.span
+                    key={index}
+                    className="min-w-0 flex-1 origin-bottom rounded-t-sm bg-[#a6c44b]"
+                    style={{ height: `${Math.min(100, Math.max(0, height))}%` }}
+                    initial={reduced ? false : { scaleY: 0.25 }}
+                    whileInView={{ scaleY: 1 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: reduced ? 0 : 0.45,
+                      delay: reduced ? 0 : Math.min(index * 0.04, 0.35),
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+            <p className="mt-1 text-xs text-[#62574f]">
+              Students present · 486 students
+            </p>
+          </div>
+          <div className="min-w-0 pl-3 sm:pl-5">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#9b510d]">
+              <BusFront size={16} className="shrink-0" aria-hidden="true" />{" "}
+              Transport
+            </div>
+            <strong className="mt-2 block font-display text-[clamp(2rem,3.4vw,3rem)] leading-none tracking-tight text-[#283d1d]">
+              12
+            </strong>
+            <p className="mt-1 text-xs text-[#62574f]">Active school buses</p>
+          </div>
+        </div>
+        <div className="mt-4 flex items-start gap-2.5 border-t border-[#e7ddca] pt-3">
+          <MessageCircleMore
+            size={18}
+            aria-hidden="true"
+            className="mt-0.5 shrink-0 text-[#b64b12]"
+          />
+          <div className="min-w-0 text-xs leading-relaxed text-[#62574f]">
+            <span className="font-bold text-[#281a13]">
+              Example parent message:{" "}
+            </span>
+            “The bus arrived safely. Thank you!”
           </div>
         </div>
       </div>
-      <div className="mt-3 flex min-w-0 items-center gap-3 rounded-[22px_22px_8px_22px] bg-[#fbe4d6] p-4 sm:mt-4 sm:p-5">
-        <span className="grid size-11 shrink-0 place-items-center rounded-[15px] bg-white text-[#b64b12]">
-          <MessageCircleMore size={23} aria-hidden="true" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="text-[10px] font-black uppercase tracking-wider text-[#965333]">
-            Example parent message
-          </p>
-          <p className="mt-1 text-sm font-extrabold text-brand-ink">
-            “The bus arrived safely. Thank you!”
-          </p>
-        </div>
-        <Check
-          aria-hidden="true"
-          size={20}
-          className="hidden shrink-0 text-[#55751b] sm:block"
-        />
-      </div>
-    </motion.div>
+    </div>
   );
 }
