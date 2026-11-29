@@ -12,15 +12,15 @@ import {
 
 const artwork = [
   {
-    src: "/images/family/siblings.png",
-    alt: "Two smiling schoolchildren",
+    src: "/images/generated/account-mother-daughter.png",
+    alt: "A mother and daughter setting up their family account together",
     shape: "bg-[#d9ec83] rounded-[48%_52%_40%_60%/55%_38%_62%_45%] -rotate-6",
     image: "inset-x-[5%] top-0 bottom-0",
     fit: "object-bottom",
     number: "bg-[#b9d739] text-[#344600]",
   },
   {
-    src: "/images/services/school-route.png",
+    src: "/images/generated/home-school-route.png",
     alt: "A school and a home connected by a route",
     shape: "bg-[#ffdc79] rounded-[44%_56%_58%_42%/44%_53%_47%_56%] rotate-6",
     image: "inset-x-0 top-[5%] bottom-[5%]",
@@ -28,7 +28,7 @@ const artwork = [
     number: "bg-[#ffcc56] text-[#69430c]",
   },
   {
-    src: "/images/services/school-bus.png",
+    src: "/images/generated/how-it-works-bus.png",
     alt: "A yellow school bus",
     shape: "bg-[#cbe8f7] rounded-[58%_42%_48%_52%/47%_57%_43%_53%] -rotate-6",
     image: "inset-x-[8%] top-[12%] bottom-[8%]",

@@ -60,7 +60,7 @@ function FamilyArtwork() {
       <div className="absolute bottom-3 left-[8%] h-[85%] w-[68%] -rotate-6 rounded-[56%_44%_39%_61%/53%_50%_50%_47%] bg-[#ffd77a]" />
       <div className="absolute bottom-0 left-0 top-0 w-[70%]">
         <Image
-          src="/images/family/siblings.png"
+          src="/images/generated/services-siblings.png"
           alt=""
           fill
           sizes="(min-width:768px) 34vw, 65vw"
@@ -170,21 +170,12 @@ function BookArtwork() {
       className="pointer-events-none relative my-3 h-[185px] sm:h-[205px]"
     >
       <div className="absolute inset-x-[15%] inset-y-[12%] rotate-12 rounded-[48%_52%_38%_62%] bg-[#dcd0f3]" />
-      <div className="absolute inset-y-2 left-[9%] w-[65%] -rotate-6">
+      <div className="absolute inset-y-0 left-[3%] w-[82%] -rotate-3">
         <Image
-          src="/images/decorations/book.png"
+          src="/images/generated/homework-kit.png"
           alt=""
           fill
-          sizes="(min-width:768px) 23vw, 65vw"
-          className={imageMotion}
-        />
-      </div>
-      <div className="absolute right-0 top-2 size-[32%] rotate-12">
-        <Image
-          src="/images/decorations/pencil.png"
-          alt=""
-          fill
-          sizes="110px"
+          sizes="(min-width:768px) 28vw, 75vw"
           className={imageMotion}
         />
       </div>

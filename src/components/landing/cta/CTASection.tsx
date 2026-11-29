@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { ArrowRight, Building2, ShieldCheck, Sparkles } from "lucide-react";
 import { AppButton } from "@/components/ui/AppButton";
+import { CTAVisual } from "./CTAVisual";
 
 export function CTASection() {
   return (
@@ -20,12 +20,7 @@ export function CTASection() {
             <span className="flex items-center gap-2"><Sparkles size={17} /> One calm family view</span>
           </div>
         </div>
-        <div className="relative min-h-[360px] self-end sm:min-h-[410px] lg:min-h-[560px]">
-          <div className="absolute bottom-[-28%] left-1/2 size-[420px] -translate-x-1/2 rounded-full bg-[#cdec48] sm:size-[560px]" />
-          <Image src="/images/cta/celebrating-children.png" alt="Two smiling Moroccan schoolchildren celebrating together" fill className="z-10 object-contain object-bottom" sizes="(max-width: 1024px) 80vw, 660px" />
-          <div className="absolute right-[4%] top-[12%] z-20 size-20 rotate-12 sm:size-28"><Image src="/images/decorations/star.png" alt="" fill className="object-contain" sizes="120px" /></div>
-          <div className="absolute bottom-[5%] left-0 z-20 size-20 -rotate-12 sm:size-28"><Image src="/images/decorations/book.png" alt="" fill className="object-contain" sizes="120px" /></div>
-        </div>
+        <CTAVisual />
       </div>
     </section>
   );
