@@ -1,0 +1,493 @@
+- generic [active] [ref=f4e1]:
+  - banner [ref=f4e2]:
+    - generic [ref=f4e3]:
+      - link "Wladi home" [ref=f4e5] [cursor=pointer]:
+        - /url: "#top"
+        - generic [ref=f4e6]: Wladi
+      - navigation "Main navigation" [ref=f4e7]:
+        - link "Home" [ref=f4e8] [cursor=pointer]:
+          - /url: "#top"
+        - link "Features" [ref=f4e11] [cursor=pointer]:
+          - /url: "#features"
+        - link "For Parents" [ref=f4e12] [cursor=pointer]:
+          - /url: "#parents"
+        - link "For Schools" [ref=f4e13] [cursor=pointer]:
+          - /url: "#schools"
+        - link "Contact" [ref=f4e14] [cursor=pointer]:
+          - /url: "#contact"
+      - link "Get Started" [ref=f4e15] [cursor=pointer]:
+        - /url: "#contact"
+  - main [ref=f4e18]:
+    - region "Stay close to your child's school day." [ref=f4e19]:
+      - generic [ref=f4e20]:
+        - generic [ref=f4e21]:
+          - generic [ref=f4e22]: EVERY SCHOOL DAY, CLOSER
+          - heading [level=1] [ref=f4e24]:
+            - text: Stay close to your child's
+            - generic [ref=f4e25]: school day.
+          - paragraph [ref=f4e26]: Track the school bus in real time, follow your children's academic progress, and manage all your children in one place.
+          - generic [ref=f4e27]:
+            - link "Get Started for Free" [ref=f4e28] [cursor=pointer]:
+              - /url: "#contact"
+            - link "See How It Works" [ref=f4e31] [cursor=pointer]:
+              - /url: "#features"
+          - generic [ref=f4e35]:
+            - generic [ref=f4e36]: Privacy-minded
+            - generic [ref=f4e42]: Made for Moroccan families
+            - generic [ref=f4e49]: Built for schools
+        - generic [ref=f4e57]:
+          - img "Smiling mother and her school-age son with his backpack" [ref=f4e61]
+          - generic [ref=f4e64]:
+            - generic [ref=f4e65]: Wladi
+            - generic [ref=f4e73]:
+              - paragraph [ref=f4e74]: Good morning,
+              - generic [ref=f4e75]: Amina 👋
+            - generic [ref=f4e76]:
+              - generic [ref=f4e88]:
+                - generic [ref=f4e89]: School bus
+                - generic [ref=f4e90]: "ETA: 8 min"
+              - generic [ref=f4e91]: On the way
+            - generic [ref=f4e111]: My children (2)
+            - generic [ref=f4e112]:
+              - generic [ref=f4e123]:
+                - generic [ref=f4e124]: Yassine
+                - text: Grade 4
+              - generic [ref=f4e137]:
+                - generic [ref=f4e138]: Salma
+                - text: Grade 1
+            - generic [ref=f4e141]:
+              - generic [ref=f4e147]:
+                - generic [ref=f4e148]: Academic progress
+                - text: 85%
+              - generic [ref=f4e161]:
+                - generic [ref=f4e162]: Attendance
+                - text: 97%
+            - paragraph [ref=f4e163]: Illustrative preview
+          - generic [ref=f4e173]:
+            - generic [ref=f4e174]: Boarding confirmed!
+            - text: One less thing to worry about.
+    - region "Little moments. Big peace of mind." [ref=f4e175]:
+      - generic [ref=f4e176]:
+        - generic [ref=f4e177]:
+          - paragraph [ref=f4e178]: MADE FOR EVERY SCHOOL DAY
+          - heading [level=2] [ref=f4e180]:
+            - text: Little moments.
+            - generic [ref=f4e181]: Big peace of mind.
+        - paragraph [ref=f4e183]: Follow the journey from the morning route to homework time through one warm, connected family experience.
+      - generic [ref=f4e187]:
+        - article [ref=f4e188]:
+          - generic [ref=f4e189]:
+            - generic [ref=f4e190]: THE MORNING ROUTE
+            - generic [aria-hidden] [ref=f4e196]: "01"
+          - generic [aria-hidden]:
+            - generic:
+              - generic:
+                - generic: School bus
+                - text: Arriving in 8 min
+          - generic [ref=f4e197]:
+            - generic [ref=f4e198]:
+              - heading "Live Bus Tracking" [level=3] [ref=f4e199]
+              - paragraph [ref=f4e200]: Know where the school bus is, when it will arrive, and when boarding is confirmed.
+            - link "Explore Live Bus Tracking" [ref=f4e201] [cursor=pointer]:
+              - /url: "#parents"
+        - article [ref=f4e205]:
+          - generic [ref=f4e206]:
+            - generic [ref=f4e207]: ONE FAMILY SPACE
+            - generic [aria-hidden] [ref=f4e213]: "02"
+          - generic [aria-hidden]:
+            - generic:
+              - paragraph: My children (2)
+              - generic:
+                - generic: "Y"
+                - generic:
+                  - generic: Yassine
+                  - text: At school
+              - generic:
+                - generic: S
+                - generic:
+                  - generic: Salma
+                  - text: On the bus
+            - generic: ✦
+          - generic [ref=f4e214]:
+            - generic [ref=f4e215]:
+              - heading "Family Dashboard" [level=3] [ref=f4e216]
+              - paragraph [ref=f4e217]: Every child, participating school, update, and reminder in one calm place.
+            - link "Explore Family Dashboard" [ref=f4e218] [cursor=pointer]:
+              - /url: "#parents"
+        - article [ref=f4e222]:
+          - generic [ref=f4e223]:
+            - generic [ref=f4e224]: LITTLE ACHIEVEMENTS
+            - generic [aria-hidden] [ref=f4e227]: "03"
+          - generic [aria-hidden]:
+            - generic:
+              - generic: Maths
+              - generic: 17/20
+            - generic: ✧
+          - generic [ref=f4e228]:
+            - generic [ref=f4e229]:
+              - heading "Academic Progress" [level=3] [ref=f4e230]
+              - paragraph [ref=f4e231]: See grades, homework, teacher feedback, and attendance at a glance.
+            - link "Explore Academic Progress" [ref=f4e232] [cursor=pointer]:
+              - /url: "#parents"
+        - article [ref=f4e236]:
+          - generic [ref=f4e237]:
+            - generic [ref=f4e238]: STAY IN THE LOOP
+            - generic [aria-hidden] [ref=f4e242]: "04"
+          - generic [aria-hidden]:
+            - generic:
+              - generic: T
+              - generic:
+                - generic: Teacher
+                - text: Great work today!
+            - generic: Thank you! ♡
+          - generic [ref=f4e243]:
+            - generic [ref=f4e244]:
+              - heading "School Communication" [level=3] [ref=f4e245]
+              - paragraph [ref=f4e246]: Receive meaningful updates, announcements, events, and messages.
+            - link "Explore School Communication" [ref=f4e247] [cursor=pointer]:
+              - /url: "#parents"
+        - article [ref=f4e251]:
+          - generic [ref=f4e252]:
+            - generic [ref=f4e253]: KEEP ON LEARNING
+            - generic [aria-hidden] [ref=f4e257]: "05"
+          - generic [aria-hidden]:
+            - generic: Homework done!
+            - generic: ✦
+          - generic [ref=f4e258]:
+            - generic [ref=f4e259]:
+              - heading "Homework & Learning" [level=3] [ref=f4e260]
+              - paragraph [ref=f4e261]: Keep up with assignments, practice activities, and learning resources.
+            - link "Explore Homework & Learning" [ref=f4e262] [cursor=pointer]:
+              - /url: "#parents"
+      - generic [ref=f4e266]:
+        - generic [aria-hidden] [ref=f4e267]: ✦
+        - text: One little app for the whole school day.
+        - generic [aria-hidden] [ref=f4e268]: ✦
+    - region "Less waiting. More little moments." [ref=f4e269]:
+      - generic [ref=f4e270]:
+        - generic [ref=f4e271]:
+          - paragraph [ref=f4e272]: SMART TRANSPORTATION
+          - heading [level=2] [ref=f4e277]:
+            - text: Less waiting.More
+            - generic [ref=f4e278]: little moments.
+        - generic [ref=f4e279]:
+          - paragraph [ref=f4e280]: No more waiting outside. Know when the school bus is approaching, follow its journey and receive updates when your child boards or leaves the bus.
+          - link "Discover smart transportation" [ref=f4e281] [cursor=pointer]:
+            - /url: "#contact"
+      - generic [ref=f4e284]:
+        - generic [ref=f4e285]:
+          - generic [ref=f4e288]:
+            - generic [ref=f4e289]: The morning adventure
+            - generic [ref=f4e290]: Illustrative route
+          - generic [ref=f4e310]:
+            - generic [ref=f4e311]: Pickup stop
+            - generic [ref=f4e312]: On the road
+            - generic [ref=f4e313]: School
+        - generic [ref=f4e314]:
+          - generic [ref=f4e315]:
+            - generic [ref=f4e316]: INTERACTIVE DEMO
+            - generic [ref=f4e318]: School Bus 02
+          - generic [ref=f4e320]:
+            - paragraph [ref=f4e321]: Until pickup
+            - heading "8 min" [level=3] [ref=f4e322]
+            - paragraph [ref=f4e323]: Time to get your backpack!
+            - paragraph [ref=f4e324]: School Bus 02 is approaching the pickup stop.
+          - group "Select an example transport event" [ref=f4e325]:
+            - button "Bus approaching 7:30 AM" [pressed] [ref=f4e326]:
+              - generic [ref=f4e331]:
+                - generic [ref=f4e332]: Bus approaching
+                - generic [ref=f4e333]: 7:30 AM
+            - button "Boarding confirmed 7:38 AM" [ref=f4e336]:
+              - generic [ref=f4e342]:
+                - generic [ref=f4e343]: Boarding confirmed
+                - generic [ref=f4e344]: 7:38 AM
+            - button "Arrived at school 7:46 AM" [ref=f4e347]:
+              - generic [ref=f4e354]:
+                - generic [ref=f4e355]: Arrived at school
+                - generic [ref=f4e356]: 7:46 AM
+          - generic [ref=f4e359]:
+            - button "Next little moment" [ref=f4e360]
+            - paragraph [ref=f4e363]: Sample times and statuses only. No live GPS connection.
+      - generic [ref=f4e364]:
+        - generic [ref=f4e366]:
+          - generic [ref=f4e367]:
+            - paragraph [ref=f4e368]: A SCHOOL DAY, AT A GLANCE
+            - heading "The useful moments, without the noise." [level=3] [ref=f4e369]
+          - paragraph [ref=f4e370]: Clear route events help families know what happened and when. Updates appear only when participating schools confirm them.
+        - generic [ref=f4e371]:
+          - article [ref=f4e372]:
+            - generic [ref=f4e378]:
+              - time [ref=f4e379]: 07:30
+              - heading "Bus approaching" [level=4] [ref=f4e380]
+              - paragraph [ref=f4e381]: An arrival estimate appears for the family.
+          - article [ref=f4e382]:
+            - generic [ref=f4e387]:
+              - time [ref=f4e388]: 07:45
+              - heading "Boarding update" [level=4] [ref=f4e389]
+              - paragraph [ref=f4e390]: A transport event confirms boarding.
+          - article [ref=f4e391]:
+            - generic [ref=f4e398]:
+              - time [ref=f4e399]: 08:00
+              - heading "Arrives at school" [level=4] [ref=f4e400]
+              - paragraph [ref=f4e401]: The morning route reaches school.
+          - article [ref=f4e402]:
+            - generic [ref=f4e409]:
+              - time [ref=f4e410]: 17:00
+              - heading "Drop-off update" [level=4] [ref=f4e411]
+              - paragraph [ref=f4e412]: The day closes with a transport event.
+      - generic [ref=f4e413]:
+        - article [ref=f4e414]:
+          - generic [ref=f4e420]:
+            - heading "Know when to leave" [level=3] [ref=f4e421]
+            - paragraph [ref=f4e422]: Live bus location and arrival estimates.
+        - article [ref=f4e423]:
+          - generic [ref=f4e430]:
+            - heading "Every little milestone" [level=3] [ref=f4e431]
+            - paragraph [ref=f4e432]: Confirmed boarding and drop-off events.
+        - article [ref=f4e433]:
+          - generic [ref=f4e440]:
+            - heading "A little heads-up" [level=3] [ref=f4e441]
+            - paragraph [ref=f4e442]: Helpful notifications along the journey.
+      - paragraph [ref=f4e443]: Wladi follows the school bus route, not a child's personal GPS location.
+    - region "Every child. Every update. Close." [ref=f4e447]:
+      - generic [ref=f4e450]:
+        - generic [ref=f4e451]:
+          - paragraph [ref=f4e452]: ONE FAMILY SPACE
+          - heading "Every child. Every update. Close." [level=2] [ref=f4e453]
+          - paragraph [ref=f4e454]: Verified parents can follow children at different participating schools, with transport, learning and meaningful school messages gathered in one calm place.
+          - list [ref=f4e455]:
+            - listitem [ref=f4e456]: One view for every child
+            - listitem [ref=f4e460]: Teacher notes and school news
+            - listitem [ref=f4e464]: Homework, grades and attendance
+          - link "Explore the family space" [ref=f4e468] [cursor=pointer]:
+            - /url: "#contact"
+          - paragraph [ref=f4e475]:
+            - strong [ref=f4e476]: Verified family access
+            - text: Information is intended for verified parents and authorized school staff according to their role.
+        - generic [ref=f4e477]:
+          - img "Two smiling Moroccan schoolchildren with backpacks" [ref=f4e482]
+          - generic [ref=f4e483]: together ↝
+          - generic [ref=f4e484]:
+            - generic [ref=f4e485]:
+              - generic "Yassine profile illustration" [ref=f4e486]: "Y"
+              - generic [ref=f4e488]:
+                - strong [ref=f4e489]: Yassine
+                - text: Grade 4
+            - generic [ref=f4e490]:
+              - generic "Salma profile illustration" [ref=f4e491]: S
+              - generic [ref=f4e493]:
+                - strong [ref=f4e494]: Salma
+                - text: Grade 1
+            - generic [ref=f4e495]:
+              - generic "Aya profile illustration" [ref=f4e496]: A
+              - generic [ref=f4e498]:
+                - strong [ref=f4e499]: Aya
+                - text: Grade 6
+          - generic [ref=f4e500]:
+            - article [ref=f4e501]:
+              - generic [ref=f4e509]:
+                - text: TEACHER FEEDBACK
+                - heading "A bright week in science" [level=3] [ref=f4e510]
+                - paragraph [ref=f4e511]: Yassine asked thoughtful questions and helped his group today.
+            - article [ref=f4e512]:
+              - generic [ref=f4e525]:
+                - text: SCHOOL ANNOUNCEMENT
+                - heading "Museum visit · Thursday" [level=3] [ref=f4e526]
+                - paragraph [ref=f4e527]: Please remember a water bottle and the signed permission form.
+            - article [ref=f4e528]:
+              - generic [ref=f4e537]:
+                - text: PARENT NOTIFICATION
+                - heading "New message received" [level=3] [ref=f4e538]
+                - paragraph [ref=f4e539]: Updates from participating schools appear in one family space.
+    - region "Little wins deserve a big moment." [ref=f4e540]:
+      - generic [ref=f4e542]:
+        - generic [ref=f4e543]:
+          - paragraph [ref=f4e544]: GROWING, DAY BY DAY
+          - heading "Little wins deserve a big moment." [level=2] [ref=f4e545]
+        - paragraph [ref=f4e546]: Progress, teacher feedback and the week ahead become one clear learning trail—useful context for the next family conversation, not a promise of outcomes.
+      - generic [ref=f4e547]:
+        - img "A smiling schoolgirl proudly holding colorful books" [ref=f4e552]
+        - img "Trophy, books, graduation cap, and star" [ref=f4e554]
+        - generic [ref=f4e555]:
+          - article [ref=f4e556]:
+            - generic [ref=f4e557]: SUBJECT 1
+            - generic [ref=f4e558]:
+              - strong [ref=f4e559]: Mathematics
+              - generic [ref=f4e560]: 92%
+          - article [ref=f4e563]:
+            - generic [ref=f4e564]: SUBJECT 2
+            - generic [ref=f4e565]:
+              - strong [ref=f4e566]: French
+              - generic [ref=f4e567]: 84%
+          - article [ref=f4e570]:
+            - generic [ref=f4e571]: SUBJECT 3
+            - generic [ref=f4e572]:
+              - strong [ref=f4e573]: Science
+              - generic [ref=f4e574]: 88%
+        - generic [ref=f4e577]:
+          - article [ref=f4e578]:
+            - heading "Homework tracking" [level=3] [ref=f4e584]
+            - paragraph [ref=f4e585]: See assignments and due dates without digging through separate portals.
+          - article [ref=f4e586]:
+            - heading "Learning resources" [level=3] [ref=f4e591]
+            - paragraph [ref=f4e592]: Keep school-shared materials close to each child’s weekly plan.
+          - article [ref=f4e593]:
+            - heading "Practice & exam prep" [level=3] [ref=f4e607]
+            - paragraph [ref=f4e608]: Organize exercises and upcoming assessments in one clear view.
+          - article [ref=f4e609]:
+            - heading "Personalized assistance" [level=3] [ref=f4e616]
+            - paragraph [ref=f4e617]: "Planned: age-appropriate guidance shaped around assigned learning."
+            - generic [ref=f4e618]: PLANNED
+        - generic [ref=f4e619]:
+          - text: TEACHER NOTE
+          - paragraph [ref=f4e620]: “Wonderful curiosity in science this week.”
+    - region "Three little steps. One connected day." [ref=f4e621]:
+      - generic [ref=f4e622]:
+        - paragraph [ref=f4e623]: SIMPLE FROM THE START
+        - heading "Three little steps. One connected day." [level=2] [ref=f4e624]
+      - generic [ref=f4e625]:
+        - article [ref=f4e628]:
+          - generic [ref=f4e629]: "01"
+          - img "Two children representing a family account" [ref=f4e631]
+          - generic [ref=f4e632]:
+            - generic [ref=f4e633]: STEP 01
+            - heading "Create your family account." [level=3] [ref=f4e634]
+            - paragraph [ref=f4e635]: A simple, private place to begin.
+        - article [ref=f4e636]:
+          - generic [ref=f4e637]: "02"
+          - img "A home and school connected together" [ref=f4e639]
+          - generic [ref=f4e640]:
+            - generic [ref=f4e641]: STEP 02
+            - heading "Connect children and schools." [level=3] [ref=f4e642]
+            - paragraph [ref=f4e643]: Link each child to a participating school.
+        - article [ref=f4e644]:
+          - generic [ref=f4e645]: "03"
+          - img "A yellow school bus" [ref=f4e647]
+          - generic [ref=f4e648]:
+            - generic [ref=f4e649]: STEP 03
+            - heading "Follow their school journey." [level=3] [ref=f4e650]
+            - paragraph [ref=f4e651]: Transport, learning, and updates together.
+    - region "A calmer school day starts here." [ref=f4e652]:
+      - generic [ref=f4e655]:
+        - generic [ref=f4e656]:
+          - paragraph [ref=f4e657]: BUILT WITH SCHOOLS IN MIND
+          - heading "A calmer school day starts here." [level=2] [ref=f4e658]
+          - paragraph [ref=f4e659]: Bring students, staff, classes, transport, attendance and parent communication into one thoughtful workspace.
+          - generic [ref=f4e660]:
+            - generic [ref=f4e661]: Transport
+            - generic [ref=f4e666]: Attendance
+            - generic [ref=f4e671]: Learning
+            - generic [ref=f4e674]: Communication
+          - link "Bring Wladi to your school" [ref=f4e677] [cursor=pointer]:
+            - /url: "#contact"
+        - generic [ref=f4e680]:
+          - img "A friendly Moroccan school administrator holding a tablet" [ref=f4e683]
+          - generic [ref=f4e684]:
+            - text: TODAY AT ATLAS ACADEMY
+            - generic [ref=f4e685]:
+              - generic [ref=f4e686]:
+                - text: 94%
+                - paragraph [ref=f4e687]: students present
+              - generic [ref=f4e688]: 486 students
+          - generic [ref=f4e697]:
+            - generic [ref=f4e707]: 12 active buses
+            - paragraph [ref=f4e708]: Live transport status across school routes.
+          - generic [ref=f4e709]:
+            - generic [ref=f4e715]: PARENT MESSAGE
+            - paragraph [ref=f4e716]: “The bus arrived safely. Thank you!”
+          - img "School and home route illustration" [ref=f4e718]
+    - region "Little questions. Helpful answers." [ref=f4e719]:
+      - generic [ref=f4e720]:
+        - generic [ref=f4e721]:
+          - paragraph [ref=f4e722]: GOOD TO KNOW
+          - heading "Little questions. Helpful answers." [level=2] [ref=f4e723]
+          - paragraph [ref=f4e724]: Clear answers for the people who make every school day happen.
+          - img "Colorful question and answer bubbles" [ref=f4e726]
+          - generic [aria-hidden] [ref=f4e727]: ↝
+        - generic [ref=f4e728]:
+          - article [ref=f4e729]:
+            - button "01 What is Wladi?" [expanded] [ref=f4e730]:
+              - generic [ref=f4e731]: "01"
+              - generic [ref=f4e732]: What is Wladi?
+            - paragraph [ref=f4e736]: Wladi is a proposed school and family platform that brings transportation updates, academic information, attendance, homework, and school communication into one place.
+          - article [ref=f4e737]:
+            - button "02 How does school bus tracking work?" [ref=f4e738]:
+              - generic [ref=f4e739]: "02"
+              - generic [ref=f4e740]: How does school bus tracking work?
+          - article [ref=f4e743]:
+            - button "03 Can I manage more than one child?" [ref=f4e744]:
+              - generic [ref=f4e745]: "03"
+              - generic [ref=f4e746]: Can I manage more than one child?
+          - article [ref=f4e749]:
+            - button "04 Can my children attend different schools?" [ref=f4e750]:
+              - generic [ref=f4e751]: "04"
+              - generic [ref=f4e752]: Can my children attend different schools?
+          - article [ref=f4e755]:
+            - button "05 How can a school join Wladi?" [ref=f4e756]:
+              - generic [ref=f4e757]: "05"
+              - generic [ref=f4e758]: How can a school join Wladi?
+          - article [ref=f4e761]:
+            - button "06 Who can access my children’s information?" [ref=f4e762]:
+              - generic [ref=f4e763]: "06"
+              - generic [ref=f4e764]: Who can access my children’s information?
+          - article [ref=f4e767]:
+            - button "07 What happens if the school bus loses its internet connection?" [ref=f4e768]:
+              - generic [ref=f4e769]: "07"
+              - generic [ref=f4e770]: What happens if the school bus loses its internet connection?
+    - generic [ref=f4e776]:
+      - generic [ref=f4e777]:
+        - paragraph [ref=f4e778]: READY WHEN YOU ARE
+        - heading "Make every school day a little easier." [level=2] [ref=f4e779]
+        - paragraph [ref=f4e780]: Stay close to the moments that matter—from the morning route to the last school update.
+        - generic [ref=f4e781]:
+          - link "Get started with Wladi" [ref=f4e782] [cursor=pointer]:
+            - /url: "#contact"
+          - link "For schools" [ref=f4e785] [cursor=pointer]:
+            - /url: "#schools"
+        - generic [ref=f4e790]:
+          - generic [ref=f4e791]: Verified access
+          - generic [ref=f4e795]: One calm family view
+      - img "Two smiling Moroccan schoolchildren celebrating together" [ref=f4e801]
+  - contentinfo [ref=f4e804]:
+    - generic [ref=f4e805]:
+      - generic [ref=f4e806]:
+        - link "Wladi home" [ref=f4e807] [cursor=pointer]:
+          - /url: "#top"
+          - generic [ref=f4e808]: Wladi
+        - paragraph [ref=f4e809]: Helping families and schools share a safer, calmer, more connected school day.
+        - generic [ref=f4e810]:
+          - button "English" [ref=f4e811]
+          - button "Français" [ref=f4e812]
+          - button "العربية" [ref=f4e813]
+      - generic [ref=f4e814]:
+        - generic [ref=f4e815]:
+          - generic [ref=f4e816]: Product
+          - link "Features" [ref=f4e817] [cursor=pointer]:
+            - /url: "#features"
+          - link "Bus Tracking" [ref=f4e818] [cursor=pointer]:
+            - /url: "#parents"
+          - link "Family Dashboard" [ref=f4e819] [cursor=pointer]:
+            - /url: "#parents"
+          - link "Academic Progress" [ref=f4e820] [cursor=pointer]:
+            - /url: "#features"
+        - generic [ref=f4e821]:
+          - generic [ref=f4e822]: Solutions
+          - link "For Parents" [ref=f4e823] [cursor=pointer]:
+            - /url: "#parents"
+          - link "For Schools" [ref=f4e824] [cursor=pointer]:
+            - /url: "#schools"
+          - link "For Teachers" [ref=f4e825] [cursor=pointer]:
+            - /url: "#schools"
+        - generic [ref=f4e826]:
+          - generic [ref=f4e827]: Company
+          - link "About" [ref=f4e828] [cursor=pointer]:
+            - /url: "#top"
+          - link "Contact" [ref=f4e829] [cursor=pointer]:
+            - /url: "#contact"
+          - link "Privacy Policy" [ref=f4e830] [cursor=pointer]:
+            - /url: "#contact"
+          - link "Terms of Service" [ref=f4e831] [cursor=pointer]:
+            - /url: "#contact"
+    - generic [ref=f4e832]:
+      - generic [ref=f4e833]: © 2026 Wladi. Made with care in Morocco.
+      - generic [aria-hidden] [ref=f4e834]: ✦ learn · grow · shine ✦
