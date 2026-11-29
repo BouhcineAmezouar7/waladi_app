@@ -6,8 +6,7 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
-import { AuthActions } from "@/components/auth/AuthActions";
-import { AuthRoleModal, type AuthIntent } from "@/components/auth/AuthRoleModal";
+import { AuthActions } from "@/components/auth/shared/AuthActions";
 
 type NavigationItem = { label: string; id: string };
 
@@ -18,7 +17,6 @@ export function Navbar() {
   const firstNavigationId = navigation[0]?.id ?? "top";
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(firstNavigationId);
-  const [authIntent, setAuthIntent] = useState<AuthIntent | null>(null);
   const reduced = useReducedMotion();
 
   useEffect(() => {
@@ -50,13 +48,8 @@ export function Navbar() {
     setOpen(false);
   }
 
-  function openAuth(intent: AuthIntent) {
-    setOpen(false);
-    setAuthIntent(intent);
-  }
-
   return (
-    <header data-auth-intent={authIntent ?? "none"} className="relative z-50 w-full bg-[#fbf7f0] text-[#281a13]">
+    <header className="relative z-50 w-full bg-[#fbf7f0] text-[#281a13]">
       <div className="relative flex min-h-[82px] w-full items-center justify-between gap-5 px-5 sm:px-9 lg:min-h-[102px] lg:px-[5.5vw] 2xl:px-[6vw]">
         <motion.div
           initial={reduced ? false : { opacity: 0, y: -8 }}
@@ -110,7 +103,7 @@ export function Navbar() {
         </nav>
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <LanguageSwitcher compact />
-          <AuthActions onSelect={openAuth} />
+          <AuthActions />
         </div>
         <button
           type="button"
@@ -174,12 +167,11 @@ export function Navbar() {
                 ))}
               </div>
               <LanguageSwitcher className="mt-4" />
-              <AuthActions onSelect={openAuth} stacked className="mt-4" />
+              <AuthActions stacked className="mt-4" />
             </motion.nav>
           )}
         </AnimatePresence>
       </div>
-      <AuthRoleModal intent={authIntent} onClose={() => setAuthIntent(null)} />
     </header>
   );
 }

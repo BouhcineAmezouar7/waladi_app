@@ -56,7 +56,7 @@ function AchievementPortrait() {
       <div className="absolute bottom-[4%] left-[12%] z-10 h-[92%] w-[69%]">
         <FloatingArtwork className="relative size-full" distance={5} duration={5}>
           <Image
-            src="/images/children/achievement-girl.png"
+            src="/images/academic/achievement-girl.png"
             alt={t("photoAlt")}
             fill
             sizes="(min-width: 1024px) 33vw, 70vw"

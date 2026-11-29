@@ -10,8 +10,8 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
+import { AuthModalProvider } from "@/components/auth/modal/AuthModalProvider";
 import "../globals.css";
-import "../effects.css";
 
 const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito", display: "swap" });
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap" });
@@ -60,7 +60,7 @@ export default async function LocaleLayout({ children, params }: Readonly<{ chil
         className={`${isArabic ? "locale-ar" : "locale-en"} overflow-x-hidden bg-brand-cream font-sans text-brand-ink`}
       >
         <NextIntlClientProvider locale={locale as AppLocale} messages={messages} timeZone="Africa/Casablanca">
-          {children}
+          <AuthModalProvider>{children}</AuthModalProvider>
         </NextIntlClientProvider>
       </body>
     </html>

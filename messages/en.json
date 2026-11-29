@@ -240,19 +240,64 @@
     "register": "Create account",
     "loginTitle": "Log in to Wladi",
     "registerTitle": "Join Wladi",
-    "chooseRole": "Choose the Wladi space that fits you.",
+    "chooseRole": "Who are you joining as? We’ll take you to the right secure space.",
     "close": "Close account dialog",
+    "welcome": "Welcome to Wladi",
+    "welcomeBack": "Good to see you again",
+    "backHome": "Back to Wladi",
+    "demoNotice": "Frontend demonstration only — no account or session is created.",
+    "invitationNote": "Teachers and transport teams join with an invitation from their school.",
     "roles": {
-      "teacher": "Teacher",
-      "parent": "Parent",
-      "student": "Student",
-      "schoolLeader": "School leader"
+      "parent": { "title": "Parent", "description": "Follow your children’s school day." },
+      "teacher": { "title": "Teacher", "description": "Use your school invitation." },
+      "student": { "title": "Student", "description": "Learn, grow and stay organized." },
+      "school": { "title": "School leader", "description": "Bring your school community together." },
+      "transport": { "title": "Transport staff", "description": "Access routes with a school invitation." }
     },
-    "roleSelected": "{role} selected. Your secure authentication step will continue here when it is connected.",
     "forgotPassword": "Forgot password?",
-    "verifyEmail": "Verify your email"
-  },
-  "Validation": { "required": "This field is required.", "invalidEmail": "Enter a valid email address." },
-  "Notifications": { "loading": "Loading…", "empty": "No notifications yet." },
-  "Dashboard": { "title": "Dashboard", "empty": "Nothing to show yet." }
+    "remember": "Remember me", "showPassword": "Show password", "hidePassword": "Hide password",
+    "testHint": "Try invalid, verify, pending or error in the identifier to preview mock states.",
+    "acceptTerms": "I accept the terms and privacy notice for this frontend demonstration.",
+    "acceptSchoolTerms": "I confirm these details and accept the application notice.",
+    "createParent": "Create a parent account", "activate": "Activate student account", "connectChild": "Request child connection",
+    "acceptInvitation": "Accept invitation", "sendRecovery": "Send recovery link", "resetPassword": "Set new password",
+    "resend": "Resend verification email", "resent": "Verification email resent",
+    "invitationOnly": "Access is provided by your school invitation.", "accessCodeHint": "Use the one-time code provided by your school.",
+    "invitedBy": "You were invited by {school}. This is a demonstration invitation.",
+    "onboarding": "Family setup", "invitation": "School invitation", "security": "Account security", "status": "Account status",
+    "back": "Back", "continue": "Continue", "submitApplication": "Submit demo application", "students": "students", "stepProgress": "School application progress",
+    "schoolReviewNotice": "Submitting shows a mock pending state. No information is sent to a server.",
+    "fields": {
+      "firstName": "First name", "lastName": "Last name", "fullName": "Full name", "email": "Email address", "workEmail": "Work email", "emailOrId": "Email or staff ID", "phone": "Phone number", "username": "Username", "password": "Password", "confirmPassword": "Confirm password", "accessCode": "School access code", "childCode": "Child connection code", "relationship": "Relationship", "schoolName": "School name", "schoolType": "School type", "city": "City", "representativeName": "Representative name", "studentCount": "Approximate student count", "transportNeeded": "We want to discuss school transport", "message": "Anything else we should know?"
+    },
+    "relationships": { "parent": "Parent", "guardian": "Legal guardian" },
+    "validation": { "required": "This field is required.", "email": "Enter a valid email address.", "password": "Use at least 8 characters.", "match": "Passwords must match.", "terms": "Please accept before continuing.", "code": "Enter a valid 6-character code." },
+    "outcomes": {
+      "success": "Demo sign-in successful. No session was created.", "invalid_credentials": "Those demo credentials are not recognized.", "email_unverified": "Please verify your email before continuing.", "pending_approval": "This account is waiting for school approval.", "network_error": "The mock network request failed. Please try again.", "parent_created": "Parent account demo complete. Next, verify your email and connect a child.", "activated": "Student activation demo complete.", "link_pending": "Connection request saved as pending in this demo.", "school_submitted": "Application demo submitted. A real integration would now begin review.", "invitation_accepted": "Invitation accepted in this demo. No account was created.", "recovery_sent": "If an account exists, recovery instructions would be sent. This demo sends no email.", "password_reset": "Password reset demo complete. No password was stored."
+    },
+    "steps": { "institution": "Institution", "representative": "Representative", "needs": "Needs", "review": "Review" },
+    "invitationStates": { "invalid": "This invitation link is invalid.", "expired": "This invitation has expired. Ask your school for a new one.", "used": "This invitation has already been used." },
+    "pages": {
+      "parentLogin": { "title": "Your family’s school day, close at hand.", "description": "Log in to see transport, learning and school updates in one calm family space." },
+      "teacherLogin": { "title": "Welcome back to your classroom.", "description": "Teacher accounts are created through a participating school invitation." },
+      "studentLogin": { "title": "Ready for your next little win?", "description": "Use the username your school gave you to enter your learning space." },
+      "schoolLogin": { "title": "A calmer day for your whole school.", "description": "Access your school workspace with an authorized leader account." },
+      "transportLogin": { "title": "Keep every school journey moving.", "description": "Transport access is limited to staff invited by a participating school." },
+      "parentRegister": { "title": "Start your family’s Wladi story.", "description": "Create the frontend demo account, then verify your email and connect each child securely." },
+      "studentActivate": { "title": "Turn your school code into your space.", "description": "Student accounts are activated with a one-time code supplied by the school." },
+      "schoolRegister": { "title": "Tell us about your school.", "description": "A thoughtful four-step demo application for school leaders. Nothing is submitted to a backend." },
+      "onboarding": { "title": "Connect your first child.", "description": "Enter the code provided by the school. A real integration would request school verification." },
+      "invitation": { "title": "Your school saved you a seat.", "description": "Review the invitation details and prepare your Wladi access." },
+      "forgot": { "title": "Let’s find your way back.", "description": "Enter your email. The response stays intentionally private whether or not an account exists." },
+      "reset": { "title": "Choose a fresh, strong password.", "description": "This frontend form demonstrates validation only and stores nothing." }
+    },
+    "statusPages": {
+      "verify": { "title": "One little check before you begin.", "description": "Verify your email to continue.", "detail": "A real backend would send a time-limited verification link. This frontend demo sends no email." },
+      "success": { "title": "You’re all verified!", "description": "The verification demonstration is complete.", "detail": "No account or session was created during this frontend flow." },
+      "pending": { "title": "Your request is being reviewed.", "description": "Some Wladi spaces require approval from a participating school.", "detail": "This pending state uses mock data and does not represent a submitted request." },
+      "error": { "title": "That step did not work.", "description": "The demonstration encountered an error.", "detail": "Try again or return home. No data was changed." },
+      "denied": { "title": "This space is not available to this role.", "description": "Wladi keeps school information separated by role.", "detail": "Ask your participating school if you believe you need access." },
+      "suspended": { "title": "This account is paused.", "description": "Access would require help from the participating school.", "detail": "This is a mock status. No real account has been suspended." }
+    }
+  }
 }

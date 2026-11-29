@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
-import { cn } from "@/lib/cn";
 
 interface RevealProps {
   children: ReactNode;
@@ -12,7 +11,6 @@ interface RevealProps {
   rotate?: number;
   amount?: number;
 }
-
 function offset(direction: RevealProps["direction"]) {
   if (direction === "left") return { x: -30, y: 0 };
   if (direction === "right") return { x: 30, y: 0 };
@@ -65,18 +63,5 @@ export function RevealArticle({
     >
       {children}
     </motion.article>
-  );
-}
-
-export function HeroCopyMotion({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <motion.div
-      className={cn("relative z-[8] pb-8", className)}
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7 }}
-    >
-      {children}
-    </motion.div>
   );
 }

@@ -71,7 +71,7 @@ function FamilyArtwork() {
         duration={4.6}
       >
         <Image
-          src="/images/generated/services-siblings.png"
+          src="/images/services/services-siblings.png"
           alt=""
           fill
           sizes="(min-width:768px) 34vw, 65vw"
@@ -206,7 +206,7 @@ function BookArtwork() {
         duration={4.7}
       >
         <Image
-          src="/images/generated/homework-kit.png"
+          src="/images/services/homework-kit.png"
           alt=""
           fill
           sizes="(min-width:768px) 28vw, 75vw"

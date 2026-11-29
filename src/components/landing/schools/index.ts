@@ -1,1 +1,0 @@
-export { ForSchoolsSection } from "./ForSchoolsSection";

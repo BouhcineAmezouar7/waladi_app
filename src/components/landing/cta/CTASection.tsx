@@ -2,6 +2,7 @@ import { ArrowRight, Building2, ShieldCheck, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AppButton } from "@/components/ui/AppButton";
 import { CTAVisual } from "./CTAVisual";
+import { AuthTrigger } from "@/components/auth/shared/AuthTrigger";
 
 export function CTASection() {
   const t = useTranslations("CTA");
@@ -14,7 +15,7 @@ export function CTASection() {
           <h2 className="mx-auto max-w-[760px] font-display text-[clamp(44px,6vw,84px)] font-extrabold leading-[.93] tracking-[-.045em] rtl:tracking-normal lg:mx-0">{t("title")}</h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-white/80 lg:mx-0">{t("description")}</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-            <AppButton className="bg-white text-brand-orange shadow-none hover:bg-[#fff8eb]">{t("primary")} <ArrowRight size={18} className="rtl:rotate-180" /></AppButton>
+            <AuthTrigger intent="register" className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-white px-7 text-[17px] font-black text-brand-orange transition hover:-translate-y-0.5 hover:bg-[#fff8eb] focus-visible:outline-2 focus-visible:outline-white">{t("primary")} <ArrowRight size={18} className="rtl:rotate-180" /></AuthTrigger>
             <AppButton secondary href="#schools" className="border-white/70 text-white hover:border-white hover:bg-white/10"><Building2 size={18} /> {t("secondary")}</AppButton>
           </div>
           <div className="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-3 text-xs font-bold text-white/75 lg:justify-start">

@@ -40,7 +40,7 @@ export function CTAVisual() {
         }}
       >
         <Image
-          src="/images/generated/celebration-rosette.png"
+          src="/images/cta/celebration-rosette.png"
           alt=""
           fill
           className="object-contain drop-shadow-[0_8px_7px_#7c310026]"
@@ -63,7 +63,7 @@ export function CTAVisual() {
         }}
       >
         <Image
-          src="/images/generated/graduation-cap-diploma.png"
+          src="/images/cta/graduation-cap-diploma.png"
           alt=""
           fill
           className="object-contain drop-shadow-[0_8px_7px_#7c310026]"

@@ -1,7 +1,3 @@
-export interface NavigationItem {
-  label: string;
-  id: string;
-}
 export type ServiceArtType = "bus" | "family" | "chart" | "chat" | "book";
 export interface ServiceItem {
   title: string;
@@ -25,18 +21,6 @@ export interface SubjectProgress {
   score: number;
   color: string;
 }
-export interface JourneyStep {
-  number: string;
-  title: string;
-  description: string;
-}
-export interface SchoolDayEvent {
-  time: string;
-  title: string;
-  detail: string;
-  tone: "orange" | "lime" | "blue" | "peach" | "lavender";
-  icon: "bus" | "board" | "school" | "class" | "progress" | "home";
-}
 export interface CommunicationItem {
   label: string;
   title: string;
@@ -47,8 +31,4 @@ export interface LearningFeature {
   title: string;
   text: string;
   planned?: boolean;
-}
-export interface FooterGroup {
-  title: string;
-  links: NavigationItem[];
 }

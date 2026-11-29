@@ -13,21 +13,21 @@ import {
 
 const artwork = [
   {
-    src: "/images/generated/account-mother-daughter.png",
+    src: "/images/how-it-works/account-mother-daughter.png",
     shape: "bg-[#d9ec83] rounded-[48%_52%_40%_60%/55%_38%_62%_45%] -rotate-6",
     image: "inset-x-[5%] top-0 bottom-0",
     fit: "object-bottom",
     number: "bg-[#b9d739] text-[#344600]",
   },
   {
-    src: "/images/generated/home-school-route.png",
+    src: "/images/how-it-works/home-school-route.png",
     shape: "bg-[#ffdc79] rounded-[44%_56%_58%_42%/44%_53%_47%_56%] rotate-6",
     image: "inset-x-0 top-[5%] bottom-[5%]",
     fit: "object-center",
     number: "bg-[#ffcc56] text-[#69430c]",
   },
   {
-    src: "/images/generated/how-it-works-bus.png",
+    src: "/images/how-it-works/how-it-works-bus.png",
     shape: "bg-[#cbe8f7] rounded-[58%_42%_48%_52%/47%_57%_43%_53%] -rotate-6",
     image: "inset-x-[8%] top-[12%] bottom-[8%]",
     fit: "object-center",

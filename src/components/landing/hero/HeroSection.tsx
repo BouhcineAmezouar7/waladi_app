@@ -10,6 +10,7 @@ import {
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { AppButton } from "@/components/ui/AppButton";
+import { AuthTrigger } from "@/components/auth/shared/AuthTrigger";
 import { HeroVisual } from "./HeroVisual";
 import {
   DoodleRays,
@@ -116,10 +117,10 @@ export function HeroSection() {
             variants={item}
             className="mt-8 flex flex-col items-stretch gap-3 min-[480px]:flex-row min-[480px]:flex-wrap sm:max-lg:justify-center"
           >
-            <AppButton className="group min-h-[58px] gap-3 bg-[#df5d00] px-6 text-[15px] font-extrabold shadow-[0_9px_0_#f3d5aa] hover:bg-[#c95000] hover:shadow-[0_5px_0_#f3d5aa] active:translate-y-1 motion-reduce:transform-none sm:text-base">
+            <AuthTrigger intent="register" className="group inline-flex min-h-[58px] items-center justify-center gap-3 rounded-full bg-[#df5d00] px-6 text-[15px] font-extrabold text-white shadow-[0_9px_0_#f3d5aa] transition hover:-translate-y-0.5 hover:bg-[#c95000] hover:shadow-[0_5px_0_#f3d5aa] active:translate-y-1 focus-visible:outline-2 focus-visible:outline-[#ff7900] motion-reduce:transform-none sm:text-base">
               {t("primaryCta")}{" "}
               <ArrowRight className="size-5 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1 motion-reduce:transform-none" />
-            </AppButton>
+            </AuthTrigger>
             <AppButton
               secondary
               href="#features"

@@ -7,8 +7,8 @@ import {
   School,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { AppButton } from "@/components/ui/AppButton";
 import { SchoolOperationsCollage } from "./SchoolOperationsCollage";
+import { AuthTrigger } from "@/components/auth/shared/AuthTrigger";
 
 const pillarStyles = [
   {
@@ -59,8 +59,8 @@ export function ForSchoolsSection() {
               {t("description")}
             </p>
             <div className="mt-7">
-              <AppButton
-                href="#contact"
+              <AuthTrigger
+                intent="register"
                 className="group min-h-14 w-full gap-3 whitespace-normal bg-[#283d1d] px-5 text-center text-[15px] text-white shadow-none hover:bg-[#172a12] hover:shadow-none motion-reduce:transform-none sm:w-auto sm:px-7 sm:text-base"
               >
                 {t("cta")}
@@ -69,7 +69,7 @@ export function ForSchoolsSection() {
                   aria-hidden="true"
                   className="shrink-0 rtl:rotate-[-90deg] motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
                 />
-              </AppButton>
+              </AuthTrigger>
             </div>
           </div>
           <SchoolOperationsCollage />
