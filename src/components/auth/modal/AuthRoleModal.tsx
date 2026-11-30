@@ -93,7 +93,7 @@ export function AuthRoleModal({ intent, onClose }: AuthRoleModalProps) {
                 ? { duration: 0 }
                 : { type: "spring", stiffness: 320, damping: 28 }
             }
-            className="relative w-full max-w-[920px] overflow-hidden rounded-[30px] bg-[#fffdf8] p-5 shadow-[0_32px_100px_rgba(20,15,35,.35)] sm:p-8"
+            className="relative max-h-[calc(100dvh-2.5rem)] w-full max-w-[920px] overflow-y-auto rounded-[30px] bg-[#fffdf8] p-4 shadow-[0_32px_100px_rgba(20,15,35,.35)] sm:p-8"
           >
             <div className="pointer-events-none absolute -start-16 -top-20 size-48 rounded-full bg-[#eaf6c5]" />
             <button
@@ -128,7 +128,7 @@ export function AuthRoleModal({ intent, onClose }: AuthRoleModalProps) {
                 {t("chooseRole")}
               </p>
             </div>
-            <div className="relative mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="relative mt-6 grid grid-cols-1 gap-3 min-[390px]:grid-cols-2 lg:grid-cols-4">
               {primary.map((role, index) => (
                 <AuthRoleCard
                   key={role.id}

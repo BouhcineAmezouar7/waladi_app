@@ -61,7 +61,7 @@ export function Navbar() {
         </motion.div>
         <nav
           aria-label={t("mainNavigation")}
-          className="hidden items-center gap-[clamp(1rem,2.5vw,2.75rem)] lg:flex"
+          className="hidden items-center gap-[clamp(1rem,2.5vw,2.75rem)] xl:flex"
         >
           {navigation.map((item, i) => (
             <motion.a
@@ -101,7 +101,7 @@ export function Navbar() {
             </motion.a>
           ))}
         </nav>
-        <div className="hidden shrink-0 items-center gap-2 lg:flex">
+        <div className="hidden shrink-0 items-center gap-2 xl:flex">
           <LanguageSwitcher compact />
           <AuthActions />
         </div>
@@ -111,7 +111,7 @@ export function Navbar() {
           aria-expanded={open}
           aria-controls="wladi-mobile-nav"
           onClick={() => setOpen(!open)}
-          className="grid size-12 shrink-0 place-items-center rounded-2xl border border-[#ecdcc9] bg-white text-[#281a13] shadow-[0_4px_0_#f0e2d4] focus-visible:outline-2 focus-visible:outline-[#c95700] lg:hidden"
+          className="grid size-12 shrink-0 place-items-center rounded-2xl border border-[#ecdcc9] bg-white text-[#281a13] shadow-[0_4px_0_#f0e2d4] focus-visible:outline-2 focus-visible:outline-[#c95700] xl:hidden"
         >
           <motion.span
             key={open ? "close" : "menu"}
@@ -150,7 +150,11 @@ export function Navbar() {
                     href={`#${item.id}`}
                     onClick={() => selectSection(item.id)}
                     aria-current={active === item.id ? "location" : undefined}
-                    initial={reduced ? false : { opacity: 0, x: locale === "ar" ? 8 : -8 }}
+                    initial={
+                      reduced
+                        ? false
+                        : { opacity: 0, x: locale === "ar" ? 8 : -8 }
+                    }
                     animate={{ opacity: 1, x: 0 }}
                     transition={{
                       duration: reduced ? 0 : 0.23,

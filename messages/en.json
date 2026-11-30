@@ -299,5 +299,14 @@
       "denied": { "title": "This space is not available to this role.", "description": "Wladi keeps school information separated by role.", "detail": "Ask your participating school if you believe you need access." },
       "suspended": { "title": "This account is paused.", "description": "Access would require help from the participating school.", "detail": "This is a mock status. No real account has been suspended." }
     }
+  },
+  "NotFound": {
+    "eyebrow": "OOPS! WRONG TURN",
+    "title": "Our little bus",
+    "highlight": "got a bit lost!",
+    "description": "We couldn't find the page you were looking for. Don't worry, we'll get you back on the right route in no time.",
+    "backHome": "Back to home",
+    "contact": "Contact us",
+    "footer": "Every little adventure leads somewhere."
   }
 }

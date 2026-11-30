@@ -38,6 +38,12 @@ OpenAI's image-generation tool and requires no external stock attribution.
 | `public/images/dashboard/` | `family.webp`, `yassine.webp`, `salma.webp`, `teacher.webp` | Parent overview banner and profile artwork |
 | `public/images/dashboard/school/` | `school-banner.webp`, `school-bus.webp` | School overview banner and transport illustration |
 
+## Error pages
+
+| Directory | Files | Purpose |
+| --- | --- | --- |
+| `public/images/errors/` | `lost-school-bus.svg`, `route-landscape.svg`, `wrong-turn-sign.svg` | Layered animated artwork for the localized 404 page |
+
 Code-native SVG, HTML, and Tailwind compositions provide the maps, routes,
 waves, dashboard previews, doodles, organic shapes, and Moroccan skyline.
 

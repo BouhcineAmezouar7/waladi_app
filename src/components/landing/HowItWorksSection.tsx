@@ -42,7 +42,7 @@ function JourneyStep({ step, index }: { step: Step; index: number }) {
   const art = artwork[index % artwork.length]!;
 
   return (
-    <li className="group relative grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-center gap-4 sm:grid-cols-[minmax(0,.85fr)_minmax(0,1fr)] sm:gap-8 lg:flex lg:flex-col lg:items-center lg:gap-0 lg:text-center">
+    <li className="group relative grid min-w-0 grid-cols-1 items-center gap-4 min-[390px]:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] sm:grid-cols-[minmax(0,.85fr)_minmax(0,1fr)] sm:gap-8 lg:flex lg:flex-col lg:items-center lg:gap-0 lg:text-center">
       <div className="relative isolate mx-auto aspect-[1.12] w-full lg:max-w-[350px]">
         <div
           aria-hidden="true"

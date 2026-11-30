@@ -10,7 +10,7 @@ export function CTAVisual() {
   const reduced = useReducedMotion();
 
   return (
-    <div className="relative min-h-[360px] self-end sm:min-h-[410px] lg:min-h-[560px]">
+    <div className="relative aspect-[1.05] w-full max-h-[560px] self-end sm:aspect-[1.2] lg:aspect-[.92] lg:min-h-[560px]">
       <div className="absolute bottom-[-28%] left-1/2 size-[420px] -translate-x-1/2 rounded-full bg-[#cdec48] sm:size-[560px]" />
       <FloatingArtwork
         className="absolute inset-0 z-10"
@@ -29,9 +29,7 @@ export function CTAVisual() {
         aria-hidden="true"
         className="absolute right-[2%] top-[8%] z-20 size-24 sm:size-32"
         animate={
-          reduced
-            ? { y: 0, rotate: 8 }
-            : { y: [0, -9, 0], rotate: [6, 12, 6] }
+          reduced ? { y: 0, rotate: 8 } : { y: [0, -9, 0], rotate: [6, 12, 6] }
         }
         transition={{
           duration: 3.8,
