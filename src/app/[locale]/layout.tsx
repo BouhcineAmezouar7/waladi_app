@@ -9,6 +9,11 @@ import {
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import {
+  intlFormats,
+  intlReferenceDate,
+  intlTimeZone,
+} from "@/i18n/config";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { AuthModalProvider } from "@/components/auth/modal/AuthModalProvider";
 import "../globals.css";
@@ -47,7 +52,7 @@ export default async function LocaleLayout({ children, params }: Readonly<{ chil
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const messages = await getMessages();
+  const messages = await getMessages({ locale });
   const isArabic = locale === "ar";
 
   return (
@@ -57,9 +62,15 @@ export default async function LocaleLayout({ children, params }: Readonly<{ chil
       className={`${nunito.variable} ${fraunces.variable} ${fredoka.variable} ${tajawal.variable} ${alexandria.variable} scroll-smooth scroll-pt-[100px]`}
     >
       <body
-        className={`${isArabic ? "locale-ar" : "locale-en"} overflow-x-hidden bg-brand-cream font-sans text-brand-ink`}
+        className={`${isArabic ? "locale-ar" : "locale-en"} bg-brand-cream font-sans text-brand-ink`}
       >
-        <NextIntlClientProvider locale={locale as AppLocale} messages={messages} timeZone="Africa/Casablanca">
+        <NextIntlClientProvider
+          locale={locale as AppLocale}
+          messages={messages}
+          formats={intlFormats}
+          now={intlReferenceDate}
+          timeZone={intlTimeZone}
+        >
           <AuthModalProvider>{children}</AuthModalProvider>
         </NextIntlClientProvider>
       </body>

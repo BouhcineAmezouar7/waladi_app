@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wladi
 
-## Getting Started
+Wladi is a localized Moroccan EdTech frontend for families, students, teachers,
+schools, and school transport teams. It uses the Next.js App Router with English
+and Arabic routes, RTL support, and frontend-only authentication demos.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 and React 19
+- TypeScript
+- Tailwind CSS v4
+- next-intl
+- React Hook Form and Zod
+- Framer Motion
+
+## Local development
+
+Install dependencies and start the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`. The root route redirects to the default locale;
+localized pages live under `/en` and `/ar`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The frontend-only parent dashboard demo is available at `/en/parent` and
+`/ar/parent`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Quality checks
 
-## Learn More
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+The project does not currently include an automated test suite. Authentication
+interactions are UI demonstrations only; no credentials, sessions, or tokens are
+stored.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Translation messages are in `messages/en.json` and `messages/ar.json`.
+- Local image and logo usage is documented in `ASSETS.md`.
+- Project-specific engineering and design rules are in `AGENTS.md`.

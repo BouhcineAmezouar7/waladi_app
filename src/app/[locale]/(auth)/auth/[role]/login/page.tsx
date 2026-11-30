@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
 import { RoleLoginScreen } from "@/components/auth/screens/RoleLoginScreen";
 import { authRoleIds, isAuthRole } from "@/data/auth";
 
@@ -9,9 +10,10 @@ export function generateStaticParams() {
 export default async function Page({
   params,
 }: {
-  params: Promise<{ role: string }>;
+  params: Promise<{ locale: string; role: string }>;
 }) {
-  const { role } = await params;
+  const { locale, role } = await params;
+  setRequestLocale(locale);
 
   if (!isAuthRole(role)) {
     notFound();

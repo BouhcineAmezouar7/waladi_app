@@ -60,7 +60,7 @@ export function AuthRoleModal({ intent, onClose }: AuthRoleModalProps) {
   }, [close, open]);
 
   const primary = authRoles.filter((role) => role.id !== "transport");
-  const transport = authRoles.find((role) => role.id === "transport")!;
+  const transport = authRoles.find((role) => role.id === "transport");
   function select(role: (typeof authRoles)[number]) {
     const path = intent === "register" ? role.registerPath : role.loginPath;
     close();
@@ -139,13 +139,15 @@ export function AuthRoleModal({ intent, onClose }: AuthRoleModalProps) {
                   buttonRef={index === 0 ? firstRef : undefined}
                 />
               ))}
-              <AuthRoleCard
-                role={transport}
-                title={t("roles.transport.title")}
-                description={t("roles.transport.description")}
-                compact
-                onSelect={() => select(transport)}
-              />
+              {transport && (
+                <AuthRoleCard
+                  role={transport}
+                  title={t("roles.transport.title")}
+                  description={t("roles.transport.description")}
+                  compact
+                  onSelect={() => select(transport)}
+                />
+              )}
             </div>
             <p className="relative mt-5 text-center text-xs font-bold text-[#89766a]">
               {intent === "register" ? t("invitationNote") : t("demoNotice")}

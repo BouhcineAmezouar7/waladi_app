@@ -1,0 +1,101 @@
+{
+  "ParentDashboard": {
+    "navigation": "Dashboard navigation",
+    "nav": {
+      "overview": "Overview",
+      "children": "My Children",
+      "transport": "Transportation",
+      "academics": "Academics",
+      "attendance": "Attendance",
+      "homework": "Homework",
+      "timetable": "Timetable",
+      "messages": "Messages",
+      "calendar": "Calendar",
+      "notifications": "Notifications",
+      "settings": "Settings"
+    },
+    "planned": "This page is planned",
+    "soon": "Soon",
+    "support": "Support",
+    "supportText": "Need help? Contact us",
+    "leaveDemo": "Leave demo",
+    "openMenu": "Open navigation",
+    "closeMenu": "Close navigation",
+    "greeting": "Good morning, Amina!",
+    "subtitle": "Here's your family's school day at a glance.",
+    "search": "Search sections…",
+    "noResults": "No matching sections.",
+    "demoDate": "Mon, Nov 30 · demo",
+    "profile": "Parent profile",
+    "demo": "Illustrative dashboard",
+    "banner": {
+      "title": "A better school day",
+      "highlight": "for your children.",
+      "description": "Keep all the little moments that matter close."
+    },
+    "childCount": "{count, plural, one {# child} other {# children}}",
+    "children": {
+      "yassine": "Yassine",
+      "salma": "Salma"
+    },
+    "grade": "Grade {grade}",
+    "status": {
+      "atSchool": "At school",
+      "onBus": "On the bus"
+    },
+    "details": "View details",
+    "less": "Show less",
+    "transport": {
+      "title": "School bus tracking",
+      "arriving": "Arriving in",
+      "eta": "{minutes} min",
+      "pickup": "Pickup",
+      "detail": "Example route for Salma. The bus is approaching the next pickup stop.",
+      "disclaimer": "Demo route and times only. Not connected to live GPS."
+    },
+    "updates": {
+      "title": "Today's updates",
+      "arrived": "Yassine arrived at school",
+      "boarding": "Salma is on the bus",
+      "homework": "New homework assigned"
+    },
+    "yesterday": "Yesterday",
+    "academics": {
+      "title": "Academic overview",
+      "term": "This term",
+      "hint": "Select a child above to see their example results."
+    },
+    "subjects": {
+      "math": "Mathematics",
+      "arabic": "Arabic"
+    },
+    "events": {
+      "title": "Upcoming events",
+      "month": "Dec",
+      "meeting": {
+        "title": "Parent–teacher meeting",
+        "detail": "09:00 – 12:00"
+      },
+      "exam": {
+        "title": "Science exam",
+        "detail": "Grade 4"
+      },
+      "trip": {
+        "title": "School trip",
+        "detail": "Grades 1–4"
+      }
+    },
+    "messages": {
+      "title": "Recent messages",
+      "teacher": "Ms. Manal",
+      "preview": "Yassine did a great job in today's math class!",
+      "detail": "Example message only. Messaging is not connected yet."
+    },
+    "notifications": {
+      "title": "Don't miss school updates!",
+      "description": "Try the notification preference in this demo.",
+      "enabled": "Demo preference enabled. No notifications are sent.",
+      "toggle": "Demo notification preference"
+    }
+  }
+}

@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import {
+  createContext,
+  Suspense,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+} from "react";
 import type { AuthIntent } from "@/types/auth";
 import { AuthRoleModal } from "./AuthRoleModal";
 
@@ -15,7 +22,14 @@ export function AuthModalProvider({ children }: { children: React.ReactNode }) {
   const [intent, setIntent] = useState<AuthIntent | null>(null);
   const closeAuth = useCallback(() => setIntent(null), []);
   const value = useMemo(() => ({ openAuth: (next: AuthIntent = "login") => setIntent(next), closeAuth }), [closeAuth]);
-  return <AuthModalContext.Provider value={value}>{children}<AuthRoleModal intent={intent} onClose={closeAuth} /></AuthModalContext.Provider>;
+  return (
+    <AuthModalContext.Provider value={value}>
+      {children}
+      <Suspense fallback={null}>
+        <AuthRoleModal intent={intent} onClose={closeAuth} />
+      </Suspense>
+    </AuthModalContext.Provider>
+  );
 }
 
 export function useAuthModal() {

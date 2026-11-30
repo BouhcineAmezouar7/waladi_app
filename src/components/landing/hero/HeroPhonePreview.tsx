@@ -10,8 +10,7 @@ import {
   MapPin,
 } from "lucide-react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
-import { useFormatter } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { WladiWordmark } from "@/components/ui/WladiWordmark";
 
 function PreviewMap() {
