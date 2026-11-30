@@ -26,7 +26,8 @@ Open `http://localhost:3000`. The root route redirects to the default locale;
 localized pages live under `/en` and `/ar`.
 
 The frontend-only parent dashboard demo is available at `/en/parent` and
-`/ar/parent`.
+`/ar/parent`. The school administration dashboard is available at `/en/school`
+and `/ar/school`.
 
 ## Quality checks
 

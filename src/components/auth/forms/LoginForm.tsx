@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import type { z } from "zod";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { loginSchema } from "@/lib/validations/auth";
 import { mockAuthenticate } from "@/lib/auth/mock-auth";
 import type { AuthRole, MockAuthOutcome } from "@/types/auth";
@@ -27,8 +27,13 @@ export function LoginForm({ role }: { role: AuthRole }) {
     defaultValues: { identifier: "", password: "", remember: false },
   });
   const [outcome, setOutcome] = useState<MockAuthOutcome | null>(null);
+  const router = useRouter();
   async function submit(values: Values) {
-    setOutcome((await mockAuthenticate(values.identifier)).outcome);
+    const result = await mockAuthenticate(values.identifier);
+    setOutcome(result.outcome);
+    if (result.outcome === "success" && role === "school") {
+      router.push("/school");
+    }
   }
   const identifierLabel =
     role === "student"
@@ -66,7 +71,7 @@ export function LoginForm({ role }: { role: AuthRole }) {
         </label>
         <Link
           href="/auth/forgot-password"
-          className="text-[#d65b00] underline decoration-[#ff7900]/35 underline-offset-4 hover:decoration-[#ff7900]"
+          className="text-[#d65b00] underline decoration-brand-orange/35 underline-offset-4 hover:decoration-brand-orange"
         >
           {t("forgotPassword")}
         </Link>

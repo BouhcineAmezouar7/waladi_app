@@ -31,11 +31,12 @@ OpenAI's image-generation tool and requires no external stock attribution.
 | `public/images/auth/roles/` | `parent.png`, `teacher.png`, `student.png`, `school.png`, `transport.png` | Role-selection modal artwork |
 | `public/images/auth/illustrations/` | `parent-auth.webp`, `teacher-auth.webp`, `student-auth.webp`, `school-auth.webp`, `transport-auth.webp`, `verify-email.webp`, `reset-password.webp`, `invitation.webp` | Original transparent 3D authentication illustrations; the parent family is shared by login and registration |
 
-## Parent dashboard
+## Dashboards
 
 | Directory | Files | Purpose |
 | --- | --- | --- |
 | `public/images/dashboard/` | `family.webp`, `yassine.webp`, `salma.webp`, `teacher.webp` | Parent overview banner and profile artwork |
+| `public/images/dashboard/school/` | `school-banner.webp`, `school-bus.webp` | School overview banner and transport illustration |
 
 Code-native SVG, HTML, and Tailwind compositions provide the maps, routes,
 waves, dashboard previews, doodles, organic shapes, and Moroccan skyline.
