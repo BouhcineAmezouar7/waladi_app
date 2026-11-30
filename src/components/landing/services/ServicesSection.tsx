@@ -28,9 +28,7 @@ export function ServicesSection() {
       />
       <div className="mb-10 grid items-end gap-5 lg:mb-14 lg:grid-cols-[1.4fr_.6fr] lg:gap-12">
         <div>
-          <SectionEyebrow className="mb-5 flex items-center gap-2 text-[#5b7518]">
-            {t("eyebrow")}
-          </SectionEyebrow>
+          <SectionEyebrow className="mb-5">{t("eyebrow")}</SectionEyebrow>
           <SectionTitle
             id="features-title"
             className="max-w-[850px] text-[clamp(40px,5.2vw,76px)] leading-[1.04]"

@@ -140,9 +140,9 @@ When asked to redesign a component:
 4. Identify the weaknesses of the current design.
 5. Choose a distinctive visual concept before implementing it.
 6. Implement the redesign using clean Tailwind CSS and reusable components.
-7. Render the actual page using available browser tools.
-8. Capture desktop and mobile screenshots.
-9. Inspect the screenshots and refine weak compositions, spacing, image placement, and visual hierarchy.
+7. When the user explicitly requests browser verification, render the actual page using available browser tools.
+8. When explicitly requested, capture desktop and mobile screenshots.
+9. When explicitly requested, inspect the screenshots and refine weak compositions, spacing, image placement, and visual hierarchy.
 10. Run available lint, TypeScript, and build checks.
 
 Do not consider a design complete simply because the code compiles.
@@ -166,6 +166,15 @@ The result must be visually distinctive, responsive, accessible, maintainable, a
 Prioritize actual visual quality over the number of components, animations, or lines of code.
 
 If browser verification is unavailable, state that clearly instead of claiming the design has been visually tested.
+
+## Browser testing policy
+
+Browser testing is opt-in only. Do not automatically use Playwright, Chromium,
+browser automation, screenshots, or development servers. Use them only when the
+user explicitly requests browser-based verification for the current task.
+
+By default, verify work with TypeScript, ESLint, and static analysis. Do not run
+a production build unless the user explicitly requests it.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

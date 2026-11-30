@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 
 export function SectionEyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <p className={cn("mb-4 text-[13px] font-black tracking-[.16em] text-[#779f00]", className)}>
+    <p className={cn("mb-4 text-[13px] font-black uppercase tracking-[.16em] text-[#5b7518] rtl:tracking-normal", className)}>
       {children}
     </p>
   );
@@ -25,4 +25,3 @@ export function SectionTitle({ children, className, ...props }: SectionTitleProp
 }
 
 export const sectionLeadClass = "text-lg leading-relaxed text-brand-muted";
-export const sectionShellClass = "py-[74px] sm:py-[clamp(92px,8vw,132px)]";

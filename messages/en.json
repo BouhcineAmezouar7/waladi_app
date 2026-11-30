@@ -1,7 +1,6 @@
 {
   "Common": {
     "brandHome": "Wladi home",
-    "getStarted": "Get Started",
     "illustrativePreview": "Illustrative preview",
     "language": "Language",
     "switchLanguage": "Switch language",
@@ -256,6 +255,7 @@
     },
     "forgotPassword": "Forgot password?",
     "remember": "Remember me", "showPassword": "Show password", "hidePassword": "Hide password",
+    "newToWladi": "New to Wladi?", "alreadyHaveAccount": "Already have an account?", "loginInstead": "Log in",
     "testHint": "Try invalid, verify, pending or error in the identifier to preview mock states.",
     "acceptTerms": "I accept the terms and privacy notice for this frontend demonstration.",
     "acceptSchoolTerms": "I confirm these details and accept the application notice.",

@@ -12,6 +12,7 @@ import {
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useFormatter } from "next-intl";
+import { WladiWordmark } from "@/components/ui/WladiWordmark";
 
 function PreviewMap() {
   const reduced = useReducedMotion();
@@ -119,7 +120,7 @@ export function HeroPhonePreview() {
               height={25}
               className="h-[1.2em] w-[1.3em] object-contain"
             />
-            <b>Wladi</b>
+            <WladiWordmark />
           </div>
           <span className="relative grid size-[2.05em] place-items-center rounded-full bg-white shadow-sm">
             <Bell className="size-[1.1em]" />

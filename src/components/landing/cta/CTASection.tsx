@@ -1,8 +1,9 @@
 import { ArrowRight, Building2, ShieldCheck, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { AppButton } from "@/components/ui/AppButton";
+import { SectionEyebrow } from "@/components/ui/SectionTypography";
 import { CTAVisual } from "./CTAVisual";
-import { AuthTrigger } from "@/components/auth/shared/AuthTrigger";
+import { AuthTrigger } from "@/components/auth/modal/AuthTrigger";
 
 export function CTASection() {
   const t = useTranslations("CTA");
@@ -11,7 +12,7 @@ export function CTASection() {
       <svg className="absolute inset-x-0 top-0 h-12 w-full -translate-y-1 text-[#fffaf1]" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V15C1130 70 890 0 670 30S230 62 0 17Z" fill="currentColor" /></svg>
       <div className="relative grid min-h-[690px] items-center gap-4 sm:min-h-[720px] lg:min-h-[590px] lg:grid-cols-[.95fr_1.05fr]">
         <div className="relative z-20 pt-10 text-center lg:pt-0 lg:text-start">
-          <p className="mb-4 text-xs font-black tracking-[.17em] text-[#fff0b5] rtl:tracking-normal">{t("eyebrow")}</p>
+          <SectionEyebrow className="text-[#31420f]">{t("eyebrow")}</SectionEyebrow>
           <h2 className="mx-auto max-w-[760px] font-display text-[clamp(44px,6vw,84px)] font-extrabold leading-[.93] tracking-[-.045em] rtl:tracking-normal lg:mx-0">{t("title")}</h2>
           <p className="mx-auto mt-5 max-w-xl text-lg text-white/80 lg:mx-0">{t("description")}</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">

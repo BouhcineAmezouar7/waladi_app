@@ -1,5 +1,5 @@
-import { Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { SectionEyebrow } from "@/components/ui/SectionTypography";
 import { AcademicLearningTrail } from "./AcademicLearningTrail";
 
 export function AcademicSection() {
@@ -25,9 +25,7 @@ export function AcademicSection() {
       </svg>
       <div className="relative mb-8 grid items-end gap-5 lg:mb-12 lg:grid-cols-[1.25fr_.75fr] lg:gap-10">
         <div>
-          <p className="mb-4 flex items-center gap-2 text-xs font-black tracking-[.14em] text-[#356a82]">
-            <Sparkles size={17} aria-hidden="true" /> {t("eyebrow")}
-          </p>
+          <SectionEyebrow>{t("eyebrow")}</SectionEyebrow>
           <h2
             id="academic-title"
             className="max-w-[850px] font-display text-[clamp(2.65rem,5.3vw,5rem)] font-extrabold leading-[1.03] tracking-[-.045em]"

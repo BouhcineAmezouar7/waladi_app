@@ -1,26 +1,41 @@
 # Wladi visual assets
 
-The following original assets were generated with OpenAI's built-in image-generation tool on 2026-11-28 for this project. They are not downloaded stock and require no external attribution.
+All runtime image assets are stored locally under `public/`; the application has
+no external image hotlinks. The raster artwork was created for Wladi with
+OpenAI's image-generation tool and requires no external stock attribution.
+
+## Brand
 
 | File | Purpose |
 | --- | --- |
-| `public/images/hero/mother-child.png` | Moroccan mother and school-age son hero cutout |
-| `public/images/decorations/star.png` | Rounded smiling yellow 3D star |
-| `public/images/decorations/backpack.png` | Blue, yellow, and orange 3D backpack |
-| `public/images/decorations/book.png` | Open cream-and-orange 3D school book |
-| `public/images/decorations/pencil.png` | Chunky yellow 3D pencil |
-| `public/images/services/school-bus.png` | Rounded yellow 3D school minibus |
-| `public/images/family/siblings.png` | Two smiling Moroccan schoolchildren for the family story |
-| `public/images/children/achievement-girl.png` | Proud schoolgirl holding colorful books for academic progress |
-| `public/images/school/teacher.png` | Friendly Moroccan school administrator with a tablet |
-| `public/images/cta/celebrating-children.png` | Two different schoolchildren celebrating for the final CTA |
-| `public/images/services/achievement-cluster.png` | 3D trophy, graduation cap, books, and smiling star |
-| `public/images/services/school-route.png` | 3D Moroccan school, family house, trees, and clouds |
-| `public/images/services/speech-bubbles.png` | 3D orange and blue communication bubbles |
-| `public/images/decorations/paper-plane.png` | Cream-and-orange 3D paper airplane |
+| `public/logo/logo-icon.svg` | Primary Wladi symbol used in navigation and authentication |
 
-The custom Wladi logo, organic blobs, maps, routes, waves, profile illustrations, dashboard previews, doodles, and Moroccan skyline are code-native HTML/CSS/SVG assets created for this page.
+## Landing page
 
-## Missing assets
+| Directory | Files | Purpose |
+| --- | --- | --- |
+| `public/images/hero/` | `mother-child.png` | Hero family cutout |
+| `public/images/decorations/` | `backpack.png`, `book.png`, `pencil.png`, `star.png` | Layered hero decorations selected dynamically by filename |
+| `public/images/features/` | `learning-cluster.png`, `school-day-island.png` | Service illustrations |
+| `public/images/services/` | `achievement-cluster.png`, `homework-kit.png`, `school-bus.png`, `school-route.png`, `services-siblings.png`, `speech-bubbles.png` | Services, transport, academic, and FAQ artwork |
+| `public/images/family/` | `siblings.png` | Family section photography |
+| `public/images/academic/` | `achievement-girl.png` | Academic progress photography |
+| `public/images/how-it-works/` | `account-mother-daughter.png`, `home-school-route.png`, `how-it-works-bus.png` | How-it-works sequence artwork |
+| `public/images/school/` | `teacher.png` | School operations illustration |
+| `public/images/cta/` | `celebrating-children.png`, `celebration-rosette.png`, `graduation-cap-diploma.png` | Final CTA composition |
 
-None. The page has no external image hotlinks; every referenced asset is included locally.
+## Authentication
+
+| Directory | Files | Purpose |
+| --- | --- | --- |
+| `public/images/auth/roles/` | `parent.webp`, `teacher.webp`, `student.webp`, `school.webp`, `transport.webp` | Role-selection modal artwork |
+| `public/images/auth/illustrations/` | `parent-auth.webp`, `teacher-auth.webp`, `student-auth.webp`, `school-auth.webp`, `transport-auth.webp`, `verify-email.webp`, `reset-password.webp`, `invitation.webp` | Original transparent 3D authentication illustrations; the parent family is shared by login and registration |
+
+Code-native SVG, HTML, and Tailwind compositions provide the maps, routes,
+waves, dashboard previews, doodles, organic shapes, and Moroccan skyline.
+
+## Audit status
+
+- Every listed asset has a confirmed source reference.
+- No byte-identical duplicate assets were found.
+- No missing or uncertain assets remain.

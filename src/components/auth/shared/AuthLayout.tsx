@@ -2,49 +2,82 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { SectionEyebrow } from "@/components/ui/SectionTypography";
 import { cn } from "@/lib/cn";
 import type { AuthRole } from "@/types/auth";
 import { AuthHeader } from "./AuthHeader";
 
-const tones: Record<AuthRole | "neutral", { stage: string; chip: string }> = {
-  parent: { stage: "bg-[#d5effc]", chip: "bg-[#d5effc] text-[#176583]" },
-  teacher: { stage: "bg-[#fff0c4]", chip: "bg-[#fff0c4] text-[#8d5500]" },
-  student: { stage: "bg-[#eaf6c5]", chip: "bg-[#eaf6c5] text-[#4d6d17]" },
-  school: { stage: "bg-[#e6eed0]", chip: "bg-[#e6eed0] text-[#385326]" },
-  transport: { stage: "bg-[#fff0c4]", chip: "bg-[#fff0c4] text-[#8d5500]" },
-  neutral: { stage: "bg-[#fce6d7]", chip: "bg-[#fce6d7] text-[#934622]" },
+const tones: Record<AuthRole | "neutral", { stage: string; glow: string }> = {
+  parent: { stage: "bg-[#f4f8df]", glow: "bg-[#dfeaa0]" },
+  teacher: { stage: "bg-[#fff7df]", glow: "bg-[#ffe09a]" },
+  student: { stage: "bg-[#f1f8dc]", glow: "bg-[#d9ed8b]" },
+  school: { stage: "bg-[#f5eee8]", glow: "bg-[#ffd5b4]" },
+  transport: { stage: "bg-[#fff7df]", glow: "bg-[#ffe09a]" },
+  neutral: { stage: "bg-[#fff5e9]", glow: "bg-[#ffd7b4]" },
 };
 
-interface AuthLayoutProps { children: React.ReactNode; title: string; description: string; eyebrow: string; illustration: string; role?: AuthRole | "neutral"; wide?: boolean }
+interface AuthLayoutProps {
+  children: React.ReactNode;
+  title: string;
+  description: string;
+  eyebrow: string;
+  illustration: string;
+  role?: AuthRole | "neutral";
+  wide?: boolean;
+}
 
-export function AuthLayout({ children, title, description, eyebrow, illustration, role = "neutral", wide }: AuthLayoutProps) {
+export function AuthLayout({ children, title, description, eyebrow, illustration, role = "neutral", wide = false }: AuthLayoutProps) {
   const t = useTranslations("Auth");
   const reduced = useReducedMotion();
   const tone = tones[role];
+
   return (
-    <main className="min-h-dvh bg-[#fbf7f0] text-[#281a13]">
+    <main className="relative min-h-dvh overflow-hidden bg-brand-cream text-brand-ink">
+      <div aria-hidden="true" className="absolute -start-28 -top-32 size-80 rounded-full bg-brand-lime/55 blur-[1px] sm:size-96" />
+      <div aria-hidden="true" className="absolute -bottom-36 -end-24 size-80 rounded-full bg-[#ffd27a]/65 sm:size-96" />
       <AuthHeader />
-      <div className={cn("mx-auto grid min-h-[calc(100dvh-76px)] w-full items-stretch px-4 pb-4 sm:px-6 lg:grid-cols-[minmax(440px,.92fr)_minmax(480px,1.08fr)] lg:gap-5 lg:px-8", wide && "lg:grid-cols-[minmax(520px,1.05fr)_minmax(440px,.95fr)]")}>
-        <motion.section initial={reduced ? false : { opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} className="flex items-center justify-center py-8 lg:py-12">
-          <div className={cn("w-full", wide ? "max-w-[660px]" : "max-w-[520px]")}>
-            <Link href="/" className="mb-8 inline-flex items-center gap-2 text-sm font-black text-[#745f50] hover:text-[#c95700]"><ArrowLeft className="size-4 rtl:rotate-180" />{t("backHome")}</Link>
-            <span className={cn("inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-black uppercase tracking-[.12em] rtl:tracking-normal", tone.chip)}><Sparkles className="size-3.5" />{eyebrow}</span>
-            <h1 className="mt-4 font-display text-[clamp(2.35rem,6vw,4.35rem)] font-extrabold leading-[.98] tracking-[-.055em] rtl:tracking-normal">{title}</h1>
-            <p className="mt-4 max-w-xl text-base font-semibold leading-relaxed text-[#6c5b50]">{description}</p>
-            <div className="mt-7">{children}</div>
-          </div>
-        </motion.section>
-        <motion.aside initial={reduced ? false : { opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} className={cn("relative hidden min-h-[650px] overflow-hidden rounded-[44px] lg:block", tone.stage)}>
-          <div aria-hidden="true" className="absolute -end-16 -top-14 size-56 rounded-full border-[34px] border-white/45" />
-          <div aria-hidden="true" className="absolute -start-10 bottom-10 h-32 w-72 rotate-[-8deg] rounded-[50%] bg-white/45" />
-          <motion.div animate={reduced ? undefined : { y: [0, -10, 0], rotate: [0, 1, 0] }} transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }} className="absolute inset-5">
-            <Image src={illustration} alt="" fill priority sizes="55vw" className="object-contain p-5" />
-          </motion.div>
-          <p className="absolute inset-x-8 bottom-7 rounded-2xl bg-white/75 px-4 py-3 text-center text-xs font-extrabold text-[#5e4d42] backdrop-blur-sm">{t("demoNotice")}</p>
-        </motion.aside>
+
+      <div className="relative z-10 mx-auto flex w-full max-w-[1540px] px-3 pb-5 sm:px-6 sm:pb-8 lg:px-10">
+        <motion.div
+          initial={reduced ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduced ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}
+          className={cn(
+            "grid w-full overflow-hidden rounded-[28px] border border-white/80 bg-white shadow-[0_24px_70px_rgba(78,47,24,.10)] md:grid-cols-[minmax(280px,.88fr)_minmax(420px,1.12fr)] lg:rounded-[42px]",
+            wide && "md:grid-cols-[minmax(300px,.76fr)_minmax(520px,1.24fr)]",
+          )}
+        >
+          <aside className={cn("relative hidden min-h-[680px] overflow-hidden md:block", tone.stage)}>
+            <div aria-hidden="true" className={cn("absolute left-1/2 top-1/2 h-[68%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-[46%] opacity-75 blur-[1px]", tone.glow)} />
+            <div aria-hidden="true" className="absolute -bottom-16 -start-10 h-40 w-72 rotate-[-8deg] rounded-[50%] bg-white/65" />
+            <div aria-hidden="true" className="absolute end-8 top-16 flex rotate-[-12deg] gap-2">
+              <span className="h-2.5 w-10 rounded-full bg-brand-orange" />
+              <span className="mt-6 h-2.5 w-8 rotate-45 rounded-full bg-brand-orange" />
+            </div>
+            <motion.div
+              initial={reduced ? false : { opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: reduced ? 0 : 0.5, delay: reduced ? 0 : 0.1 }}
+              className="absolute inset-x-5 inset-y-7 lg:inset-x-8"
+            >
+              <Image src={illustration} alt="" fill priority sizes={wide ? "(min-width: 900px) 38vw, 0px" : "(min-width: 900px) 44vw, 0px"} className="object-contain object-bottom p-3 lg:p-5" />
+            </motion.div>
+            <p className="absolute inset-x-7 bottom-4 text-center text-[10px] font-bold leading-relaxed text-[#6e5d51]/75">{t("demoNotice")}</p>
+          </aside>
+
+          <section className="flex items-center px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12 xl:px-16">
+            <div className={cn("mx-auto w-full", wide ? "max-w-[760px]" : "max-w-[610px]")}>
+              <div className={cn("relative mx-auto mb-5 h-32 w-44 overflow-hidden rounded-[42%] md:hidden", tone.stage)}>
+                <Image src={illustration} alt="" fill priority sizes="176px" className="object-contain p-2" />
+              </div>
+              <SectionEyebrow className="mb-0 text-[#5b7518] uppercase rtl:tracking-normal">{eyebrow}</SectionEyebrow>
+              <h1 className={cn("mt-4 max-w-[16ch] font-rounded text-[clamp(2.25rem,5vw,4rem)] font-bold leading-[.98] tracking-[-.045em] text-brand-ink rtl:tracking-normal", wide && "max-w-[22ch] text-[clamp(2.15rem,4vw,3.5rem)]")}>{title}</h1>
+              <p className="mt-3 max-w-[58ch] text-[15px] font-semibold leading-relaxed text-[#79685d] sm:text-base">{description}</p>
+              <div className="mt-7">{children}</div>
+            </div>
+          </section>
+        </motion.div>
       </div>
     </main>
   );

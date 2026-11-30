@@ -1,2 +1,2 @@
-import { RecoveryScreen } from "@/components/auth/shared/AuthScreens";
+import { RecoveryScreen } from "@/components/auth/screens/RecoveryScreen";
 export default function Page() { return <RecoveryScreen mode="reset" />; }

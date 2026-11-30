@@ -3,7 +3,7 @@
 import { LogIn, UserRoundPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/cn";
-import { AuthTrigger } from "./AuthTrigger";
+import { AuthTrigger } from "../modal/AuthTrigger";
 
 export function AuthActions({ stacked = false, className }: { stacked?: boolean; className?: string }) {
   const t = useTranslations("Auth");

@@ -1,7 +1,6 @@
 {
   "Common": {
     "brandHome": "العودة إلى الصفحة الرئيسية لولادي",
-    "getStarted": "ابدأ الآن",
     "illustrativePreview": "معاينة توضيحية",
     "language": "اللغة",
     "switchLanguage": "تغيير اللغة",
@@ -254,6 +253,7 @@
     },
     "forgotPassword": "نسيت كلمة المرور؟",
     "remember": "تذكرني", "showPassword": "إظهار كلمة المرور", "hidePassword": "إخفاء كلمة المرور",
+    "newToWladi": "جديد في ولادي؟", "alreadyHaveAccount": "لديك حساب بالفعل؟", "loginInstead": "تسجيل الدخول",
     "testHint": "اكتب invalid أو verify أو pending أو error في المعرّف لمعاينة الحالات التجريبية.",
     "acceptTerms": "أوافق على الشروط وإشعار الخصوصية لهذه التجربة.", "acceptSchoolTerms": "أؤكد هذه المعلومات وأوافق على إشعار الطلب.",
     "createParent": "إنشاء حساب ولي أمر", "activate": "تفعيل حساب التلميذ", "connectChild": "طلب ربط الطفل",

@@ -1,2 +1,2 @@
-import { SchoolRegisterScreen } from "@/components/auth/shared/AuthScreens";
+import { SchoolRegisterScreen } from "@/components/auth/screens/RegistrationScreens";
 export default function Page() { return <SchoolRegisterScreen />; }

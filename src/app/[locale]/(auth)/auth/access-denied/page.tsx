@@ -1,2 +1,2 @@
-import { AuthStatusScreen } from "@/components/auth/shared/AuthScreens";
+import { AuthStatusScreen } from "@/components/auth/screens/AuthStatusScreen";
 export default function Page() { return <AuthStatusScreen kind="denied" />; }

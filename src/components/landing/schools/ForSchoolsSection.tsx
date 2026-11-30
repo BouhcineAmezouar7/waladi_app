@@ -4,11 +4,11 @@ import {
   BusFront,
   CalendarCheck,
   MessageCircleMore,
-  School,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { SchoolOperationsCollage } from "./SchoolOperationsCollage";
-import { AuthTrigger } from "@/components/auth/shared/AuthTrigger";
+import { AuthTrigger } from "@/components/auth/modal/AuthTrigger";
+import { SectionEyebrow } from "@/components/ui/SectionTypography";
 
 const pillarStyles = [
   {
@@ -41,10 +41,7 @@ export function ForSchoolsSection() {
       <div className="isolate overflow-hidden rounded-[30px] bg-[#dceaa0] sm:rounded-[48px]">
         <div className="grid min-w-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,.9fr)]">
           <div className="relative z-10 flex min-w-0 flex-col justify-center px-6 pt-9 pb-7 sm:px-12 sm:pt-12 lg:py-12 xl:px-16 xl:py-16">
-            <div className="mb-6 flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[.13em] text-[#40551d]">
-              <School size={21} strokeWidth={1.8} aria-hidden="true" />
-              {t("eyebrow")}
-            </div>
+            <SectionEyebrow className="mb-6 text-[#40551d]">{t("eyebrow")}</SectionEyebrow>
             <h2
               id="schools-title"
               className="font-display text-[clamp(2.5rem,5.2vw,5rem)] font-extrabold leading-[1.01] tracking-[-.055em]"

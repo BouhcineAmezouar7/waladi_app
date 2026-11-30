@@ -47,9 +47,7 @@ export function BusTrackingSection() {
       />
       <div className="grid min-w-0 items-center gap-9 lg:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] lg:gap-10 xl:gap-16">
         <div className="min-w-0">
-          <SectionEyebrow className="mb-5 flex items-center gap-2 text-[#5b7518]">
-            <BusFront size={17} aria-hidden="true" /> {t("eyebrow")}
-          </SectionEyebrow>
+          <SectionEyebrow className="mb-5">{t("eyebrow")}</SectionEyebrow>
           <SectionTitle
             id="transport-title"
             className="text-[clamp(2.5rem,8vw,4.4rem)] leading-[1.04] sm:text-[clamp(3rem,5vw,4.7rem)]"

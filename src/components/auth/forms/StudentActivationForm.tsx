@@ -17,7 +17,7 @@ export function StudentActivationForm() {
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<Values>({ resolver: zodResolver(schema) });
   const [done, setDone] = useState(false);
   if (done) return <AuthNotice tone="success">{t("outcomes.activated")}</AuthNotice>;
-  return <form onSubmit={handleSubmit(async () => { await mockSubmit(); setDone(true); })} noValidate className="space-y-4">
+  return <form onSubmit={handleSubmit(async () => { await mockSubmit(); setDone(true); })} noValidate className="space-y-5">
     <AuthField label={t("fields.username")} registration={register("username")} error={errors.username?.message} />
     <AuthField label={t("fields.accessCode")} registration={register("accessCode")} error={errors.accessCode?.message} hint={t("accessCodeHint")} />
     <PasswordField label={t("fields.password")} registration={register("password")} error={errors.password?.message} autoComplete="new-password" />

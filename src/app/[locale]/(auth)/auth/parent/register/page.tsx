@@ -1,2 +1,4 @@
-import { ParentRegisterScreen } from "@/components/auth/shared/AuthScreens";
-export default function Page() { return <ParentRegisterScreen />; }
+import { ParentRegisterScreen } from "@/components/auth/screens/RegistrationScreens";
+export default function Page() {
+  return <ParentRegisterScreen />;
+}

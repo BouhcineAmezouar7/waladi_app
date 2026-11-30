@@ -8,7 +8,7 @@ import {
   DoodleRays,
   FlightDoodle,
   HeroSkyline,
-} from "@/components/illustrations/HeroDoodles";
+} from "./HeroDoodles";
 import { FloatingArtwork } from "@/components/ui/FloatingArtwork";
 import { HeroPhonePreview } from "./HeroPhonePreview";
 

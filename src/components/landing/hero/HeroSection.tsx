@@ -10,12 +10,13 @@ import {
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { AppButton } from "@/components/ui/AppButton";
-import { AuthTrigger } from "@/components/auth/shared/AuthTrigger";
+import { SectionEyebrow } from "@/components/ui/SectionTypography";
+import { AuthTrigger } from "@/components/auth/modal/AuthTrigger";
 import { HeroVisual } from "./HeroVisual";
 import {
   DoodleRays,
   PlayfulHeroWave,
-} from "@/components/illustrations/HeroDoodles";
+} from "./HeroDoodles";
 
 const benefitStyles = [
   {
@@ -67,10 +68,9 @@ export function HeroSection() {
         >
           <motion.div
             variants={item}
-            className="relative mb-7 inline-flex -rotate-2 items-center gap-2 rounded-xl border border-[#e6e9b3] bg-[#f3f6d8] px-4 py-2 text-[11px] font-extrabold tracking-[.11em] text-[#52651c] sm:text-xs"
+            className="mb-7"
           >
-            {t("eyebrow")}
-            <DoodleRays className="absolute -top-4 -end-8 size-9 rotate-[95deg] text-[#ff7900]" />
+            <SectionEyebrow className="mb-0">{t("eyebrow")}</SectionEyebrow>
           </motion.div>
 
           <motion.h1
