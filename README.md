@@ -31,7 +31,8 @@ and `/ar/school`. The teacher dashboard is available at `/en/teacher` and
 `/ar/teacher`. The student dashboard is available at `/en/student` and
 `/ar/student`. The bus driver dashboard is available at `/en/driver` and
 `/ar/driver`. The bus attendant dashboard is available at `/en/attendant` and
-`/ar/attendant`. The localized student dashboard demo route is `/ar/student`.
+`/ar/attendant`. The frontend-only super admin demonstration is available at
+`/en/admin` and `/ar/admin`; it does not provide real privileged access.
 
 ## Quality checks
 
@@ -47,6 +48,7 @@ stored.
 
 ## Project notes
 
-- Translation messages are in `messages/en.json` and `messages/ar.json`.
+- Translation messages are in `messages/en.json`, `messages/ar.json`, and the
+  corresponding dashboard `*.additions.json` files.
 - Local image and logo usage is documented in `ASSETS.md`.
 - Project-specific engineering and design rules are in `AGENTS.md`.

@@ -41,6 +41,7 @@ OpenAI's image-generation tool and requires no external stock attribution.
 | `public/images/dashboard/student/` | `student-banner.webp`, `student-avatar.webp`, `reading-star.webp`, `homework-hero.webp`, `attentive-student.webp`, `encouragement.webp` | Student overview, profile, achievements, and encouragement artwork |
 | `public/images/dashboard/driver/` | `bus.svg`, `driver.webp` | Driver bus route and profile artwork |
 | `public/images/dashboard/attendant/` | `bus.svg`, `transport.webp` | Attendant trip and profile artwork |
+| `public/images/dashboard/admin/` | `school-network.svg` | Super admin overview illustration of the fictional school network |
 
 ## Error pages
 
