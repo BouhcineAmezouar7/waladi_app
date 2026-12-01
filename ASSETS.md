@@ -37,6 +37,10 @@ OpenAI's image-generation tool and requires no external stock attribution.
 | --- | --- | --- |
 | `public/images/dashboard/` | `family.webp`, `yassine.webp`, `salma.webp`, `teacher.webp` | Parent overview banner and profile artwork |
 | `public/images/dashboard/school/` | `school-banner.webp`, `school-bus.webp` | School overview banner and transport illustration |
+| `public/images/dashboard/teacher/` | `teacher-banner.webp`, `teacher-avatar.webp`, `class-art.webp` | Teacher overview, profile, and class artwork |
+| `public/images/dashboard/student/` | `student-banner.webp`, `student-avatar.webp`, `reading-star.webp`, `homework-hero.webp`, `attentive-student.webp`, `encouragement.webp` | Student overview, profile, achievements, and encouragement artwork |
+| `public/images/dashboard/driver/` | `bus.svg`, `driver.webp` | Driver bus route and profile artwork |
+| `public/images/dashboard/attendant/` | `bus.svg`, `transport.webp` | Attendant trip and profile artwork |
 
 ## Error pages
 

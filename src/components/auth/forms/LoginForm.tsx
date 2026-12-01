@@ -31,8 +31,14 @@ export function LoginForm({ role }: { role: AuthRole }) {
   async function submit(values: Values) {
     const result = await mockAuthenticate(values.identifier);
     setOutcome(result.outcome);
-    if (result.outcome === "success" && role === "school") {
+    if (result.outcome === "success" && role === "transport") {
+      router.push("/attendant");
+    } else if (result.outcome === "success" && role === "school") {
       router.push("/school");
+    } else if (result.outcome === "success" && role === "teacher") {
+      router.push("/teacher");
+    } else if (result.outcome === "success" && role === "student") {
+      router.push("/student");
     }
   }
   const identifierLabel =

@@ -27,7 +27,11 @@ localized pages live under `/en` and `/ar`.
 
 The frontend-only parent dashboard demo is available at `/en/parent` and
 `/ar/parent`. The school administration dashboard is available at `/en/school`
-and `/ar/school`.
+and `/ar/school`. The teacher dashboard is available at `/en/teacher` and
+`/ar/teacher`. The student dashboard is available at `/en/student` and
+`/ar/student`. The bus driver dashboard is available at `/en/driver` and
+`/ar/driver`. The bus attendant dashboard is available at `/en/attendant` and
+`/ar/attendant`. The localized student dashboard demo route is `/ar/student`.
 
 ## Quality checks
 
