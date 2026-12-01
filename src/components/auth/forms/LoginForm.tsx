@@ -16,7 +16,10 @@ import { PasswordField } from "../shared/PasswordField";
 
 export function LoginForm({ role }: { role: AuthRole }) {
   const t = useTranslations("Auth");
-  const schema = loginSchema((key) => t(`validation.${key}`));
+  const schema = loginSchema(
+    (key) => t(`validation.${key}`),
+    role === "parent" || role === "teacher" || role === "school",
+  );
   type Values = z.infer<typeof schema>;
   const {
     register,
@@ -31,7 +34,9 @@ export function LoginForm({ role }: { role: AuthRole }) {
   async function submit(values: Values) {
     const result = await mockAuthenticate(values.identifier);
     setOutcome(result.outcome);
-    if (result.outcome === "success" && role === "transport") {
+    if (result.outcome === "success" && role === "parent") {
+      router.push("/parent");
+    } else if (result.outcome === "success" && role === "transport") {
       router.push("/attendant");
     } else if (result.outcome === "success" && role === "school") {
       router.push("/school");

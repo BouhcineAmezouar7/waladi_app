@@ -21,4 +21,4 @@ export type IncidentKind='delay'|'handover'|'safety'|'other';
 export type Incident={id:string;kind:IncidentKind;description:string;time:string};
 export type JourneyEvent={id:string;riderId:string;status:RiderStatus;stop:StopId;time:string};
 export const notifications=[{id:'n1',title:'notice1',detail:'notice1Detail',time:'07:00'},{id:'n2',title:'notice2',detail:'notice2Detail',time:'06:45'},{id:'n3',title:'notice3',detail:'notice3Detail',time:'06:30'}] as const;
-export const bus={number:'B-03',route:'R-02',capacity:24,school:'Lycée Al Manar'} as const;
+export const bus={number:'B-03',route:'R-02',capacity:24} as const;

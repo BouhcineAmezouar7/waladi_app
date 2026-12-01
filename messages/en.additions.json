@@ -261,8 +261,8 @@
     "settings": "Settings",
     "requests": "Requests",
     "greeting": "Good morning, School Admin!",
-    "subtitle": "Here’s what’s happening at Lycée Al Manar today.",
-    "school": "Lycée Al Manar",
+    "subtitle": "Here’s what’s happening at Al Manar School today.",
+    "school": "Al Manar School",
     "city": "Rabat, Morocco",
     "banner": "Manage your school, students, staff and daily operations in one place.",
     "demo": "Demo workspace · Sample data only",
@@ -616,18 +616,9 @@
     "readingDetail": "Read the story and write a short summary.",
     "scienceDetail": "Draw and label the parts of a plant.",
     "englishDetail": "Practice the vocabulary from unit 2.",
-    "meeting": {
-      "title": "Parent–teacher meeting",
-      "detail": "09:00 – 12:00"
-    },
-    "exam": {
-      "title": "Science exam",
-      "detail": "Grade 4"
-    },
-    "trip": {
-      "title": "School trip",
-      "detail": "Grades 1–4"
-    },
+    "meeting": "Parent–teacher meeting",
+    "scienceExam": "Grade 4 – Science exam",
+    "staffMeeting": "Staff meeting",
     "parentY": "Yassine’s parent",
     "parentS": "Salma’s parent",
     "admin": "School administration",
@@ -683,7 +674,7 @@
     "classSize": "Students in class",
     "openResource": "Open resource",
     "reportDescription": "Export the sample grades or attendance records for your assigned classes.",
-    "school": "École Al Manar",
+    "school": "Al Manar School",
     "schoolYear": "2026–2027",
     "dateSample": "Mon, Nov 30",
     "overviewDesc": "Your teaching day at a glance.",

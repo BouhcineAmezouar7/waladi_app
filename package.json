@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "verify:static": "node scripts/verify-static.mjs",
+    "verify": "npm run typecheck && npm run lint && npm run verify:static"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",

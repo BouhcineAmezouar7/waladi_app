@@ -92,9 +92,7 @@ export function SchoolOverview() {
         <div className="absolute inset-0 -z-10 bg-linear-to-r from-[#fff3d8] to-[#eaf0df]" />
         <div className="relative z-10 max-w-md lg:w-[42%]">
           <h2 className="font-rounded text-[clamp(1.8rem,3vw,2.9rem)] font-black leading-tight">
-            {preferences.name === "Lycée Al Manar"
-              ? t("school")
-              : preferences.name}
+            {preferences.name || t("school")}
           </h2>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#62574f] sm:text-base">
             {t("banner")}

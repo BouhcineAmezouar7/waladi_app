@@ -45,7 +45,7 @@ export function DriverOverview() {
           </Link>
         </div>
         <Image
-          src="/images/dashboard/driver/bus.svg"
+          src="/images/dashboard/school-bus.svg"
           alt=""
           width={440}
           height={280}

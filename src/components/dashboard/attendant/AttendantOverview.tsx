@@ -90,7 +90,7 @@ export function AttendantOverview() {
               className="w-[75%]"
             >
               <Image
-                src="/images/dashboard/attendant/bus.svg"
+                src="/images/dashboard/school-bus.svg"
                 alt=""
                 width={330}
                 height={240}

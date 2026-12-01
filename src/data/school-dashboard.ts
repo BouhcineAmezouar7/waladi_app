@@ -464,9 +464,9 @@ export const schoolConfigs = {
       {
         name: "B-03",
         plate: "DEMO-003",
-        capacity: "40",
+        capacity: "24",
         driver: "@hassan",
-        status: "@maintenance",
+        status: "@onRoute",
         id: "buses-3",
       },
     ],
@@ -546,7 +546,7 @@ export const schoolConfigs = {
       },
       {
         name: "R-02",
-        bus: "B-02",
+        bus: "B-03",
         stop: "@hayRiad",
         time: "07:40",
         status: "@active",
@@ -554,7 +554,7 @@ export const schoolConfigs = {
       },
       {
         name: "R-03",
-        bus: "B-03",
+        bus: "B-02",
         stop: "@youssoufia",
         time: "07:35",
         status: "@inactive",

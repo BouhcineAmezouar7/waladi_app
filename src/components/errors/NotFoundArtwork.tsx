@@ -87,7 +87,7 @@ export function NotFoundArtwork() {
           className="relative size-full"
         >
           <Image
-            src="/images/errors/lost-school-bus.svg"
+            src="/images/dashboard/school-bus.svg"
             alt=""
             fill
             sizes="(min-width: 1024px) 32vw, 55vw"

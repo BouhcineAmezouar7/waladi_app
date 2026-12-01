@@ -130,6 +130,30 @@ Use Server Components by default and Client Components where required.
 
 Do not place the entire landing page into one component.
 
+## Architecture conventions
+
+- Keep App Router `page.tsx` files focused on route validation and composition.
+- Keep role-specific dashboard UI, state, and domain behavior inside that role's
+  dashboard directory; share only components that are genuinely identical.
+- Keep fictional static records in `src/data/` and frontend mock operations in
+  feature providers or `src/lib/`. Do not present in-memory state as persistence.
+- Use `@/i18n/navigation` for internal navigation and preserve locale prefixes.
+- Keep English and Arabic message shapes identical. Run `npm run verify:static`
+  after changing translations or public assets.
+- Validate dynamic route input before rendering. When records can be created in
+  layout-level demo state, validate the identifier shape on the server and let
+  the client provider resolve the record.
+- Do not expose super admin registration or treat frontend role checks as real
+  authorization.
+- Do not add secrets, credentials, tokens, or real child information to source.
+
+## Verification conventions
+
+Use `npm run verify` for the standard browser-free check (TypeScript, ESLint,
+translations, and assets). Run `npm run build` only when the current user request
+explicitly asks for a production build. Report any visual behavior that still
+requires manual browser verification.
+
 ## Redesign workflow
 
 When asked to redesign a component:

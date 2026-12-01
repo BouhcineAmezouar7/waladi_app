@@ -113,9 +113,7 @@ export function SchoolShell({ children }: { children: ReactNode }) {
           <School size={28} className="shrink-0 text-[#c95700]" />
           <div className="min-w-0">
             <p className="truncate text-sm font-black">
-              {preferences.name === "Lycée Al Manar"
-                ? t("school")
-                : preferences.name}
+              {preferences.name || t("school")}
             </p>
             <p className="text-xs text-[#786b61]">{t("city")}</p>
           </div>

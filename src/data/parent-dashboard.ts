@@ -27,8 +27,8 @@ export const parentUpdates = [
 
 export const parentAcademics = {
   yassine: [
-    { subject: "math", score: 92 },
-    { subject: "arabic", score: 87 },
+    { subject: "math", score: 94 },
+    { subject: "arabic", score: 90 },
   ],
   salma: [
     { subject: "math", score: 85 },

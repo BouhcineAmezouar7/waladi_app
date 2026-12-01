@@ -35,25 +35,26 @@ OpenAI's image-generation tool and requires no external stock attribution.
 
 | Directory | Files | Purpose |
 | --- | --- | --- |
-| `public/images/dashboard/` | `family.webp`, `yassine.webp`, `salma.webp`, `teacher.webp` | Parent overview banner and profile artwork |
+| `public/images/dashboard/` | `family.webp`, `yassine.webp`, `salma.webp`, `teacher.webp`, `school-bus.svg` | Parent overview artwork plus the bus shared by driver, attendant, and 404 experiences |
 | `public/images/dashboard/school/` | `school-banner.webp`, `school-bus.webp` | School overview banner and transport illustration |
 | `public/images/dashboard/teacher/` | `teacher-banner.webp`, `teacher-avatar.webp`, `class-art.webp` | Teacher overview, profile, and class artwork |
 | `public/images/dashboard/student/` | `student-banner.webp`, `student-avatar.webp`, `reading-star.webp`, `homework-hero.webp`, `attentive-student.webp`, `encouragement.webp` | Student overview, profile, achievements, and encouragement artwork |
-| `public/images/dashboard/driver/` | `bus.svg`, `driver.webp` | Driver bus route and profile artwork |
-| `public/images/dashboard/attendant/` | `bus.svg`, `transport.webp` | Attendant trip and profile artwork |
+| `public/images/dashboard/driver/` | `driver.webp` | Driver profile artwork |
+| `public/images/dashboard/attendant/` | `transport.webp` | Attendant profile artwork |
 | `public/images/dashboard/admin/` | `school-network.svg` | Super admin overview illustration of the fictional school network |
 
 ## Error pages
 
 | Directory | Files | Purpose |
 | --- | --- | --- |
-| `public/images/errors/` | `lost-school-bus.svg`, `route-landscape.svg`, `wrong-turn-sign.svg` | Layered animated artwork for the localized 404 page |
+| `public/images/errors/` | `route-landscape.svg`, `wrong-turn-sign.svg` | Layered animated artwork for the localized 404 page; the bus uses the shared dashboard asset |
 
 Code-native SVG, HTML, and Tailwind compositions provide the maps, routes,
 waves, dashboard previews, doodles, organic shapes, and Moroccan skyline.
 
 ## Audit status
 
-- Every listed asset has a confirmed source reference.
-- No byte-identical duplicate assets were found.
+- Every listed asset has a confirmed source reference, including dynamically selected decorations and student achievement artwork.
+- The formerly duplicated transport bus SVG is now one shared asset.
+- No byte-identical duplicate assets remain.
 - No missing or uncertain assets remain.
