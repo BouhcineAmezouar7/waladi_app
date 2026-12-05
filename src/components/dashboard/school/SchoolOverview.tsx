@@ -222,7 +222,7 @@ export function SchoolOverview() {
               {t("recentRequests")}
             </span>
           }
-          action={<ViewLink href="/school/requests" label={t("viewAll")} />}
+          action={<ViewLink href="/school/invitations" label={t("viewAll")} />}
         >
           <div className="divide-y divide-[#eee5d8]">
             {requests.length ? (

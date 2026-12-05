@@ -11,7 +11,6 @@ import { AuthHeader } from "./AuthHeader";
 const tones: Record<AuthRole | "neutral", { stage: string; glow: string }> = {
   parent: { stage: "bg-[#f4f8df]", glow: "bg-[#dfeaa0]" },
   teacher: { stage: "bg-[#fff7df]", glow: "bg-[#ffe09a]" },
-  student: { stage: "bg-[#f1f8dc]", glow: "bg-[#d9ed8b]" },
   school: { stage: "bg-[#f5eee8]", glow: "bg-[#ffd5b4]" },
   transport: { stage: "bg-[#fff7df]", glow: "bg-[#ffe09a]" },
   neutral: { stage: "bg-[#fff5e9]", glow: "bg-[#ffd7b4]" },

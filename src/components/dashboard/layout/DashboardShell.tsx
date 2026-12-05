@@ -6,15 +6,12 @@ import {
   BookOpen,
   BusFront,
   CalendarDays,
-  CalendarCheck,
   ChevronDown,
   ChevronRight,
   CircleHelp,
-  GraduationCap,
   LayoutDashboard,
   LogOut,
   Menu,
-  MessageCircleMore,
   Search,
   Settings,
   UsersRound,
@@ -31,11 +28,8 @@ const navigation = [
   { id: "overview", icon: LayoutDashboard, target: "/parent" },
   { id: "children", icon: UsersRound, target: "/parent/children" },
   { id: "transport", icon: BusFront, target: "/parent/transport" },
-  { id: "academics", icon: GraduationCap, target: "/parent/academics" },
-  { id: "attendance", icon: CalendarCheck, target: "/parent/attendance" },
   { id: "homework", icon: BookOpen, target: "/parent/homework" },
-  { id: "timetable", icon: CalendarDays, target: "/parent/timetable" },
-  { id: "messages", icon: MessageCircleMore, target: "/parent/messages" },
+  { id: "exams", icon: CalendarDays, target: "/parent/exams" },
   { id: "calendar", icon: CalendarDays, target: "/parent/calendar" },
   { id: "notifications", icon: Bell, target: "/parent/notifications" },
   { id: "settings", icon: Settings, target: "/parent/settings" },
@@ -45,7 +39,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   const t = useTranslations("ParentDashboard");
   const { unread } = useParentDemo();
   const pathname = usePathname();
-  const path = pathname.replace(/^\/(en|ar)(?=\/|$)/, "");
+  const path = pathname.replace(/^\/(fr|en|ar)(?=\/|$)/, "");
   const active =
     navigation.find(
       (item) =>

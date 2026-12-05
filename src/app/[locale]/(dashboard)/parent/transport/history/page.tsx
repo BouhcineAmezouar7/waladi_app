@@ -1,3 +1,3 @@
-import { TransportHistoryPage } from "@/components/dashboard/parent/pages/TransportPages";
+import { redirect } from "next/navigation";
 
-export default function Page() { return <TransportHistoryPage />; }
+export default function Page() { redirect("/parent/transport"); }

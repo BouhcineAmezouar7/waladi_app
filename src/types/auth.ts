@@ -1,6 +1,6 @@
 export type AuthIntent = "login" | "register";
 
-export type AuthRole = "parent" | "teacher" | "student" | "school" | "transport";
+export type AuthRole = "parent" | "teacher" | "school" | "transport";
 
 export type MockAuthOutcome =
   | "success"

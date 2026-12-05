@@ -6,12 +6,12 @@
     "switchLanguage": "Switch language",
     "closeLanguageMenu": "Close language menu"
     ,"profileIllustration": "{name} profile illustration",
-    "languages": { "en": "English", "ar": "العربية" },
-    "shortLanguages": { "en": "EN", "ar": "ع" }
+    "languages": { "fr": "Français", "en": "English", "ar": "العربية" },
+    "shortLanguages": { "fr": "FR", "en": "EN", "ar": "ع" }
   },
   "Metadata": {
     "title": "Wladi — Every school day, closer",
-    "description": "A family-first school platform for transport, progress, attendance, and communication."
+    "description": "School transportation, homework, exams, and calendars for Moroccan families and schools."
   },
   "Navbar": {
     "mainNavigation": "Main navigation",
@@ -32,8 +32,8 @@
     "titleStart": "Stay close to your",
     "titleMiddle": "child's",
     "titleAccent": "school day.",
-    "description": "Track the school bus in real time, follow your children's academic progress, and manage all your children in one place.",
-    "primaryCta": "Get Started for Free",
+    "description": "Follow school transport updates, homework, upcoming exams, and the school calendar for all your children in one place.",
+    "primaryCta": "Access Wladi",
     "secondaryCta": "See How It Works",
     "benefits": ["Privacy-minded", "Made for Moroccan families", "Built for schools"],
     "familyPhotoAlt": "Smiling mother and her school-age son with his backpack",
@@ -51,8 +51,8 @@
       "child2": "Salma",
       "grade4": "Grade 4",
       "grade1": "Grade 1",
-      "academicProgress": "Academic progress",
-      "attendance": "Attendance"
+      "academicProgress": "Upcoming schoolwork",
+      "attendance": "School calendar"
     }
   },
   "Services": {
@@ -62,13 +62,13 @@
     "description": "Follow the journey from the morning route to homework time through one warm, connected family experience.",
     "closing": "One little app for the whole school day.",
     "explore": "Explore {title}",
-    "labels": ["THE MORNING ROUTE", "ONE FAMILY SPACE", "LITTLE ACHIEVEMENTS", "STAY IN THE LOOP", "KEEP ON LEARNING"],
+    "labels": ["THE MORNING ROUTE", "ONE FAMILY SPACE", "UPCOMING EXAMS", "SCHOOL CALENDAR", "HOMEWORK"],
     "items": [
-      { "title": "Live Bus Tracking", "text": "Know where the school bus is, when it will arrive, and when boarding is confirmed.", "art": "bus" },
-      { "title": "Family Dashboard", "text": "Every child, participating school, update, and reminder in one calm place.", "art": "family" },
-      { "title": "Academic Progress", "text": "See grades, homework, teacher feedback, and attendance at a glance.", "art": "chart" },
-      { "title": "School Communication", "text": "Receive meaningful updates, announcements, events, and messages.", "art": "chat" },
-      { "title": "Homework & Learning", "text": "Keep up with assignments, practice activities, and learning resources.", "art": "book" }
+      { "title": "School Transportation", "text": "See assigned journeys, boarding confirmations, and arrival updates when available and approved.", "art": "bus" },
+      { "title": "Family Dashboard", "text": "Every verified child, transport update, deadline, and reminder in one calm place.", "art": "family" },
+      { "title": "Upcoming Exams", "text": "See published exam dates, times, and teacher instructions without grades or results.", "art": "chart" },
+      { "title": "Unified Calendar", "text": "Find homework deadlines, exams, school events, and holidays together.", "art": "chat" },
+      { "title": "Homework", "text": "Keep up with published assignments, instructions, deadlines, and attachments.", "art": "book" }
     ],
     "art": {
       "schoolBus": "School bus",
@@ -89,9 +89,9 @@
     "eyebrow": "SMART TRANSPORTATION",
     "titleLine1": "Less waiting.",
     "titleLine2": "More little moments.",
-    "description": "No more waiting outside. Know when the school bus is approaching, follow its journey, and receive updates when your child boards or leaves the bus.",
+    "description": "Follow assigned journeys, boarding, school arrival, and authorized handover updates. Location and approach alerts remain unavailable unless the school has the required privacy approval.",
     "benefits": [
-      { "title": "Leave at the right time", "text": "Live bus location and arrival estimates." },
+      { "title": "Know the journey status", "text": "Location and estimates appear only when available and approved." },
       { "title": "Every little milestone", "text": "Confirmed boarding and drop-off events." },
       { "title": "A little heads-up", "text": "Helpful notifications along the journey." }
     ],
@@ -119,8 +119,8 @@
     "eyebrow": "ONE FAMILY SPACE",
     "title": "Every child. Every update.",
     "titleAccent": "Close.",
-    "description": "Verified parents can follow children at different participating schools, with transport, learning and meaningful school messages gathered in one calm place.",
-    "benefits": ["One view for every child", "Teacher notes and school news", "Homework, grades and attendance"],
+    "description": "Verified parents can switch between their linked children and find transport, homework, exams, and school dates in one calm place.",
+    "benefits": ["One view for every verified child", "Transport and deadline updates", "Homework, exams and calendar"],
     "cta": "Explore the family space",
     "accessTitle": "Verified family access",
     "accessText": "Information is intended for verified parents and authorized school staff according to their role.",
@@ -141,7 +141,7 @@
     "eyebrow": "GROWING, DAY BY DAY",
     "titleLine1": "Small steps.",
     "titleLine2": "Big little wins.",
-    "description": "See progress, teacher feedback and the week ahead in one place. Find little moments worth celebrating and helpful starting points for your next family conversation.",
+    "description": "See published homework, upcoming exams, and the school week in one place. Deadlines and exam dates flow into the unified calendar automatically.",
     "photoAlt": "A smiling schoolgirl proudly holding colorful books",
     "celebration": "Look at you grow!",
     "notebook": "THE LEARNING NOTEBOOK",
@@ -205,7 +205,7 @@
     "description": "Clear answers for the people who make every school day happen.",
     "artAlt": "Colorful question and answer bubbles",
     "items": [
-      { "question": "What is Wladi?", "answer": "Wladi is a proposed school and family platform that brings transportation updates, academic information, attendance, homework, and school communication into one place." },
+      { "question": "What is Wladi?", "answer": "Wladi brings school transportation updates, homework, exams, and the school calendar into one family-friendly application." },
       { "question": "How does school bus tracking work?", "answer": "Participating school buses share their route status with the platform. Parents can view the bus location, an estimated arrival time, and confirmed transport events. It tracks the bus—not a child's personal GPS location." },
       { "question": "Can I manage more than one child?", "answer": "Yes. A verified parent account is designed to show multiple children in one family dashboard." },
       { "question": "Can my children attend different schools?", "answer": "Yes, provided those schools participate in Wladi and the parent-child relationships are verified." },
@@ -265,15 +265,15 @@
     "invitationOnly": "Access is provided by your school invitation.", "accessCodeHint": "Use the one-time code provided by your school.",
     "invitedBy": "You were invited by {school}. This is a demonstration invitation.",
     "onboarding": "Family setup", "invitation": "School invitation", "security": "Account security", "status": "Account status",
-    "back": "Back", "continue": "Continue", "submitApplication": "Submit demo application", "students": "students", "stepProgress": "School application progress",
-    "schoolReviewNotice": "Submitting shows a mock pending state. No information is sent to a server.",
+    "back": "Back", "continue": "Continue", "submitApplication": "Complete demo setup", "students": "students", "stepProgress": "Initial administrator setup",
+    "schoolReviewNotice": "This screen represents installation-time provisioning. No information is sent to a server.",
     "fields": {
       "firstName": "First name", "lastName": "Last name", "fullName": "Full name", "email": "Email address", "workEmail": "Work email", "emailOrId": "Email or staff ID", "phone": "Phone number", "username": "Username", "password": "Password", "confirmPassword": "Confirm password", "accessCode": "School access code", "childCode": "Child connection code", "relationship": "Relationship", "schoolName": "School name", "schoolType": "School type", "city": "City", "representativeName": "Representative name", "studentCount": "Approximate student count", "transportNeeded": "We want to discuss school transport", "message": "Anything else we should know?"
     },
     "relationships": { "parent": "Parent", "guardian": "Legal guardian" },
     "validation": { "required": "This field is required.", "email": "Enter a valid email address.", "password": "Use at least 8 characters.", "match": "Passwords must match.", "terms": "Please accept before continuing.", "code": "Enter a valid 6-character code." },
     "outcomes": {
-      "success": "Demo sign-in successful. No session was created.", "invalid_credentials": "Those demo credentials are not recognized.", "email_unverified": "Please verify your email before continuing.", "pending_approval": "This account is waiting for school approval.", "network_error": "The mock network request failed. Please try again.", "parent_created": "Parent account demo complete. Next, verify your email and connect a child.", "activated": "Student activation demo complete.", "link_pending": "Connection request saved as pending in this demo.", "school_submitted": "Application demo submitted. A real integration would now begin review.", "invitation_accepted": "Invitation accepted in this demo. No account was created.", "recovery_sent": "If an account exists, recovery instructions would be sent. This demo sends no email.", "password_reset": "Password reset demo complete. No password was stored."
+      "success": "Demo sign-in successful. No session was created.", "invalid_credentials": "Those demo credentials are not recognized.", "email_unverified": "Please verify your email before continuing.", "pending_approval": "This account is waiting for school approval.", "network_error": "The mock network request failed. Please try again.", "parent_created": "Parent account demo complete. Next, verify your email and connect a child.", "activated": "Student activation demo complete.", "link_pending": "Connection request saved as pending in this demo.", "school_submitted": "Initial administrator setup preview complete. No account was provisioned.", "invitation_accepted": "Invitation accepted in this demo. No account was created.", "recovery_sent": "If an account exists, recovery instructions would be sent. This demo sends no email.", "password_reset": "Password reset demo complete. No password was stored."
     },
     "steps": { "institution": "Institution", "representative": "Representative", "needs": "Needs", "review": "Review" },
     "invitationStates": { "invalid": "This invitation link is invalid.", "expired": "This invitation has expired. Ask your school for a new one.", "used": "This invitation has already been used." },
@@ -285,7 +285,7 @@
       "transportLogin": { "title": "Keep every school journey moving.", "description": "Transport access is limited to staff invited by a participating school." },
       "parentRegister": { "title": "Start your family’s Wladi story.", "description": "Create the frontend demo account, then verify your email and connect each child securely." },
       "studentActivate": { "title": "Turn your school code into your space.", "description": "Student accounts are activated with a one-time code supplied by the school." },
-      "schoolRegister": { "title": "Tell us about your school.", "description": "A thoughtful four-step demo application for school leaders. Nothing is submitted to a backend." },
+      "schoolRegister": { "title": "Set up your school installation.", "description": "Preview the initial school administrator provisioning steps. Nothing is submitted to a backend." },
       "onboarding": { "title": "Connect your first child.", "description": "Enter the code provided by the school. A real integration would request school verification." },
       "invitation": { "title": "Your school saved you a seat.", "description": "Review the invitation details and prepare your Wladi access." },
       "forgot": { "title": "Let’s find your way back.", "description": "Enter your email. The response stays intentionally private whether or not an account exists." },

@@ -1,3 +1,3 @@
-import { AcademicsPage } from "@/components/dashboard/parent/pages/LearningPages";
+import { redirect } from "next/navigation";
 
-export default function Page() { return <AcademicsPage />; }
+export default function Page() { redirect("/parent/homework"); }

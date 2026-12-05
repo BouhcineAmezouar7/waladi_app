@@ -8,9 +8,13 @@ export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;
   if (!requested || !hasLocale(routing.locales, requested)) notFound();
 
+  // French is the installation default. Until the approved French catalogue is
+  // delivered, it deliberately falls back to the complete English catalogue so
+  // no page renders partial or raw translation keys.
+  const messageLocale = requested === "fr" ? "en" : requested;
   const [{ default: messages }, { default: additions }] = await Promise.all([
-    import(`../../messages/${requested}.json`),
-    import(`../../messages/${requested}.additions.json`),
+    import(`../../messages/${messageLocale}.json`),
+    import(`../../messages/${messageLocale}.additions.json`),
   ]);
 
   return {

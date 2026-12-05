@@ -247,7 +247,7 @@ export function TeacherOverview() {
               {t("todaySchedule")}
             </span>
           }
-          action={<ViewLink href="/teacher/timetable" label={t("viewAll")} />}
+          action={<ViewLink href="/teacher/calendar" label={t("viewAll")} />}
         >
           <div className="divide-y divide-[#eee5d8]">
             {schedule
@@ -289,7 +289,7 @@ export function TeacherOverview() {
             </span>
           }
           action={
-            <ViewLink href="/teacher/attendance" label={t("takeAttendance")} />
+            <ViewLink href="/teacher/classes" label={t("takeAttendance")} />
           }
         >
           <div className="flex flex-wrap items-center justify-around gap-3">
@@ -362,7 +362,7 @@ export function TeacherOverview() {
               {t("recentMessages")}
             </span>
           }
-          action={<ViewLink href="/teacher/messages" label={t("viewAll")} />}
+          action={<ViewLink href="/teacher/notifications" label={t("viewAll")} />}
         >
           <div className="divide-y divide-[#eee5d8]">
             {threads.slice(0, 3).map((r) => (
@@ -398,7 +398,7 @@ export function TeacherOverview() {
               {t("classPerformance")}
             </span>
           }
-          action={<ViewLink href="/teacher/grades" label={t("viewAll")} />}
+          action={<ViewLink href="/teacher/exams" label={t("viewAll")} />}
         >
           <p className="mb-3 text-xs text-[#786b61]">
             {className} · {t("sample")}

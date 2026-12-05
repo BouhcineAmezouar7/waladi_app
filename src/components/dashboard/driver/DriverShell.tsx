@@ -3,13 +3,11 @@ import { useRef, type ReactNode } from "react";
 import Image from "next/image";
 import {
   Bell,
-  BusFront,
   CircleHelp,
   ClipboardList,
   History,
   LayoutDashboard,
   LogOut,
-  MapPin,
   Menu,
   Navigation,
   Route,
@@ -27,17 +25,14 @@ const nav = [
   { id: "overview", path: "", icon: LayoutDashboard },
   { id: "route", path: "/route", icon: Route },
   { id: "trip", path: "/trip", icon: Navigation },
-  { id: "stops", path: "/stops", icon: MapPin },
   { id: "history", path: "/history", icon: History },
-  { id: "bus", path: "/bus", icon: BusFront },
   { id: "incidents", path: "/incidents", icon: ShieldAlert },
-  { id: "notifications", path: "/notifications", icon: Bell },
   { id: "settings", path: "/settings", icon: Settings },
 ] as const;
 export function DriverShell({ children }: { children: ReactNode }) {
   const t = useDriverText();
   const { phase, unread } = useDriverDemo();
-  const path = usePathname().replace(/^\/(en|ar)(?=\/|$)/, "");
+  const path = usePathname().replace(/^\/(fr|en|ar)(?=\/|$)/, "");
   const active =
     nav.find(
       (n) =>
@@ -77,11 +72,6 @@ export function DriverShell({ children }: { children: ReactNode }) {
             >
               <n.icon size={21} aria-hidden="true" />
               <span className="flex-1">{t(n.id)}</span>
-              {n.id === "notifications" && unread.length > 0 && (
-                <span className="rounded-full bg-[#c95700] px-2 text-xs text-white">
-                  {unread.length}
-                </span>
-              )}
             </Link>
           ))}
         </nav>

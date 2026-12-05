@@ -10,7 +10,6 @@ import {
   LogOut,
   Menu,
   Navigation,
-  ScanLine,
   Settings,
   ShieldAlert,
   UsersRound,
@@ -29,16 +28,14 @@ const nav = [
   { id: "students", path: "/students", icon: UsersRound },
   { id: "boarding", path: "/boarding", icon: LogIn },
   { id: "dropOff", path: "/drop-off", icon: LogOut },
-  { id: "scan", path: "/scan", icon: ScanLine },
   { id: "history", path: "/history", icon: History },
   { id: "incidents", path: "/incidents", icon: ShieldAlert },
-  { id: "notifications", path: "/notifications", icon: Bell },
   { id: "settings", path: "/settings", icon: Settings },
 ] as const;
 export function AttendantShell({ children }: { children: ReactNode }) {
   const t = useAttendantText();
   const { state } = useAttendantDemo();
-  const path = usePathname().replace(/^\/(en|ar)(?=\/|$)/, "");
+  const path = usePathname().replace(/^\/(fr|en|ar)(?=\/|$)/, "");
   const active =
     nav.find((n) => n.path && path === `/attendant${n.path}`)?.id ?? "overview";
   const dialog = useRef<HTMLDialogElement>(null);
@@ -70,11 +67,6 @@ export function AttendantShell({ children }: { children: ReactNode }) {
             >
               <n.icon size={21} aria-hidden="true" />
               <span className="flex-1">{t(n.id)}</span>
-              {n.id === "notifications" && state.unread.length > 0 && (
-                <span className="rounded-full bg-[#c95700] px-2 text-xs text-white">
-                  {state.unread.length}
-                </span>
-              )}
             </Link>
           ))}
         </nav>

@@ -1,2 +1,3 @@
-import { TrackingPage } from "@/components/dashboard/school/TransportPages";
-export default function Page(){return <TrackingPage/>;}
+import { redirect } from "next/navigation";
+
+export default function Page() { redirect("/school/transport"); }

@@ -6,27 +6,19 @@ import {
   BookOpen,
   BusFront,
   CalendarDays,
-  CalendarCheck,
-  ChartColumn,
   ChevronDown,
   CircleHelp,
-  ClipboardList,
   GraduationCap,
   LayoutDashboard,
   LogOut,
-  Mail,
-  Megaphone,
   Menu,
   School,
   Search,
   Settings,
   UsersRound,
   X,
-  BriefcaseBusiness,
   Route,
   UserRoundPlus,
-  MapPin,
-  Inbox,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { Link } from "@/i18n/navigation";
@@ -40,33 +32,24 @@ const nav = [
   { id: "students", path: "/students", icon: UsersRound },
   { id: "parents", path: "/parents", icon: UsersRound },
   { id: "teachers", path: "/teachers", icon: GraduationCap },
-  { id: "staff", path: "/staff", icon: BriefcaseBusiness },
   { id: "classes", path: "/classes", icon: School },
   { id: "subjects", path: "/subjects", icon: BookOpen },
-  { id: "years", path: "/academic-years", icon: CalendarDays },
-  { id: "attendance", path: "/attendance", icon: CalendarCheck },
-  { id: "academics", path: "/academics", icon: ChartColumn },
-  { id: "timetables", path: "/timetables", icon: CalendarDays },
   { id: "transport", path: "/transport", icon: BusFront },
-  { id: "messages", path: "/messages", icon: Mail },
-  { id: "announcements", path: "/announcements", icon: Megaphone },
+  { id: "homework", path: "/homework", icon: BookOpen },
+  { id: "exams", path: "/exams", icon: CalendarDays },
   { id: "calendar", path: "/calendar", icon: CalendarDays },
-  { id: "requests", path: "/requests", icon: Inbox },
-  { id: "reports", path: "/reports", icon: ClipboardList },
   { id: "invitations", path: "/invitations", icon: UserRoundPlus },
-  { id: "notifications", path: "/notifications", icon: Bell },
   { id: "settings", path: "/settings", icon: Settings },
 ] as const;
 const transportNav = [
   { id: "buses", path: "/transport/buses", icon: BusFront },
   { id: "transportStaff", path: "/transport/staff", icon: UsersRound },
   { id: "routes", path: "/transport/routes", icon: Route },
-  { id: "tracking", path: "/transport/tracking", icon: MapPin },
 ] as const;
 export function SchoolShell({ children }: { children: ReactNode }) {
   const { t } = useSchoolText();
   const { unread, preferences } = useSchoolDemo();
-  const pathname = usePathname().replace(/^\/(en|ar)(?=\/|$)/, "");
+  const pathname = usePathname().replace(/^\/(fr|en|ar)(?=\/|$)/, "");
   const active =
     [...transportNav, ...nav].find(
       (n) =>
@@ -95,11 +78,6 @@ export function SchoolShell({ children }: { children: ReactNode }) {
       >
         <n.icon size={19} className="shrink-0" aria-hidden="true" />
         <span className="flex-1">{t(n.id)}</span>
-        {n.id === "messages" && unread.length > 0 && (
-          <span className="rounded-full bg-[#c95700] px-1.5 text-xs text-white">
-            {unread.length}
-          </span>
-        )}
       </Link>
     );
   }

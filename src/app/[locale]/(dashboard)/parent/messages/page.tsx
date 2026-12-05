@@ -1,3 +1,3 @@
-import { MessagesPage } from "@/components/dashboard/parent/pages/CommunityPages";
+import { redirect } from "next/navigation";
 
-export default function Page() { return <MessagesPage />; }
+export default function Page() { redirect("/parent/notifications"); }

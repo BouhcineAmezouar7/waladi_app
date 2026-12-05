@@ -42,16 +42,9 @@ export function LoginForm({ role }: { role: AuthRole }) {
       router.push("/school");
     } else if (result.outcome === "success" && role === "teacher") {
       router.push("/teacher");
-    } else if (result.outcome === "success" && role === "student") {
-      router.push("/student");
     }
   }
-  const identifierLabel =
-    role === "student"
-      ? t("fields.username")
-      : role === "transport"
-        ? t("fields.emailOrId")
-        : t("fields.email");
+  const identifierLabel = role === "transport" ? t("fields.emailOrId") : t("fields.email");
   return (
     <form onSubmit={handleSubmit(submit)} noValidate className="space-y-5">
       {outcome && (
@@ -64,7 +57,7 @@ export function LoginForm({ role }: { role: AuthRole }) {
         registration={register("identifier")}
         error={errors.identifier?.message}
         autoComplete="username"
-        placeholder={role === "student" ? "yassine24" : "name@example.ma"}
+        placeholder="name@example.ma"
       />
       <PasswordField
         label={t("fields.password")}

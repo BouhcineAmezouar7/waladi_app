@@ -1,2 +1,3 @@
-import { StudentDirectory } from "@/components/dashboard/teacher/PeoplePages";
-export default function Page() { return <StudentDirectory />; }
+import { redirect } from "next/navigation";
+
+export default function Page() { redirect("/teacher/classes"); }

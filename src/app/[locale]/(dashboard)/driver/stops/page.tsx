@@ -1,2 +1,3 @@
-import { StopsPage } from '@/components/dashboard/driver/DriverRoute';
-export default function Page(){return <StopsPage/>;}
+import { redirect } from "next/navigation";
+
+export default function Page() { redirect("/driver/route"); }

@@ -365,6 +365,33 @@ export const schoolConfigs = {
       },
     ],
   },
+  homework: {
+    fields: [
+      { key: "class", kind: "select", options: ["@grade1", "@grade2", "@grade3", "@grade4", "@grade5"] },
+      { key: "subject", kind: "select", options: ["@math", "@arabic", "@science", "@french"] },
+      { key: "title" },
+      { key: "description", kind: "textarea" },
+      { key: "deadline", kind: "date" },
+      { key: "status", kind: "select", options: ["@draft", "@published"] },
+    ],
+    rows: [
+      { id: "homework-1", class: "@grade4", subject: "@math", title: "@mathExercise", description: "@mathDetail", deadline: "2026-12-08", status: "@published" },
+    ],
+  },
+  exams: {
+    fields: [
+      { key: "class", kind: "select", options: ["@grade1", "@grade2", "@grade3", "@grade4", "@grade5"] },
+      { key: "subject", kind: "select", options: ["@math", "@arabic", "@science", "@french"] },
+      { key: "title" },
+      { key: "description", kind: "textarea" },
+      { key: "dateLabel", kind: "date" },
+      { key: "time", kind: "time" },
+      { key: "status", kind: "select", options: ["@draft", "@published"] },
+    ],
+    rows: [
+      { id: "exams-1", class: "@grade4", subject: "@science", title: "@scienceExam", description: "@examTitle", dateLabel: "2026-12-12", time: "10:00", status: "@published" },
+    ],
+  },
   timetables: {
     fields: [
       {

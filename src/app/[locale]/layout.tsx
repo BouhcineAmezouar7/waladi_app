@@ -16,6 +16,7 @@ import {
 } from "@/i18n/config";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { AuthModalProvider } from "@/components/auth/modal/AuthModalProvider";
+import { PwaRuntime } from "@/components/pwa/PwaRuntime";
 import "../globals.css";
 
 const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito", display: "swap" });
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description,
     alternates: {
       canonical: `/${locale}`,
-      languages: { en: "/en", ar: "/ar", "x-default": "/en" },
+      languages: { fr: "/fr", en: "/en", ar: "/ar", "x-default": "/fr" },
     },
     openGraph: { title, description, locale: ar ? "ar_MA" : "en_MA", type: "website", url: `/${locale}` },
   };
@@ -62,7 +63,7 @@ export default async function LocaleLayout({ children, params }: Readonly<{ chil
       className={`${nunito.variable} ${fraunces.variable} ${fredoka.variable} ${tajawal.variable} ${alexandria.variable} scroll-smooth scroll-pt-[100px]`}
     >
       <body
-        className={`${isArabic ? "locale-ar" : "locale-en"} bg-brand-cream font-sans text-brand-ink`}
+        className={`${isArabic ? "locale-ar" : `locale-${locale}`} bg-brand-cream font-sans text-brand-ink`}
       >
         <NextIntlClientProvider
           locale={locale as AppLocale}
@@ -71,6 +72,7 @@ export default async function LocaleLayout({ children, params }: Readonly<{ chil
           now={intlReferenceDate}
           timeZone={intlTimeZone}
         >
+          <PwaRuntime />
           <AuthModalProvider>{children}</AuthModalProvider>
         </NextIntlClientProvider>
       </body>

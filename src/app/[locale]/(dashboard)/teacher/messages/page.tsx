@@ -1,2 +1,3 @@
-import { MessagesPage } from "@/components/dashboard/teacher/CommunicationPages";
-export default function Page() { return <MessagesPage />; }
+import { redirect } from "next/navigation";
+
+export default function Page() { redirect("/teacher/notifications"); }

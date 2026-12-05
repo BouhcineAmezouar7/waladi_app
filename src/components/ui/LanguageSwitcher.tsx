@@ -8,7 +8,7 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
 
-const languages: AppLocale[] = ["en", "ar"];
+const languages: AppLocale[] = ["fr", "en", "ar"];
 
 interface LanguageSwitcherProps {
   className?: string;

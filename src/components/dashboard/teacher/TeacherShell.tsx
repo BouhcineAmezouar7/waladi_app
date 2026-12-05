@@ -5,20 +5,13 @@ import {
   Bell,
   BookOpen,
   CalendarDays,
-  CalendarCheck,
-  ChartColumn,
   ChevronDown,
   CircleHelp,
-  ClipboardList,
-  GraduationCap,
   LayoutDashboard,
   LogOut,
-  Mail,
-  Megaphone,
   Menu,
   Search,
   Settings,
-  UsersRound,
   X,
   Layers,
   FileText,
@@ -32,24 +25,16 @@ import { useTeacherText } from "./TeacherUI";
 const nav = [
   { id: "overview", path: "", icon: LayoutDashboard },
   { id: "classes", path: "/classes", icon: Layers },
-  { id: "students", path: "/students", icon: UsersRound },
-  { id: "attendance", path: "/attendance", icon: CalendarCheck },
-  { id: "grades", path: "/grades", icon: ChartColumn },
   { id: "exams", path: "/exams", icon: FileText },
   { id: "homework", path: "/homework", icon: BookOpen },
-  { id: "resources", path: "/resources", icon: GraduationCap },
-  { id: "timetable", path: "/timetable", icon: CalendarDays },
-  { id: "messages", path: "/messages", icon: Mail },
-  { id: "announcements", path: "/announcements", icon: Megaphone },
   { id: "calendar", path: "/calendar", icon: CalendarDays },
-  { id: "reports", path: "/reports", icon: ClipboardList },
   { id: "notifications", path: "/notifications", icon: Bell },
   { id: "settings", path: "/settings", icon: Settings },
 ] as const;
 export function TeacherShell({ children }: { children: ReactNode }) {
   const { t } = useTeacherText();
-  const { unread, unreadNotifications, profile } = useTeacherDemo();
-  const pathname = usePathname().replace(/^\/(en|ar)(?=\/|$)/, "");
+  const { unreadNotifications, profile } = useTeacherDemo();
+  const pathname = usePathname().replace(/^\/(fr|en|ar)(?=\/|$)/, "");
   const active =
     nav.find(
       (n) =>
@@ -95,11 +80,6 @@ export function TeacherShell({ children }: { children: ReactNode }) {
             >
               <n.icon size={19} aria-hidden="true" className="shrink-0" />
               <span className="flex-1">{t(n.id)}</span>
-              {n.id === "messages" && unread.length > 0 && (
-                <span className="rounded-full bg-[#c95700] px-2 text-xs text-white">
-                  {unread.length}
-                </span>
-              )}
             </Link>
           ))}
         </nav>

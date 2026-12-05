@@ -1,2 +1,3 @@
-import {ScanPage} from "@/components/dashboard/attendant/AttendantTrip";
-export default function Page(){return <ScanPage/>;}
+import { redirect } from "next/navigation";
+
+export default function Page() { redirect("/attendant/boarding"); }

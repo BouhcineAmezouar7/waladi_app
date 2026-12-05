@@ -1,2 +1,3 @@
-import { AttendancePage } from "@/components/dashboard/teacher/AttendancePage";
-export default function Page() { return <AttendancePage />; }
+import { redirect } from "next/navigation";
+
+export default function Page() { redirect("/teacher/classes"); }

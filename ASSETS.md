@@ -28,8 +28,8 @@ OpenAI's image-generation tool and requires no external stock attribution.
 
 | Directory | Files | Purpose |
 | --- | --- | --- |
-| `public/images/auth/roles/` | `parent.png`, `teacher.png`, `student.png`, `school.png`, `transport.png` | Role-selection modal artwork |
-| `public/images/auth/illustrations/` | `parent-auth.webp`, `teacher-auth.webp`, `student-auth.webp`, `school-auth.webp`, `transport-auth.webp`, `verify-email.webp`, `reset-password.webp`, `invitation.webp` | Original transparent 3D authentication illustrations; the parent family is shared by login and registration |
+| `public/images/auth/roles/` | `parent.png`, `teacher.png`, `school.png`, `transport.png` | Role-selection modal artwork |
+| `public/images/auth/illustrations/` | `parent-auth.webp`, `teacher-auth.webp`, `school-auth.webp`, `transport-auth.webp`, `verify-email.webp`, `reset-password.webp`, `invitation.webp` | Original transparent 3D authentication illustrations |
 
 ## Dashboards
 
@@ -38,10 +38,8 @@ OpenAI's image-generation tool and requires no external stock attribution.
 | `public/images/dashboard/` | `family.webp`, `yassine.webp`, `salma.webp`, `teacher.webp`, `school-bus.svg` | Parent overview artwork plus the bus shared by driver, attendant, and 404 experiences |
 | `public/images/dashboard/school/` | `school-banner.webp`, `school-bus.webp` | School overview banner and transport illustration |
 | `public/images/dashboard/teacher/` | `teacher-banner.webp`, `teacher-avatar.webp`, `class-art.webp` | Teacher overview, profile, and class artwork |
-| `public/images/dashboard/student/` | `student-banner.webp`, `student-avatar.webp`, `reading-star.webp`, `homework-hero.webp`, `attentive-student.webp`, `encouragement.webp` | Student overview, profile, achievements, and encouragement artwork |
 | `public/images/dashboard/driver/` | `driver.webp` | Driver profile artwork |
 | `public/images/dashboard/attendant/` | `transport.webp` | Attendant profile artwork |
-| `public/images/dashboard/admin/` | `school-network.svg` | Super admin overview illustration of the fictional school network |
 
 ## Error pages
 
