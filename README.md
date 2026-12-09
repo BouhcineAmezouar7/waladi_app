@@ -1,47 +1,173 @@
 # Wladi
 
-Wladi is a frontend-only V1 demonstration for Moroccan private schools. It focuses on four connected needs: school transportation, homework, upcoming exams, and one school calendar.
+Wladi is a playful Moroccan EdTech experience that connects families, schools,
+teachers, and school transportation teams. This repository contains the
+frontend-only V1 demo: a multilingual landing page, role-based workspaces, mock
+authentication flows, and an installable PWA foundation.
 
-## V1 scope
+> **Demo status:** all people, schools, trips, messages, and academic records are
+> fictional. The application does not create accounts, persist data, contact a
+> backend, or provide a real authorization boundary.
 
-The active application supports five roles: `SCHOOL_ADMIN`, `PARENT`, `TEACHER`, `DRIVER`, and `ATTENDANT`. Global administration, student accounts, grades, attendance, billing, messaging, achievements, AI assistance, QR/NFC, and advanced reporting are outside V1.
+## Product overview
 
-Accounts are controlled by the school. An installation provisions its first administrator; the administrator creates school records and sends invitations; invited users activate their account and enter their assigned workspace. The current flow is simulated and creates no account, session, or authorization boundary.
+The V1 product centers on four connected school-day needs:
 
-See [MVP_SCOPE.md](./MVP_SCOPE.md) for workflows and integration boundaries.
+- School transportation and trip updates
+- Homework publishing and family visibility
+- Upcoming exams
+- A shared school calendar
 
-## Technology
+The interface includes dedicated experiences for five roles:
 
-- Next.js 16.4 App Router and React 19
-- strict TypeScript and Tailwind CSS v4
-- next-intl with French-default, English, and Arabic routes
-- React Hook Form, Zod, Framer Motion, and Lucide React
-- Web App Manifest, conservative service worker, and IndexedDB transport-event queue foundation
+| Role | Workspace | Main responsibilities represented in the demo |
+| --- | --- | --- |
+| School administrator | `/fr/school` | School records, invitations, academics, and transport operations |
+| Parent | `/fr/parent` | Children, learning updates, calendar, and transport visibility |
+| Teacher | `/fr/teacher` | Classes, students, homework, exams, and attendance views |
+| Driver | `/fr/driver` | Route, stops, trip progress, and incidents |
+| Bus attendant | `/fr/attendant` | Boarding, handover, passenger checks, and trip safety |
 
-## Architecture
+See [MVP_SCOPE.md](./MVP_SCOPE.md) for the detailed workflows, rules, and future
+backend integration boundaries.
 
-Route files compose role-specific components. Fictional records remain in `src/data/`; reusable V1 domain types and pure rules are in `src/types/domain.ts` and `src/lib/mock/`. The PWA foundation is in `src/lib/pwa/`, while layout-level providers hold session-only demo state.
+## Tech stack
 
-French is the proposed default locale. Until an approved French catalogue is supplied, `/fr` deliberately uses the complete English catalogue rather than rendering partial translation keys. Arabic keeps RTL layout and Arabic typography. School operations use `Africa/Casablanca`.
+- [Next.js](https://nextjs.org/) 16.4 with the App Router and React 19
+- TypeScript in strict mode
+- Tailwind CSS v4
+- `next-intl` for locale-aware routing and messages
+- Framer Motion for purposeful interface animation
+- React Hook Form and Zod for form state and validation
+- Lucide React for functional icons
+- Web App Manifest, a conservative service worker, and an IndexedDB queue foundation
+
+## Getting started
+
+### Requirements
+
+- Node.js 20.9 or newer
+- npm
+
+### Installation
+
+```bash
+git clone <repository-url>
+cd waladi_app
+npm ci
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). Locale routing redirects to
+the French-default experience at `/fr`. This frontend demo does not require
+environment variables.
+
+### Exploring the demo
+
+The landing page provides access to the mock sign-in screens. You can also open
+a workspace directly, for example:
+
+```text
+http://localhost:3000/fr/parent
+http://localhost:3000/fr/teacher
+http://localhost:3000/fr/school
+http://localhost:3000/fr/driver
+http://localhost:3000/fr/attendant
+```
+
+Mock login forms accept any valid email and a password of at least eight
+characters. Including `invalid`, `verify`, `pending`, or `error` in the
+identifier previews the corresponding authentication state. Successful sign-in
+only navigates to a demo workspace; it does not create a session.
+
+## Available scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run typecheck` | Run TypeScript without emitting files |
+| `npm run lint` | Run ESLint |
+| `npm run verify:static` | Check translation parity, asset references, and duplicate assets |
+| `npm run verify` | Run the standard browser-free verification suite |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve a previously created production build |
+
+## Internationalization
+
+Routes always include a locale prefix:
+
+- `/fr` — default locale; currently uses the complete English catalogue until
+  an approved French translation is available
+- `/en` — English
+- `/ar` — Arabic with right-to-left layout and Arabic typography
+
+English and Arabic message shapes must remain identical. After changing
+translations or public assets, run:
+
+```bash
+npm run verify:static
+```
+
+School operations use the `Africa/Casablanca` time zone.
+
+## Project structure
+
+```text
+messages/                       Locale message catalogues
+public/                         Brand, landing, dashboard, and PWA assets
+scripts/verify-static.mjs       Translation and public-asset checks
+src/app/[locale]/               Localized App Router pages
+src/components/auth/            Mock authentication screens and forms
+src/components/dashboard/       Role-specific dashboard experiences
+src/components/landing/         Landing-page sections and artwork compositions
+src/components/ui/              Genuinely shared UI primitives
+src/data/                       Fictional static demo records
+src/i18n/                       Locale routing and navigation helpers
+src/lib/mock/                   Pure academic and transport demo rules
+src/lib/pwa/                    Offline transport-event queue foundation
+src/types/                      Shared domain and UI types
+```
+
+Route files stay focused on validation and composition. Role-specific state and
+behavior live inside each dashboard area, while fictional records remain in
+`src/data/`. Internal links use the locale-aware helpers from
+`@/i18n/navigation`.
 
 ## Verification
 
+Run the standard project checks before opening a pull request:
+
 ```bash
-npm ci
 npm run verify
 ```
 
-`verify` runs TypeScript, ESLint, translation-shape checks, and asset-reference checks. Browser testing and production builds are opt-in under [AGENTS.md](./AGENTS.md).
+This runs TypeScript, ESLint, translation-shape validation, public asset
+reference checks, and duplicate-asset detection. Visual changes should also be
+reviewed manually at desktop and mobile sizes, including the Arabic RTL layout.
 
-## Demonstration boundaries
+## Current boundaries
 
-- State synchronizes only inside one running frontend session and resets on reload.
-- Transport positions, ETAs, notifications, authentication, and network calls are synthetic.
-- Parent maps and location-derived alerts remain disabled unless privacy approval exists.
-- The service worker caches only explicitly listed public brand assets, never private responses or credentials.
-- IndexedDB queues minimal transport events with unique IDs; no backend synchronization exists yet.
-- Frontend role checks are not authorization. A backend must enforce school, role, guardian, class, and trip access.
+- Demo state is held in memory and resets when the page reloads.
+- Changes do not synchronize across tabs, devices, or independent sessions.
+- Authentication, notifications, transport positions, ETAs, and network calls
+  are simulated.
+- Frontend role checks are navigation behavior, not security. A backend must
+  enforce school, role, guardian, class, and trip access.
+- Parent location maps and location-derived alerts remain disabled pending
+  privacy approval.
+- The service worker caches only explicitly listed public brand assets; it does
+  not cache private responses or credentials.
+- IndexedDB can queue minimal transport events, but no backend synchronization,
+  push delivery, background GPS, or conflict resolution exists yet.
 
-Before PWA release, manually test Android installation/update behavior, iPhone Add to Home Screen, offline/online indicators, queued-event recovery, notification-permission denial, active-trip update deferral, RTL layouts, and pending-event preservation across reloads.
+Before a PWA release, manually validate Android installation and updates, iOS
+Add to Home Screen, offline and online transitions, queued-event recovery,
+notification denial, active-trip update deferral, RTL layouts, and pending-event
+preservation across reloads.
 
-Assets are documented in [ASSETS.md](./ASSETS.md).
+## Documentation
+
+- [MVP scope and domain rules](./MVP_SCOPE.md)
+- [Asset inventory and guidance](./ASSETS.md)
+- [Landing-page component map](./src/components/landing/README.md)
+- [Repository engineering instructions](./AGENTS.md)
